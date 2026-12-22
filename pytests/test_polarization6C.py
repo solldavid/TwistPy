@@ -8,6 +8,7 @@ from pathlib import Path
 import h5py
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import pytest
 from obspy.core import Trace, read
 
@@ -19,6 +20,7 @@ from twistpy.polarization import (
     TimeDomainAnalysis6C,
     TimeFrequencyAnalysis6C,
     _common,
+    machinelearning,
 )
 
 rng = np.random.default_rng(1)
@@ -403,3 +405,34 @@ def test_recorded_earthquake() -> None:
     phi, _, xi = _common.rayleigh_parameters(vectors[strongest], 4500.0)
     assert np.median(phi) == pytest.approx(169, abs=45)
     assert np.median(xi) < 0
+
+
+@pytest.mark.usefixtures("_model_directory")
+def test_rayleigh_wave_is_not_classified_as_sv(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """SV-waves beyond the critical angle resemble Rayleigh waves."""
+    # Always train with the same random polarization models
+    generator = np.random.default_rng(1)
+    monkeypatch.setattr(np.random, "default_rng", lambda: generator)
+    model = SupportVectorMachine(name="rayleigh")
+    model.train(
+        wave_types=["R", "SV"],
+        N=5000,
+        scaling_velocity=400,
+        vp=(400, 3000),
+        vr=(100, 3000),
+        C=100,
+        plot_confusion_matrix=False,
+    )
+    phi = np.arange(0, 360, 10)
+    vectors = PolarizationModel6C(
+        wave_type="R", phi=phi, vr=300, xi=-45, scaling_velocity=400
+    ).polarization.T
+    vectors = _common.orient_eigenvectors(vectors[:, :, np.newaxis])[:, :, 0]
+    features = pd.DataFrame(
+        np.concatenate((vectors.real, vectors.imag), axis=1),
+        columns=list(machinelearning.FEATURES),
+    )
+    labels = model.load_model().predict(features)
+    assert np.mean(labels == "R") > 0.9

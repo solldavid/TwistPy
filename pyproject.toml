@@ -55,8 +55,10 @@ docs = [
     "ipython",
     "nbsphinx",
     "numpydoc",
+    "pydata-sphinx-theme",
     "sphinx",
-    "sphinx-book-theme",
+    "sphinx-copybutton",
+    "sphinx-design",
     "sphinx-gallery",
     "sphinx-sitemap",
 ]

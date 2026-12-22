@@ -34,6 +34,8 @@ extensions = [
     "matplotlib.sphinxext.plot_directive",
     "numpydoc",
     "nbsphinx",
+    "sphinx_copybutton",
+    "sphinx_design",
     "sphinx_gallery.gen_gallery",
     "sphinx_sitemap",
 ]
@@ -96,9 +98,49 @@ numpydoc_class_members_toctree = True
 numpydoc_attributes_as_param_list = True
 
 html_theme_options = {
-    "repository_url": "https://github.com/solldavid/TwistPy",
-    "use_repository_button": True,
+    "logo": {
+        "text": "TwistPy",
+        "image_light": "_static/logo_mark.svg",
+        "image_dark": "_static/logo_mark_dark.svg",
+        "alt_text": "TwistPy - Home",
+    },
+    "icon_links": [
+        {
+            "name": "GitHub",
+            "url": "https://github.com/solldavid/TwistPy",
+            "icon": "fa-brands fa-github",
+        },
+    ],
+    # All other pages are available in the menu "More"
+    "header_links_before_dropdown": 5,
+    "navbar_align": "left",
+    "navigation_with_keys": False,
+    "show_toc_level": 2,
+    "pygments_light_style": "tango",
+    "pygments_dark_style": "github-dark",
+    "footer_start": ["copyright"],
+    "footer_end": ["last-updated"],
 }
+
+# The landing page and the pages without any subpages have no navigation bar on
+# the left side
+html_sidebars = {
+    page: []
+    for page in (
+        "index",
+        "installation",
+        "conventions",
+        "references",
+        "contributing",
+        "contributors",
+        "contact",
+        "acknowledgments",
+    )
+}
+
+# Do not copy the prompt and the output of code blocks
+copybutton_prompt_text = r">>> |\.\.\. |\$ "
+copybutton_prompt_is_regexp = True
 
 # -- Project information -----------------------------------------------------
 year = dt.datetime.now(tz=dt.UTC).year
@@ -112,11 +154,8 @@ release = "0.1.0"
 html_last_updated_fmt = "%b %d, %Y"
 html_title = "TwistPy"
 html_short_title = "TwistPy"
-html_logo = "_static/logo_textbelow_oneaxis_adobe.png"
 html_favicon = "_static/twistpy.ico"
-html_static_path = ["_static"]
 html_extra_path = []
-pygments_style = "default"
 add_function_parentheses = False
 html_show_sourcelink = False
 html_show_sphinx = True
@@ -150,30 +189,15 @@ exclude_patterns = [
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = "sphinx_book_theme"
+html_theme = "pydata_sphinx_theme"
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
 
-html_context = {
-    # Custom variables to enable "Improve this page"" and "Download notebook"
-    # links
-    "doc_path": "docs/source",
-    "galleries": sphinx_gallery_conf["gallery_dirs"],
-    "gallery_dir": dict(
-        zip(
-            sphinx_gallery_conf["gallery_dirs"],
-            sphinx_gallery_conf["examples_dirs"],
-            strict=False,
-        )
-    ),
-    "github_project": "TwistPy",
-    "github_repo": "twistpy",
-    "github_version": "master",
-    "default_mode": "light",
-}
+# Use the light or dark mode of the operating system by default
+html_context = {"default_mode": "auto"}
 
 
 # Load the custom CSS files (needs sphinx >= 1.6 for this to work)

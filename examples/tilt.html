@@ -216,6 +216,8 @@
 <li class="toctree-l2"><a class="reference internal" href="ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beamforming.html">Array Processing: Beamforming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="source_localization.html">Array Processing: Source localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multicomponent_beamforming.html">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graefenberg_array.html">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Tilt correction</a></li>
@@ -287,6 +289,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.html">twistpy.array_processing.MultiComponentBeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.add_data.html">twistpy.array_processing.MultiComponentBeamformingArray.add_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.beamforming.html">twistpy.array_processing.MultiComponentBeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors.html">twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.set_search_space.html">twistpy.array_processing.MultiComponentBeamformingArray.set_search_space</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.html">twistpy.array_processing.BeamPower</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.best.html">twistpy.array_processing.BeamPower.best</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.maximum.html">twistpy.array_processing.BeamPower.maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.wave_type.html">twistpy.array_processing.BeamPower.wave_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.power.html">twistpy.array_processing.BeamPower.power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.axes.html">twistpy.array_processing.BeamPower.axes</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
@@ -725,7 +742,7 @@ correction</p></li>
 </span><span class="n">rf2</span><span class="o">.</span><span class="n">differentiate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">rt</span><span class="o">.</span><span class="n">differentiate</span><span class="p">(</span><span class="p">)</span>  <span class="c1"># receiver for time-domain analysis (acc recording)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11969b980&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x1190bead0&gt;
 </pre></div>
 </div>
 <p>make two independent streams containing the tilt angle recording</p>
@@ -742,7 +759,7 @@ correction</p></li>
 </span><span class="n">ts</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">ts</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span>  <span class="c1"># source for correction (tilt angle recording)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x10e8c68f0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x1190e8be0&gt;
 </pre></div>
 </div>
 <p>In this example, we are treating the North-axis of acceleration and the
@@ -815,7 +832,7 @@ acceleration. We account for this in the subsequent analysis by setting</p>
 </span><span class="n">vel_corr_time</span> <span class="o">=</span> <span class="n">acc_corr_time</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">vel_corr_time</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x120155c70&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11996d950&gt;
 </pre></div>
 </div>
 <p>Due to the very well known geometry in the tilt table experiment, we can play
@@ -862,7 +879,7 @@ middle of the housing</p>
 </span><span class="n">tcentr</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">linear</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">tcentr</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11ffd9f40&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x119605450&gt;
 </pre></div>
 </div>
 <p>correct for residual displacement in time domain</p>
@@ -1229,7 +1246,7 @@ measured              : 57.500 +/- 10.000 mm
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_tilt_001.png" srcset="../_images/sphx_glr_tilt_001.png" alt="tilt" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.531 seconds)</p>
+<img src="../_images/sphx_glr_tilt_001.png" srcset="../_images/sphx_glr_tilt_001.png" alt="tilt" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.773 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tilt-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/b0e60644665185967da6231eb778ca31/tilt.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">tilt.ipynb</span></code></a></p>

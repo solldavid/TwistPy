@@ -375,7 +375,7 @@ range [0 90] degrees).
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.8244'!
+    Training successfully completed. Model score on independent test data is '0.8502'!
     Model has been saved as 'twistpy/SVC_models/love_wave.pkl'!
 
 
@@ -483,7 +483,7 @@ eigenvector of the covariance matrix):
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.465 seconds)
+   **Total running time of the script:** (0 minutes 8.426 seconds)
 
 
 .. _sphx_glr_download_examples_six_component_wave_parameter_estimation.py:

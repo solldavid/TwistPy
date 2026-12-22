@@ -212,6 +212,8 @@
 <li class="toctree-l2"><a class="reference internal" href="ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Array Processing: Beamforming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="source_localization.html">Array Processing: Source localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multicomponent_beamforming.html">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graefenberg_array.html">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tilt.html">Tilt correction</a></li>
@@ -283,6 +285,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.html">twistpy.array_processing.MultiComponentBeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.add_data.html">twistpy.array_processing.MultiComponentBeamformingArray.add_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.beamforming.html">twistpy.array_processing.MultiComponentBeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors.html">twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.set_search_space.html">twistpy.array_processing.MultiComponentBeamformingArray.set_search_space</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.html">twistpy.array_processing.BeamPower</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.best.html">twistpy.array_processing.BeamPower.best</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.maximum.html">twistpy.array_processing.BeamPower.maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.wave_type.html">twistpy.array_processing.BeamPower.wave_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.power.html">twistpy.array_processing.BeamPower.power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.axes.html">twistpy.array_processing.BeamPower.axes</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
@@ -566,7 +583,7 @@ origin:</p>
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html#matplotlib.pyplot.plot" title="matplotlib.pyplot.plot"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.legend.html#matplotlib.pyplot.legend" title="matplotlib.pyplot.legend"><span class="n">plt</span><span class="o">.</span><span class="n">legend</span></a><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Receiver 0</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Receiver 1</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Receiver 2</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Receiver 3</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_beamforming_002.png" srcset="../_images/sphx_glr_beamforming_002.png" alt="beamforming" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x118ba9550&gt;
+<img src="../_images/sphx_glr_beamforming_002.png" srcset="../_images/sphx_glr_beamforming_002.png" alt="beamforming" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x118d82cf0&gt;
 </pre></div>
 </div>
 <p>We now need to feed the data to our BeamformingArray object. BeamformingArray
@@ -872,7 +889,7 @@ beam assuming straight rays:</p>
 (e.g., multiplied) to provide a location. If the source is close to the
 array, it can also be located with a single array, see
 <a class="reference internal" href="source_localization.html#sphx-glr-examples-source-localization-py"><span class="std std-ref">Array Processing: Source localization</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.687 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.744 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-beamforming-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/94a4ec6b5c41e06c461c94fc82238b86/beamforming.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">beamforming.ipynb</span></code></a></p>

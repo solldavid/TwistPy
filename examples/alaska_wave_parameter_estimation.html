@@ -212,6 +212,8 @@
 <li class="toctree-l2"><a class="reference internal" href="ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beamforming.html">Array Processing: Beamforming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="source_localization.html">Array Processing: Source localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multicomponent_beamforming.html">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graefenberg_array.html">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tilt.html">Tilt correction</a></li>
@@ -283,6 +285,21 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.html">twistpy.array_processing.MultiComponentBeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.add_data.html">twistpy.array_processing.MultiComponentBeamformingArray.add_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.beamforming.html">twistpy.array_processing.MultiComponentBeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors.html">twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.MultiComponentBeamformingArray.set_search_space.html">twistpy.array_processing.MultiComponentBeamformingArray.set_search_space</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.html">twistpy.array_processing.BeamPower</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.best.html">twistpy.array_processing.BeamPower.best</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.maximum.html">twistpy.array_processing.BeamPower.maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.wave_type.html">twistpy.array_processing.BeamPower.wave_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.power.html">twistpy.array_processing.BeamPower.power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/generated/twistpy.array_processing.BeamPower.axes.html">twistpy.array_processing.BeamPower.axes</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
@@ -611,7 +628,7 @@ Rayleigh wave model fits the data with a likelihoood larger than 0.7.</p>
 </span>    <span class="n">estimator_configuration</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">lh_min</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">lh_max</span><span class="o">=</span><span class="mf">1.0</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_alaska_wave_parameter_estimation_001.png" srcset="../_images/sphx_glr_alaska_wave_parameter_estimation_001.png" alt="Rayleigh-wave model fit, Rayleigh-wave phase velocity, Propagation Azimuth, Ellipticity angle" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.113 seconds)</p>
+<img src="../_images/sphx_glr_alaska_wave_parameter_estimation_001.png" srcset="../_images/sphx_glr_alaska_wave_parameter_estimation_001.png" alt="Rayleigh-wave model fit, Rayleigh-wave phase velocity, Propagation Azimuth, Ellipticity angle" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.013 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-alaska-wave-parameter-estimation-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/892f38a9e78ea36ad99ec854403e4aef/alaska_wave_parameter_estimation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">alaska_wave_parameter_estimation.ipynb</span></code></a></p>

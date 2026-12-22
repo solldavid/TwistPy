@@ -212,6 +212,8 @@
 <li class="toctree-l2"><a class="reference internal" href="examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/beamforming.html">Array Processing: Beamforming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/source_localization.html">Array Processing: Source localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/multicomponent_beamforming.html">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/graefenberg_array.html">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/tilt.html">Tilt correction</a></li>
@@ -283,6 +285,21 @@
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.array_processing.MultiComponentBeamformingArray.html">twistpy.array_processing.MultiComponentBeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.MultiComponentBeamformingArray.add_data.html">twistpy.array_processing.MultiComponentBeamformingArray.add_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.MultiComponentBeamformingArray.beamforming.html">twistpy.array_processing.MultiComponentBeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors.html">twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.MultiComponentBeamformingArray.set_search_space.html">twistpy.array_processing.MultiComponentBeamformingArray.set_search_space</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.html">twistpy.array_processing.BeamPower</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.best.html">twistpy.array_processing.BeamPower.best</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.maximum.html">twistpy.array_processing.BeamPower.maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.wave_type.html">twistpy.array_processing.BeamPower.wave_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.power.html">twistpy.array_processing.BeamPower.power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamPower.axes.html">twistpy.array_processing.BeamPower.axes</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
@@ -468,7 +485,7 @@
                   
   <section id="computation-times">
 <span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>03:44.747</strong> total execution time for 11 files <strong>from all galleries</strong>:</p>
+<p><strong>05:28.695</strong> total execution time for 13 files <strong>from all galleries</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -490,47 +507,55 @@ $(document).ready( function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="examples/dispersion.html#sphx-glr-examples-dispersion-py"><span class="std std-ref">Six-component dispersion analysis</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/dispersion.py</span></code>)</p></td>
-<td><p>02:51.986</p></td>
+<td><p>03:55.440</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="examples/ml_wave_type_estimation.html#sphx-glr-examples-ml-wave-type-estimation-py"><span class="std std-ref">6-C wave type fingerprinting</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ml_wave_type_estimation.py</span></code>)</p></td>
-<td><p>00:24.980</p></td>
+<td><p>00:37.410</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/marsquake.html#sphx-glr-examples-marsquake-py"><span class="std std-ref">3-C Polarization analysis and filtering: Real data example using a marsquake</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/marsquake.py</span></code>)</p></td>
-<td><p>00:09.072</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/graefenberg_array.html#sphx-glr-examples-graefenberg-array-py"><span class="std std-ref">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/graefenberg_array.py</span></code>)</p></td>
+<td><p>00:15.250</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/beamforming.html#sphx-glr-examples-beamforming-py"><span class="std std-ref">Array Processing: Beamforming</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/beamforming.py</span></code>)</p></td>
-<td><p>00:06.687</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/marsquake.html#sphx-glr-examples-marsquake-py"><span class="std std-ref">3-C Polarization analysis and filtering: Real data example using a marsquake</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/marsquake.py</span></code>)</p></td>
+<td><p>00:13.299</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/six_component_wave_parameter_estimation.html#sphx-glr-examples-six-component-wave-parameter-estimation-py"><span class="std std-ref">6-C Polarization Analysis: Time-domain wave parameter estimation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/six_component_wave_parameter_estimation.py</span></code>)</p></td>
-<td><p>00:06.465</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/beamforming.html#sphx-glr-examples-beamforming-py"><span class="std std-ref">Array Processing: Beamforming</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/beamforming.py</span></code>)</p></td>
+<td><p>00:09.744</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/alaska_wave_parameter_estimation.html#sphx-glr-examples-alaska-wave-parameter-estimation-py"><span class="std std-ref">6-C Wave parameter estimation: gulf of alaska earthquake</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alaska_wave_parameter_estimation.py</span></code>)</p></td>
-<td><p>00:03.113</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/six_component_wave_parameter_estimation.html#sphx-glr-examples-six-component-wave-parameter-estimation-py"><span class="std std-ref">6-C Polarization Analysis: Time-domain wave parameter estimation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/six_component_wave_parameter_estimation.py</span></code>)</p></td>
+<td><p>00:08.426</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/3Cpolarization_timefrequency.html#sphx-glr-examples-3cpolarization-timefrequency-py"><span class="std std-ref">3-C Polarization analysis and filtering in the time-frequency domain</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/3Cpolarization_timefrequency.py</span></code>)</p></td>
-<td><p>00:00.946</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/alaska_wave_parameter_estimation.html#sphx-glr-examples-alaska-wave-parameter-estimation-py"><span class="std std-ref">6-C Wave parameter estimation: gulf of alaska earthquake</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alaska_wave_parameter_estimation.py</span></code>)</p></td>
+<td><p>00:05.013</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="examples/3Cpolarization.html#sphx-glr-examples-3cpolarization-py"><span class="std std-ref">3-C Polarization analysis and filtering in the time domain</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/3Cpolarization.py</span></code>)</p></td>
-<td><p>00:00.591</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/3Cpolarization_timefrequency.html#sphx-glr-examples-3cpolarization-timefrequency-py"><span class="std std-ref">3-C Polarization analysis and filtering in the time-frequency domain</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/3Cpolarization_timefrequency.py</span></code>)</p></td>
+<td><p>00:01.435</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="examples/tilt.html#sphx-glr-examples-tilt-py"><span class="std std-ref">Tilt correction</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tilt.py</span></code>)</p></td>
-<td><p>00:00.531</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/3Cpolarization.html#sphx-glr-examples-3cpolarization-py"><span class="std std-ref">3-C Polarization analysis and filtering in the time domain</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/3Cpolarization.py</span></code>)</p></td>
+<td><p>00:00.891</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="examples/tilt.html#sphx-glr-examples-tilt-py"><span class="std std-ref">Tilt correction</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tilt.py</span></code>)</p></td>
+<td><p>00:00.773</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="examples/multicomponent_beamforming.html#sphx-glr-examples-multicomponent-beamforming-py"><span class="std std-ref">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multicomponent_beamforming.py</span></code>)</p></td>
+<td><p>00:00.428</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="examples/source_localization.html#sphx-glr-examples-source-localization-py"><span class="std std-ref">Array Processing: Source localization</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/source_localization.py</span></code>)</p></td>
-<td><p>00:00.224</p></td>
+<td><p>00:00.352</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="examples/stransform.html#sphx-glr-examples-stransform-py"><span class="std std-ref">S-transform</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/stransform.py</span></code>)</p></td>
-<td><p>00:00.153</p></td>
+<td><p>00:00.232</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>

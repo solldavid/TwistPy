@@ -57,7 +57,7 @@
     <link rel="icon" href="../../_static/twistpy.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="twistpy.utils.stransform" href="twistpy.utils.stransform.html" />
+    <link rel="next" title="twistpy.array_processing.MultiComponentBeamformingArray" href="twistpy.array_processing.MultiComponentBeamformingArray.html" />
     <link rel="prev" title="twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors" href="twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -216,6 +216,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/beamforming.html">Array Processing: Beamforming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/source_localization.html">Array Processing: Source localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/multicomponent_beamforming.html">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/graefenberg_array.html">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/tilt.html">Tilt correction</a></li>
@@ -287,6 +289,21 @@
 <li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="twistpy.array_processing.MultiComponentBeamformingArray.html">twistpy.array_processing.MultiComponentBeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.MultiComponentBeamformingArray.add_data.html">twistpy.array_processing.MultiComponentBeamformingArray.add_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.MultiComponentBeamformingArray.beamforming.html">twistpy.array_processing.MultiComponentBeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors.html">twistpy.array_processing.MultiComponentBeamformingArray.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.MultiComponentBeamformingArray.set_search_space.html">twistpy.array_processing.MultiComponentBeamformingArray.set_search_space</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="twistpy.array_processing.BeamPower.html">twistpy.array_processing.BeamPower</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamPower.best.html">twistpy.array_processing.BeamPower.best</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamPower.maximum.html">twistpy.array_processing.BeamPower.maximum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamPower.wave_type.html">twistpy.array_processing.BeamPower.wave_type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamPower.power.html">twistpy.array_processing.BeamPower.power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="twistpy.array_processing.BeamPower.axes.html">twistpy.array_processing.BeamPower.axes</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
@@ -532,11 +549,11 @@ search is performed</p>
       </div>
     </a>
     <a class="right-next"
-       href="twistpy.utils.stransform.html"
+       href="twistpy.array_processing.MultiComponentBeamformingArray.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">twistpy.utils.stransform</p>
+        <p class="prev-next-title">twistpy.array_processing.MultiComponentBeamformingArray</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

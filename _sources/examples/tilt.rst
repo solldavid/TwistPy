@@ -510,7 +510,7 @@ recordings:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x11aaef390>
+    <obspy.core.stream.Stream object at 0x1190bead0>
 
 
 
@@ -544,7 +544,7 @@ make two independent streams containing the tilt angle recording
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x10da377a0>
+    <obspy.core.stream.Stream object at 0x1190e8be0>
 
 
 
@@ -649,7 +649,7 @@ frequency domain (coh)
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x11c02f070>
+    <obspy.core.stream.Stream object at 0x11996d950>
 
 
 
@@ -731,7 +731,7 @@ middle of the housing
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x109d3f2f0>
+    <obspy.core.stream.Stream object at 0x119605450>
 
 
 
@@ -1165,7 +1165,7 @@ Uncomment the following lines in case you want to use latex for type setting
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.530 seconds)
+   **Total running time of the script:** (0 minutes 0.773 seconds)
 
 
 .. _sphx_glr_download_examples_tilt.py:

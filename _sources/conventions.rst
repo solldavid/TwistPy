@@ -112,7 +112,8 @@ Angles
         negative and prograde for positive angles.
 
 Beamforming uses the same axes: the station coordinates are given as North,
-East, and Up.
+East, and Up. Beamforming with several components per station additionally uses
+the conventions for the components and angles on this page.
 
 Converting data
 ---------------

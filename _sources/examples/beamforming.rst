@@ -198,7 +198,7 @@ Specify medium and data parameters for the computation of synthetics:
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x118ba9550>
+    <matplotlib.legend.Legend object at 0x118d82cf0>
 
 
 
@@ -641,7 +641,7 @@ array, it can also be located with a single array, see
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.687 seconds)
+   **Total running time of the script:** (0 minutes 9.744 seconds)
 
 
 .. _sphx_glr_download_examples_beamforming.py:

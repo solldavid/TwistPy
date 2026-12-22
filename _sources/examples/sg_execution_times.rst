@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**03:44.747** total execution time for 11 files **from examples**:
+**05:28.695** total execution time for 13 files **from examples**:
 
 .. container::
 
@@ -33,35 +33,41 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_examples_dispersion.py` (``dispersion.py``)
-     - 02:51.986
+     - 03:55.440
      - 0.0
    * - :ref:`sphx_glr_examples_ml_wave_type_estimation.py` (``ml_wave_type_estimation.py``)
-     - 00:24.980
+     - 00:37.410
+     - 0.0
+   * - :ref:`sphx_glr_examples_graefenberg_array.py` (``graefenberg_array.py``)
+     - 00:15.250
      - 0.0
    * - :ref:`sphx_glr_examples_marsquake.py` (``marsquake.py``)
-     - 00:09.072
+     - 00:13.299
      - 0.0
    * - :ref:`sphx_glr_examples_beamforming.py` (``beamforming.py``)
-     - 00:06.687
+     - 00:09.744
      - 0.0
    * - :ref:`sphx_glr_examples_six_component_wave_parameter_estimation.py` (``six_component_wave_parameter_estimation.py``)
-     - 00:06.465
+     - 00:08.426
      - 0.0
    * - :ref:`sphx_glr_examples_alaska_wave_parameter_estimation.py` (``alaska_wave_parameter_estimation.py``)
-     - 00:03.113
+     - 00:05.013
      - 0.0
    * - :ref:`sphx_glr_examples_3Cpolarization_timefrequency.py` (``3Cpolarization_timefrequency.py``)
-     - 00:00.946
+     - 00:01.435
      - 0.0
    * - :ref:`sphx_glr_examples_3Cpolarization.py` (``3Cpolarization.py``)
-     - 00:00.591
+     - 00:00.891
      - 0.0
    * - :ref:`sphx_glr_examples_tilt.py` (``tilt.py``)
-     - 00:00.531
+     - 00:00.773
+     - 0.0
+   * - :ref:`sphx_glr_examples_multicomponent_beamforming.py` (``multicomponent_beamforming.py``)
+     - 00:00.428
      - 0.0
    * - :ref:`sphx_glr_examples_source_localization.py` (``source_localization.py``)
-     - 00:00.224
+     - 00:00.352
      - 0.0
    * - :ref:`sphx_glr_examples_stransform.py` (``stransform.py``)
-     - 00:00.153
+     - 00:00.232
      - 0.0

@@ -154,6 +154,40 @@ Examples
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The stations do not need to have the same components. Here, we use a hybrid array of three 3-C stations and a single 6-C station, which additionally records rotations.">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_multicomponent_beamforming_thumb.png
+    :alt:
+
+  :doc:`/examples/multicomponent_beamforming`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multicomponent Beamforming: 3-C, 6-C and hybrid arrays</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="We use recordings of the 2018 Mw 7.9 Gulf of Alaska earthquake at the Gräfenberg array in Germany, which consists of 13 broadband stations within an area of about 50 x 100 km. The same earthquake is analyzed with a single 6-C station in another tutorial (sphx_glr_examples_alaska_wave_parameter_estimation.py). The method is explained in sphx_glr_examples_multicomponent_beamforming.py.">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_graefenberg_array_thumb.png
+    :alt:
+
+  :doc:`/examples/graefenberg_array`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multicomponent Beamforming: Surface and body waves at the Gräfenberg array</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="S-transform">
 
 .. only:: html
@@ -221,6 +255,8 @@ Examples
    /examples/ml_wave_type_estimation
    /examples/beamforming
    /examples/source_localization
+   /examples/multicomponent_beamforming
+   /examples/graefenberg_array
    /examples/stransform
    /examples/dispersion
    /examples/tilt

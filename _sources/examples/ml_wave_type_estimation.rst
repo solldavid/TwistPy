@@ -374,7 +374,7 @@ range [0 90] degrees).
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.7041666666666667'!
+    Training successfully completed. Model score on independent test data is '0.7183333333333334'!
     Model has been saved as 'twistpy/SVC_models/nearsurface.pkl'!
 
 
@@ -540,7 +540,7 @@ computations. We therefore downsample the data before we run the analysis:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x120169550>
+    <obspy.core.stream.Stream object at 0x119437c50>
 
 
 
@@ -670,7 +670,7 @@ the S-transform of the vertical translational component.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.980 seconds)
+   **Total running time of the script:** (0 minutes 37.410 seconds)
 
 
 .. _sphx_glr_download_examples_ml_wave_type_estimation.py:

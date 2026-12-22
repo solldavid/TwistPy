@@ -292,7 +292,7 @@ This can be done in the following way:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.072 seconds)
+   **Total running time of the script:** (0 minutes 13.299 seconds)
 
 
 .. _sphx_glr_download_examples_marsquake.py:

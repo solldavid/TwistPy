@@ -307,7 +307,7 @@ Rayleigh wave model fits the data with a likelihoood larger than 0.7.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.113 seconds)
+   **Total running time of the script:** (0 minutes 5.013 seconds)
 
 
 .. _sphx_glr_download_examples_alaska_wave_parameter_estimation.py:

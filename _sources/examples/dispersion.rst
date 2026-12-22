@@ -124,7 +124,7 @@ for the near-surface in the frequency range we are interested in.
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.9106'!
+    Training successfully completed. Model score on independent test data is '0.9196'!
     Model has been saved as 'twistpy/SVC_models/dispersion_analysis2.pkl'!
 
 
@@ -241,7 +241,7 @@ To plot the back-azimuth at a specific frequency, use the plot_baz() method:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 51.986 seconds)
+   **Total running time of the script:** (3 minutes 55.440 seconds)
 
 
 .. _sphx_glr_download_examples_dispersion.py:

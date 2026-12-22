@@ -22,6 +22,8 @@ Some of the tools available in TwistPy are:
 - Dynamic tilt corrections for seismometers using direct rotation measurements.
 - Beamforming (Bartlett, MVDR, and MUSIC algorithm) with plane waves or
   spherical waves, e.g., for source localization.
+- Beamforming with three-component, six-component, and hybrid arrays to separate
+  different wave types.
 - Forward and inverse S-transform (Stockwell transform).
 
 .. toctree::

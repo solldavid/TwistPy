@@ -1,9 +1,8 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-theme="light">
+<html lang="en" data-content_root="../../" data-theme="light">
 
   <head>
     <meta charset="utf-8" />
@@ -16,70 +15,74 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
-  
-  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/sphinx_highlight.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/twistpy/array_processing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://twistpy.org/_modules/twistpy/array_processing.html" />
-    <link rel="shortcut icon" href="../../_static/twistpy.ico"/>
+    <link rel="icon" href="../../_static/twistpy.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
   </head>
+  <body data-default-mode="light">
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -87,7 +90,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -95,16 +97,67 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
   
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -117,6 +170,9 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
+  
+    
   
 
 <a class="navbar-brand logo" href="../../index.html">
@@ -124,69 +180,78 @@
   
   
   
+  
     
     
     
-    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="Logo image"/>
-    <script>document.write(`<img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Instructions</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/six_component_wave_parameter_estimation.html">6-C Polarization Analysis: Time-domain wave parameter estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/alaska_wave_parameter_estimation.html">6-C Wave parameter estimation: gulf of alaska earthquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/beamforming.html">Array Processing: Beamforming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/source_localization.html">Array Processing: Source localization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/tilt.html">Tilt correction</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation:</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">TwistPy API</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">TwistPy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.filter.html">twistpy.polarization.TimeDomainAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.plot.html">twistpy.polarization.TimeDomainAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.save.html">twistpy.polarization.TimeDomainAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.filter.html">twistpy.polarization.TimeFrequencyAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.plot.html">twistpy.polarization.TimeFrequencyAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.save.html">twistpy.polarization.TimeFrequencyAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.polarization_vector.html">twistpy.polarization.PolarizationModel3C.polarization_vector</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.plot.html">twistpy.polarization.DispersionAnalysis.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.plot_baz.html">twistpy.polarization.DispersionAnalysis.plot_baz</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.save.html">twistpy.polarization.DispersionAnalysis.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.classify.html">twistpy.polarization.TimeDomainAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.plot.html">twistpy.polarization.TimeDomainAnalysis6C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.save.html">twistpy.polarization.TimeDomainAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.classify.html">twistpy.polarization.TimeFrequencyAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.filter.html">twistpy.polarization.TimeFrequencyAnalysis6C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification.html">twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification</a></li>
@@ -194,33 +259,35 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.save.html">twistpy.polarization.TimeFrequencyAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.compute_steering_vectors.html">twistpy.polarization.EstimatorConfiguration.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.search_grid.html">twistpy.polarization.EstimatorConfiguration.search_grid</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.load_model.html">twistpy.polarization.SupportVectorMachine.load_model</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.train.html">twistpy.polarization.SupportVectorMachine.train</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.polarization_vector.html">twistpy.polarization.PolarizationModel6C.polarization_vector</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.tilt.correction.remove_tilt.html">twistpy.tilt.correction.remove_tilt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.tilt.correction.transfer_function.html">twistpy.tilt.correction.transfer_function</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.add_data.html">twistpy.array_processing.BeamformingArray.add_data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.istransform.html">twistpy.utils.istransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.load_analysis.html">twistpy.utils.load_analysis</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">References:</span></p>
 <ul class="nav bd-sidenav">
@@ -236,14 +303,19 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -252,14 +324,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -288,7 +360,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -301,23 +373,24 @@
 </button>
 
 
-<script>
-document.write(`
-  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
-    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
-    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
-  </button>
-`);
-</script>
 
-<script>
-document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
 
 </div></div>
       
@@ -341,49 +414,90 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
   <h1>Source code for twistpy.array_processing</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span>
+<span></span><span class="c1"># Copyright (C) 2022 The TwistPy Developers</span>
+<span class="sd">"""Beamforming for seismic arrays."""</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">axes</span>
-<span class="kn">from</span> <span class="nn">obspy.core</span> <span class="kn">import</span> <span class="n">Stream</span><span class="p">,</span> <span class="n">UTCDateTime</span>
-<span class="kn">from</span> <span class="nn">scipy.fft</span> <span class="kn">import</span> <span class="n">rfft</span>
-<span class="kn">from</span> <span class="nn">scipy.linalg</span> <span class="kn">import</span> <span class="n">pinvh</span>
-<span class="kn">from</span> <span class="nn">spectrum</span> <span class="kn">import</span> <span class="n">dpss</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">obspy.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stream</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">rfft</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">pinvh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">dpss</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">grid_axis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._log</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
+
+<span class="c1"># Number of grid points for which the beam power is computed at once</span>
+<span class="n">CHUNK_SIZE</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">16</span>
 
 
-<div class="viewcode-block" id="BeamformingArray"><a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.html#twistpy.array_processing.BeamformingArray">[docs]</a><span class="k">class</span> <span class="nc">BeamformingArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Beamforming for arbitrarily-shaped arrays.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_search_axis</span><span class="p">(</span><span class="n">limits</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the values of a parameter that is either known or searched."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">limits</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">grid_axis</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">limits</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
-<span class="sd">    This class serves as an interface to apply various beamforming techniques to single-component data recorded on</span>
-<span class="sd">    arbitrarly-shaped arrays. It makes use of the multi-taper method for spectral estimation [1],[2].</span>
-<span class="sd">    Currently, the available beamforming methods are: BARTLETT beamforming, MVDR (Capon) beamforming, and the MUSIC</span>
-<span class="sd">    algorithm.</span>
+
+<div class="viewcode-block" id="BeamformingArray">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.html#twistpy.array_processing.BeamformingArray">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BeamformingArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Beamforming for arbitrarily-shaped arrays.</span>
+
+<span class="sd">    This class serves as an interface to apply various beamforming techniques</span>
+<span class="sd">    to single-component data recorded on arbitrarily-shaped arrays. It makes</span>
+<span class="sd">    use of the multi-taper method for spectral estimation [1],[2]. Currently,</span>
+<span class="sd">    the available beamforming methods are: BARTLETT beamforming, MVDR (Capon)</span>
+<span class="sd">    beamforming, and the MUSIC algorithm.</span>
 
 <span class="sd">    Example usage::</span>
 
 <span class="sd">        # Instantiate an array object with a name and receiver coordinates</span>
-<span class="sd">        array = BeamformingArray(name=&#39;My Array&#39;, coordinates=coordinates)</span>
+<span class="sd">        array = BeamformingArray(name="My Array", coordinates=coordinates)</span>
 
 <span class="sd">        # Provide waveform data to the array object:</span>
 <span class="sd">        array.add_data(data=ObsPyStream)</span>
 
 <span class="sd">        # Pre-compute the phase delays inside the array for a set of candidate</span>
 <span class="sd">        # plane-waves (so-called steering vectors):</span>
-<span class="sd">        array.compute_steering_vectors(frequency=50, intra_array_velocity=(2000, 3000, 100),</span>
-<span class="sd">        inclination=(0, 90, 1), azimuth=(0, 360, 1))</span>
+<span class="sd">        array.compute_steering_vectors(</span>
+<span class="sd">            intra_array_velocity=(2000, 3000, 100),</span>
+<span class="sd">            inclination=(0, 90, 1),</span>
+<span class="sd">            azimuth=(0, 360, 1),</span>
+<span class="sd">        )</span>
+
+<span class="sd">        # Alternatively, use sources close to the array as candidates to</span>
+<span class="sd">        # locate a source:</span>
+<span class="sd">        array.compute_spherical_steering_vectors(</span>
+<span class="sd">            x=(-50, 50, 1),</span>
+<span class="sd">            y=(-50, 50, 1),</span>
+<span class="sd">            z=(-100, 0, 1),</span>
+<span class="sd">            intra_array_velocity=2000,</span>
+<span class="sd">        )</span>
 
 <span class="sd">        # Perform beamforming, which yields the estimation function P:</span>
-<span class="sd">        P = array.beamforming(method=&#39;MUSIC&#39;, eventtime = UTCDateTime, frequency_band=(45, 55),</span>
-<span class="sd">        window=5, number_of_sources=1)</span>
+<span class="sd">        P = array.beamforming(</span>
+<span class="sd">            method="MUSIC",</span>
+<span class="sd">            event_time=UTCDateTime,</span>
+<span class="sd">            frequency_band=(45, 55),</span>
+<span class="sd">            window=5,</span>
+<span class="sd">            number_of_sources=1,</span>
+<span class="sd">        )</span>
 
 <span class="sd">    .. hint::</span>
-<span class="sd">            [1] Meng et al. (2011). A window into the complexity of the dynamic rupture of the 2011 Mw 9 Tohoku-Oki</span>
-<span class="sd">            earthquake, GRL, https://doi.org/10.1029/2011GL048118</span>
+<span class="sd">            [1] Meng et al. (2011). A window into the complexity of the dynamic</span>
+<span class="sd">            rupture of the 2011 Mw 9 Tohoku-Oki earthquake, GRL,</span>
+<span class="sd">            https://doi.org/10.1029/2011GL048118</span>
 
-<span class="sd">            [2] Meng et al. (2012). High-resoultion backprojection at regional distance. JGR:</span>
+<span class="sd">            [2] Meng et al. (2012). High-resoultion backprojection at regional</span>
+<span class="sd">            distance. JGR:</span>
 <span class="sd">            https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2011JB008702</span>
 
 <span class="sd">    Parameters</span>
@@ -391,10 +505,12 @@ document.write(`
 <span class="sd">    name : :obj:`str`</span>
 <span class="sd">        Array name</span>
 <span class="sd">    coordinates : :obj:`~numpy.ndarray`</span>
-<span class="sd">        Coordinates of each receiver. Array of dimensions (Nx3), with N being the number of receivers</span>
+<span class="sd">        Coordinates of each receiver. Array of dimensions (Nx3), with N being</span>
+<span class="sd">        the number of receivers</span>
 <span class="sd">    reference_receiver : :obj:`int`</span>
-<span class="sd">        Index of receiver to use as a reference station (time delays are computed relative to</span>
-<span class="sd">        this receiver). Defaults to 0 (the first receiver that is passed)</span>
+<span class="sd">        Index of receiver to use as a reference station (time delays are</span>
+<span class="sd">        computed relative to this receiver). Defaults to 0 (the first receiver</span>
+<span class="sd">        that is passed)</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -405,275 +521,381 @@ document.write(`
 <span class="sd">    steering_vectors : :obj:`~numpy.ndarray`</span>
 <span class="sd">        Steering vectors used for beamforming.</span>
 <span class="sd">    has_data : :obj:`bool`</span>
-<span class="sd">        True if wqveform data was already added to this array object.</span>
+<span class="sd">        True if waveform data was already added to this array object.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-        <span class="n">coordinates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="n">coordinates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">reference_receiver</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Instantiates a BeamformingArray() object</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="k">if</span> <span class="n">coordinates</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                <span class="s2">&quot;Array coordinates need to be specified when instantiating an object of this class!&quot;</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"Array coordinates need to be specified when instantiating "</span>
+                <span class="s2">"an object of this class!"</span>
             <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="o">=</span> <span class="n">coordinates</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reference_receiver</span> <span class="o">=</span> <span class="n">reference_receiver</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">:</span> <span class="n">Stream</span> <span class="o">=</span> <span class="n">Stream</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">has_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_delays</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_grid_shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">has_steering_vectors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="BeamformingArray.beamforming"><a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html#twistpy.array_processing.BeamformingArray.beamforming">[docs]</a>    <span class="k">def</span> <span class="nf">beamforming</span><span class="p">(</span>
+<div class="viewcode-block" id="BeamformingArray.beamforming">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html#twistpy.array_processing.BeamformingArray.beamforming">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">beamforming</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913, PLR0917</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;MUSIC&quot;</span><span class="p">,</span>
-        <span class="n">event_time</span><span class="p">:</span> <span class="n">UTCDateTime</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"MUSIC"</span><span class="p">,</span>
+        <span class="n">event_time</span><span class="p">:</span> <span class="n">UTCDateTime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">frequency_band</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mf">90.0</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">),</span>
         <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
         <span class="n">number_of_sources</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">diagonal_loading</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">time_bandwidth_product</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute beam power at specified time window location for this instance of class BeamformingArray.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Compute the beam power at the specified time window location.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        method : :obj:`str`, default=&#39;MUSIC&#39;</span>
+<span class="sd">        method : :obj:`str`, default='MUSIC'</span>
 <span class="sd">             Beamforming method to use.</span>
 
-<span class="sd">             .. hint:: &#39;BARTLETT&#39;: Conventional beamforming.</span>
+<span class="sd">             .. hint:: 'BARTLETT': Conventional beamforming.</span>
 
-<span class="sd">                &#39;MVDR&#39;: Minimum Variance Distortionless Response beamformer or Capon beamformer. In seismology,</span>
-<span class="sd">                often referred to as FK method.</span>
+<span class="sd">                'MVDR': Minimum Variance Distortionless Response beamformer or</span>
+<span class="sd">                Capon beamformer. In seismology, often referred to as FK</span>
+<span class="sd">                method.</span>
 
-<span class="sd">                &#39;MUSIC&#39;: Multiple Signal Classification.</span>
+<span class="sd">                'MUSIC': Multiple Signal Classification.</span>
 <span class="sd">        event_time : :obj:`~obspy.core.datetime.UTCDateTime`</span>
 <span class="sd">            Start time of the analysis window</span>
 <span class="sd">        frequency_band : :obj:`tuple`</span>
-<span class="sd">            Frequency band over which beamforming is performed, specified as (minimum_frequency, maximum_frequency).</span>
-<span class="sd">            (Covariance matrices are averaged within this frequency band)</span>
+<span class="sd">            Frequency band over which beamforming is performed, specified as</span>
+<span class="sd">            (minimum_frequency, maximum_frequency). (Covariance matrices are</span>
+<span class="sd">            averaged within this frequency band)</span>
 <span class="sd">        window : :obj:`float`</span>
-<span class="sd">            Length of the time window defined as the number of dominant periods included in the window,</span>
-<span class="sd">            where the dominant period is defined as 1/mean(minimum_frequency, maximum_frequency))</span>
+<span class="sd">            Length of the time window defined as the number of dominant periods</span>
+<span class="sd">            included in the window, where the dominant period is defined as</span>
+<span class="sd">            1/mean(minimum_frequency, maximum_frequency))</span>
 <span class="sd">        number_of_sources : :obj:`int`</span>
-<span class="sd">             Number of sources that are estimated  (only relevant for MUSIC, defaults to 1)</span>
+<span class="sd">             Number of sources that are estimated  (only relevant for MUSIC,</span>
+<span class="sd">             defaults to 1)</span>
+<span class="sd">        diagonal_loading : :obj:`float`, default=0.1</span>
+<span class="sd">            Value that is added to the diagonal of the covariance matrix</span>
+<span class="sd">            before it is inverted, as a fraction of its mean eigenvalue. This</span>
+<span class="sd">            stabilizes the estimate for short and noisy time windows. Use 0 to</span>
+<span class="sd">            disable it (only relevant for MVDR).</span>
+<span class="sd">        time_bandwidth_product : :obj:`float`, default=2.0</span>
+<span class="sd">            Time-half-bandwidth product of the tapers that are used to estimate</span>
+<span class="sd">            the spectra (at least 1). Larger values use more tapers, which can</span>
+<span class="sd">            help to separate several sources in short time windows. However,</span>
+<span class="sd">            they also mix in more energy from outside of the frequency band,</span>
+<span class="sd">            which makes velocity estimates less accurate.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        P : :obj:`~numpy.ndarray`</span>
-<span class="sd">            Beampower as an array of shape (N_incilination_grid, N_azimuth_grid, N_velocity_grid)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            Beampower as an array of shape (N_inclination_grid,</span>
+<span class="sd">            N_azimuth_grid, N_velocity_grid) for plane waves or (N_x_grid,</span>
+<span class="sd">            N_y_grid, N_z_grid, N_velocity_grid) for spherical waves</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_data</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;There is no data attached to this Array yet&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"There is no data attached to the array '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' yet!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_steering_vectors</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                <span class="s2">&quot;Steering vectors need to be precomputed for this Array!&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"Steering vectors need to be precomputed for the array "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'!"</span>
             <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">event_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The start time of the analysis window must be specified!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span>
         <span class="n">window_length_samples</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
-            <span class="n">window</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">frequency_band</span><span class="p">)</span>
+            <span class="n">window</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">frequency_band</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="n">data_windowed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span>
             <span class="n">starttime</span><span class="o">=</span><span class="n">event_time</span><span class="p">,</span>
-            <span class="n">endtime</span><span class="o">=</span><span class="n">event_time</span> <span class="o">+</span> <span class="p">(</span><span class="n">window_length_samples</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span>
+            <span class="n">endtime</span><span class="o">=</span><span class="n">event_time</span> <span class="o">+</span> <span class="p">(</span><span class="n">window_length_samples</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">tr</span><span class="o">.</span><span class="n">data</span> <span class="k">for</span> <span class="n">tr</span> <span class="ow">in</span> <span class="n">data_windowed</span><span class="p">])</span>
-
-        <span class="c1"># Rule of thumb is used here to compute the number of taper windows</span>
-        <span class="n">Nw</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
-            <span class="mi">1</span><span class="p">,</span>
-            <span class="nb">int</span><span class="p">(</span>
-                <span class="mi">2</span>
-                <span class="o">*</span> <span class="p">(</span><span class="n">window_length_samples</span> <span class="o">/</span> <span class="n">data_windowed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span><span class="p">)</span>
-                <span class="o">*</span> <span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="n">frequency_band</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-            <span class="p">),</span>
+        <span class="n">covariance</span><span class="p">,</span> <span class="n">frequency</span> <span class="o">=</span> <span class="n">_band_covariance</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">,</span> <span class="n">time_bandwidth_product</span><span class="p">,</span> <span class="n">frequency_band</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
         <span class="p">)</span>
-        <span class="n">C</span> <span class="o">=</span> <span class="n">cmmt</span><span class="p">(</span>
-            <span class="n">data</span><span class="p">,</span> <span class="n">Nw</span><span class="p">,</span> <span class="n">freq_band</span><span class="o">=</span><span class="n">frequency_band</span><span class="p">,</span> <span class="n">fsamp</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
-        <span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_beamforming</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">number_of_sources</span><span class="o">=</span><span class="n">number_of_sources</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">P</span><span class="p">)</span></div>
+        <span class="c1"># The phase of the averaged covariance matrix corresponds to the mean</span>
+        <span class="c1"># frequency. Any other frequency leads to a biased velocity.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_steering_vectors</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_beamforming</span><span class="p">(</span>
+                <span class="n">covariance</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+                <span class="n">number_of_sources</span><span class="o">=</span><span class="n">number_of_sources</span><span class="p">,</span>
+                <span class="n">diagonal_loading</span><span class="o">=</span><span class="n">diagonal_loading</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
 
-<div class="viewcode-block" id="BeamformingArray.add_data"><a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.add_data.html#twistpy.array_processing.BeamformingArray.add_data">[docs]</a>    <span class="k">def</span> <span class="nf">add_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Stream</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add data in ObsPy stream format to this instance of class BeamformingArray.</span>
+
+<div class="viewcode-block" id="BeamformingArray.add_data">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.add_data.html#twistpy.array_processing.BeamformingArray.add_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Stream</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add data in ObsPy stream format to the array.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        data : :obj:`~obspy.core.stream.Stream`</span>
-<span class="sd">            ObsPy stream of len(N) containing the seismic data for each receiver in the array</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Stream</span><span class="p">),</span> <span class="s2">&quot;Data must be in Stream format!&quot;</span>
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">,</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Number of traces in data (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">Stream</span><span class="p">)</span><span class="si">}</span><span class="s2">) does not agree with number of statioon in &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;array (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="si">}</span><span class="s2">) &quot;</span>
-        <span class="p">)</span>
+<span class="sd">            ObsPy stream of len(N) containing the seismic data for each</span>
+<span class="sd">            receiver in the array</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Stream</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Data must be in Stream format!"</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Number of traces in data (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">) does not agree with "</span>
+                <span class="sa">f</span><span class="s2">"number of stations in array (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="si">}</span><span class="s2">)!"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">has_data</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data successfully added to the BeamformingArray object!&quot;</span><span class="p">)</span></div>
+        <span class="n">report</span><span class="p">(</span><span class="s2">"Data successfully added to the BeamformingArray object!"</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="BeamformingArray.compute_steering_vectors"><a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html#twistpy.array_processing.BeamformingArray.compute_steering_vectors">[docs]</a>    <span class="k">def</span> <span class="nf">compute_steering_vectors</span><span class="p">(</span>
+
+<div class="viewcode-block" id="BeamformingArray.compute_steering_vectors">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html#twistpy.array_processing.BeamformingArray.compute_steering_vectors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_steering_vectors</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-        <span class="n">intra_array_velocity</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6000</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">intra_array_velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="mi">6000</span><span class="p">,</span>
         <span class="n">inclination</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
         <span class="n">azimuth</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Precompute the steering vectors</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Set up the steering vectors of plane waves.</span>
 
-<span class="sd">        Compute the steering vectors for the specified parameter range. For parameters that are specified as a tuple,</span>
-<span class="sd">        the grid search is performed over the range: (min_value, max_value, increment)</span>
+<span class="sd">        Compute the steering vectors for the specified parameter range. For</span>
+<span class="sd">        parameters that are specified as a tuple, the grid search is performed</span>
+<span class="sd">        over the range: (min_value, max_value, increment)</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">            frequency : :obj:`float`</span>
-<span class="sd">                Discrete frequency at which beamforming is performed</span>
+<span class="sd">            frequency : :obj:`float`, optional</span>
+<span class="sd">                Frequency at which the attribute steering_vectors is computed.</span>
+<span class="sd">                It has no influence on :meth:`beamforming`, which always</span>
+<span class="sd">                recomputes the steering vectors at the mean frequency of the</span>
+<span class="sd">                analyzed frequency band.</span>
 <span class="sd">            intra_array_velocity : :obj:`float` or :obj:`tuple`</span>
-<span class="sd">                Specifies the velocity as a float (if known) or grid over which search is performed</span>
+<span class="sd">                Specifies the velocity as a float (if known) or grid over which</span>
+<span class="sd">                search is performed</span>
 <span class="sd">            inclination : :obj:`tuple`</span>
 <span class="sd">                Specifies inclination grid over which search is performed</span>
 <span class="sd">            azimuth : :obj:`tuple`</span>
 <span class="sd">                Specifies azimuth grid over which search is performed</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">intra_array_velocity</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-            <span class="n">velocity_gridded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span>
-                <span class="n">intra_array_velocity</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                <span class="n">intra_array_velocity</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">intra_array_velocity</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-                <span class="n">intra_array_velocity</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-            <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">velocity_gridded</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">velocity_gridded</span> <span class="o">=</span> <span class="n">intra_array_velocity</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">inclination_gridded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">inclination</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-        <span class="p">)</span>
-        <span class="n">azimuth_gridded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">inclination_gridded</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">azimuth_gridded</span><span class="p">)</span>
-        <span class="n">inclination_gridded</span><span class="p">,</span> <span class="n">azimuth_gridded</span><span class="p">,</span> <span class="n">velocity_gridded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span>
-            <span class="n">inclination_gridded</span><span class="p">,</span> <span class="n">azimuth_gridded</span><span class="p">,</span> <span class="n">velocity_gridded</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span>
-        <span class="p">)</span>
-        <span class="n">coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">reference_receiver</span><span class="p">,</span> <span class="p">:],</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">wave_vector_x</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">inclination_gridded</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">azimuth_gridded</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="n">wave_vector_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">inclination_gridded</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">azimuth_gridded</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="n">wave_vector_z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">inclination_gridded</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="n">wave_vector_x</span><span class="p">,</span> <span class="n">wave_vector_y</span><span class="p">,</span> <span class="n">wave_vector_z</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">wave_vector_x</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">wave_vector_y</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">wave_vector_z</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">wave_number</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">/</span> <span class="n">velocity_gridded</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="n">wave_number</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">wave_number</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
-        <span class="n">coordinates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
-        <span class="n">steering_vectors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
-            <span class="mi">1</span><span class="n">j</span>
-            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">wave_number</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">)),</span>
-                <span class="p">(</span>
-                    <span class="n">wave_vector_x</span> <span class="o">*</span> <span class="n">coordinates</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-                    <span class="o">+</span> <span class="n">wave_vector_y</span> <span class="o">*</span> <span class="n">coordinates</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-                    <span class="o">+</span> <span class="n">wave_vector_z</span> <span class="o">*</span> <span class="n">coordinates</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-                <span class="p">),</span>
+<span class="sd">        """</span>
+        <span class="n">velocity</span> <span class="o">=</span> <span class="n">_search_axis</span><span class="p">(</span><span class="n">intra_array_velocity</span><span class="p">)</span>
+        <span class="n">inclination</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">grid_axis</span><span class="p">(</span><span class="n">inclination</span><span class="p">))</span>
+        <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">grid_axis</span><span class="p">(</span><span class="n">azimuth</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">inclination</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">velocity</span><span class="p">)</span>
+        <span class="n">inclination</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">velocity</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">grid</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span>
+                <span class="n">inclination</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span>
             <span class="p">)</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span> <span class="o">=</span> <span class="n">steering_vectors</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">N</span>
-        <span class="p">)</span>  <span class="c1"># Ensure that steering vectors are unit vectors</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">has_steering_vectors</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Steering vectors computed!&quot;</span><span class="p">)</span></div>
+        <span class="n">coordinates</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">reference_receiver</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="p">)</span>
+        <span class="n">directions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">inclination</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">azimuth</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">inclination</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">azimuth</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">inclination</span><span class="p">),</span>
+            <span class="p">],</span>
+            <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Delay at each station relative to the reference receiver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_delays</span><span class="p">(</span>
+            <span class="n">directions</span> <span class="o">@</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">T</span> <span class="o">/</span> <span class="n">velocity</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span>
+            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span><span class="p">),</span>
+            <span class="n">frequency</span><span class="p">,</span>
+        <span class="p">)</span></div>
 
-    <span class="k">def</span> <span class="nf">_beamforming</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">C</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;MUSIC&quot;</span><span class="p">,</span> <span class="n">number_of_sources</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute beam power.</span>
+
+<div class="viewcode-block" id="BeamformingArray.compute_spherical_steering_vectors">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html#twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_spherical_steering_vectors</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">,</span>
+        <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">,</span>
+        <span class="n">z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">,</span>
+        <span class="n">intra_array_velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="mi">6000</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Set up the steering vectors of spherical waves.</span>
+
+<span class="sd">        In contrast to :meth:`compute_steering_vectors`, which assumes that</span>
+<span class="sd">        plane waves arrive at the array, the candidates are point sources in a</span>
+<span class="sd">        homogeneous medium. This makes it possible to locate a source that is</span>
+<span class="sd">        close to the array. Far away from the array, the wavefronts become</span>
+<span class="sd">        plane, so that only the direction of the source is resolved.</span>
+
+<span class="sd">        For parameters that are specified as a tuple, the grid search is</span>
+<span class="sd">        performed over the range: (min_value, max_value, increment)</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">         C : :obj:`~numpy.ndarray` of :obj:`numpy.complex128`</span>
-<span class="sd">             Covariance matrix</span>
-<span class="sd">         method : :obj:`str`</span>
-<span class="sd">             Beamforming method to use.</span>
+<span class="sd">            x : :obj:`float` or :obj:`tuple`</span>
+<span class="sd">                Source location along the first coordinate axis of the array</span>
+<span class="sd">            y : :obj:`float` or :obj:`tuple`</span>
+<span class="sd">                Source location along the second coordinate axis of the array</span>
+<span class="sd">            z : :obj:`float` or :obj:`tuple`</span>
+<span class="sd">                Source location along the third coordinate axis of the array</span>
+<span class="sd">            intra_array_velocity : :obj:`float` or :obj:`tuple`</span>
+<span class="sd">                Specifies the velocity as a float (if known) or grid over which</span>
+<span class="sd">                search is performed</span>
+<span class="sd">            frequency : :obj:`float`, optional</span>
+<span class="sd">                Frequency at which the attribute steering_vectors is computed.</span>
+<span class="sd">                It has no influence on :meth:`beamforming`.</span>
 
-<span class="sd">             ..hint:: &#39;BARTLETT&#39;: Conventional beamforming.</span>
+<span class="sd">        """</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">_search_axis</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span> <span class="k">for</span> <span class="n">limits</span> <span class="ow">in</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)]</span>
+        <span class="n">velocity</span> <span class="o">=</span> <span class="n">_search_axis</span><span class="p">(</span><span class="n">intra_array_velocity</span><span class="p">)</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="o">*</span><span class="n">axes</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">distances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="o">-</span> <span class="n">sources</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span>
+        <span class="p">)</span>
+        <span class="c1"># Path difference of each station to the reference receiver</span>
+        <span class="n">distances</span> <span class="o">-=</span> <span class="n">distances</span><span class="p">[:,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">reference_receiver</span><span class="p">]]</span>
+        <span class="n">delays</span> <span class="o">=</span> <span class="n">distances</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span> <span class="o">/</span> <span class="n">velocity</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">velocity</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_delays</span><span class="p">(</span>
+            <span class="n">delays</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">),</span>
+            <span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span><span class="p">),</span>
+            <span class="n">frequency</span><span class="p">,</span>
+        <span class="p">)</span></div>
 
-<span class="sd">                &#39;MVDR&#39;: Minimum Variance Distortionless Response beamformer or</span>
-<span class="sd">                 Capon beamformer. In seismology, often referred to as FK method.</span>
 
-<span class="sd">                &#39;MUSIC&#39;: Multiple Signal Classification.</span>
-<span class="sd">         number_of_sources : :obj:`int`</span>
-<span class="sd">             Number of sources that are estimated  (only relevant for MUSIC, defaults to 1)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_delays</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">delays</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">grid_shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the delays at each station for all points of the search grid."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_delays</span> <span class="o">=</span> <span class="n">delays</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_grid_shape</span> <span class="o">=</span> <span class="n">grid_shape</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">frequency</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_steering_vectors</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_steering_vectors</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">report</span><span class="p">(</span><span class="s2">"Steering vectors computed!"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_steering_vectors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute the steering vectors at the given frequency."""</span>
+        <span class="c1"># Ensure that steering vectors are unit vectors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+            <span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_delays</span>
+        <span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_beamforming</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">covariance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"MUSIC"</span><span class="p">,</span>
+        <span class="n">number_of_sources</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">diagonal_loading</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute beam power.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        covariance : :obj:`~numpy.ndarray` of :obj:`numpy.complex128`</span>
+<span class="sd">            Covariance matrix</span>
+<span class="sd">        method : :obj:`str`</span>
+<span class="sd">            Beamforming method to use, either 'MUSIC', 'MVDR', or 'BARTLETT'</span>
+<span class="sd">        number_of_sources : :obj:`int`</span>
+<span class="sd">            Number of sources that are estimated  (only relevant for MUSIC,</span>
+<span class="sd">            defaults to 1)</span>
+<span class="sd">        diagonal_loading : :obj:`float`</span>
+<span class="sd">            Diagonal loading as a fraction of the mean eigenvalue of the</span>
+<span class="sd">            covariance matrix (only relevant for MVDR)</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        P : :obj:`~numpy.ndarray`</span>
-<span class="sd">            Beampower as an array of shape (N_incilination_grid, N_azimuth_grid, N_velocity_grid)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;MUSIC&quot;</span><span class="p">:</span>
-            <span class="n">evalues</span><span class="p">,</span> <span class="n">evectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
-            <span class="n">noise_space</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="p">(</span><span class="n">evectors</span><span class="p">[:,</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">-</span> <span class="n">number_of_sources</span><span class="p">])</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">getH</span><span class="p">(</span><span class="n">evectors</span><span class="p">[:,</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">-</span> <span class="n">number_of_sources</span><span class="p">])</span>
+<span class="sd">            Beampower as an array of shape (N_inclination_grid,</span>
+<span class="sd">            N_azimuth_grid, N_velocity_grid) for plane waves or (N_x_grid,</span>
+<span class="sd">            N_y_grid, N_z_grid, N_velocity_grid) for spherical waves</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"MUSIC"</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">eigenvectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span>
+            <span class="n">noise</span> <span class="o">=</span> <span class="n">eigenvectors</span><span class="p">[:,</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">-</span> <span class="n">number_of_sources</span><span class="p">]</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">noise</span> <span class="o">@</span> <span class="n">noise</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"MVDR"</span><span class="p">:</span>
+            <span class="n">mean_eigenvalue</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span><span class="o">.</span><span class="n">real</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">pinvh</span><span class="p">(</span>
+                <span class="n">covariance</span>
+                <span class="o">+</span> <span class="n">diagonal_loading</span> <span class="o">*</span> <span class="n">mean_eigenvalue</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">)</span>
             <span class="p">)</span>
-            <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
-                <span class="s2">&quot;sn, nk, sk-&gt;s&quot;</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span>
-                <span class="n">noise_space</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">,</span>
-                <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;MVDR&quot;</span><span class="p">:</span>
-            <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
-                <span class="s2">&quot;sn, nk, sk-&gt;s&quot;</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span>
-                <span class="n">pinvh</span><span class="p">(</span><span class="n">C</span><span class="p">),</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">,</span>
-                <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;BARTLETT&quot;</span><span class="p">:</span>
-            <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
-                <span class="s2">&quot;sn, nk, sk-&gt;s&quot;</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span>
-                <span class="n">C</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">,</span>
-                <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"BARTLETT"</span><span class="p">:</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">covariance</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unknown beam-forming method: &#39;</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&#39;!. Available methods are: &#39;MUSIC&#39;, &#39;BARTLETT&#39;, &#39;MVDR&#39;!&quot;</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Unknown beam-forming method: '</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">'! Available methods "</span>
+                <span class="s2">"are: 'MUSIC', 'BARTLETT', 'MVDR'!"</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_inc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_azi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_vel</span><span class="p">))</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="c1"># Limit the memory that is needed for large search grids</span>
+        <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">matrix</span> <span class="o">*</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">,</span>
+                    <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">steering_vectors</span><span class="p">)</span> <span class="o">//</span> <span class="n">CHUNK_SIZE</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"BARTLETT"</span><span class="p">:</span>
+            <span class="n">power</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">power</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grid_shape</span><span class="p">)</span></div>
 
 
-<span class="k">class</span> <span class="nc">GradiometryArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute rotation and strain from small-aperture array of three-component receivers.&quot;&quot;&quot;</span>
 
-    <span class="k">pass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GradiometryArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute rotation and strain from small-aperture arrays."""</span>
 
 
-<span class="k">def</span> <span class="nf">cmmt</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Nw</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">freq_band</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">fsamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute array data covariance matrix using the multitaper method</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cmmt</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">Nw</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>  <span class="c1"># noqa: N803</span>
+    <span class="n">freq_band</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
+    <span class="n">fsamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute array data covariance matrix using the multitaper method.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    data : :obj:`~numpy.ndarray`</span>
-<span class="sd">        Data as an array of dimensions (NxNt) with N being the number of stations in the array and Nt the number of time</span>
-<span class="sd">        samples.</span>
-<span class="sd">    Nw : :obj:`int`</span>
-<span class="sd">        Number of tapers to use for the multi-taper method</span>
+<span class="sd">        Data as an array of dimensions (NxNt) with N being the number of</span>
+<span class="sd">        stations in the array and Nt the number of time samples.</span>
+<span class="sd">    Nw : :obj:`float`</span>
+<span class="sd">        Time-half-bandwidth product of the tapers. The spectra are estimated</span>
+<span class="sd">        from the 2 * Nw - 1 tapers that are well concentrated in frequency.</span>
 <span class="sd">    freq_band : :obj:`tuple`</span>
-<span class="sd">         Frequency band within which covariance matrices are averaged as (fmin, fmax)</span>
+<span class="sd">         Frequency band within which covariance matrices are averaged as (fmin,</span>
+<span class="sd">         fmax)</span>
 <span class="sd">    fsamp : :obj:`float`</span>
 <span class="sd">        Sampling rate of the data in Hz</span>
 
@@ -682,185 +904,175 @@ document.write(`
 <span class="sd">    C : :obj:`~numpy.ndarray` of :obj:`~numpy.complex128`</span>
 <span class="sd">        Covariance matrix averaged within specified frequency band.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Number of stations (m), time sampling points (Nx)</span>
-    <span class="n">N</span><span class="p">,</span> <span class="n">Nt</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span>
-    <span class="c1"># Next power of 2 (for FFT)</span>
-    <span class="n">NFFT</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">Nt</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_band_covariance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Nw</span><span class="p">,</span> <span class="n">freq_band</span><span class="p">,</span> <span class="n">fsamp</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
-    <span class="c1"># For very short windows, the frequency resolution might suffer</span>
-    <span class="k">if</span> <span class="n">NFFT</span> <span class="o">&lt;</span> <span class="mi">257</span><span class="p">:</span>
-        <span class="n">NFFT</span> <span class="o">=</span> <span class="mi">257</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_band_covariance</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">time_bandwidth_product</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">freq_band</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
+    <span class="n">fsamp</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Compute the averaged covariance matrix and its mean frequency.</span>
+
+<span class="sd">    See :func:`cmmt` for a description of the parameters.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Number of stations and time sampling points</span>
+    <span class="n">n_stations</span><span class="p">,</span> <span class="n">npts</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span>
+    <span class="c1"># Next power of 2 (for FFT). For very short windows, the frequency</span>
+    <span class="c1"># resolution might suffer</span>
+    <span class="n">nfft</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">257</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">npts</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
     <span class="c1"># Demean data</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">T</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="c1"># Compute slepian sequences and eigenvalues</span>
-    <span class="n">tapers</span><span class="p">,</span> <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">dpss</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">Nt</span><span class="p">,</span> <span class="n">NW</span><span class="o">=</span><span class="n">Nw</span><span class="p">)</span>
-    <span class="n">tapers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">tapers</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="p">[</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-    <span class="n">tapers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="n">tapers</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">number_of_tapers</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">time_bandwidth_product</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">tapers</span><span class="p">,</span> <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">dpss</span><span class="p">(</span>
+        <span class="n">N</span><span class="o">=</span><span class="n">npts</span><span class="p">,</span> <span class="n">NW</span><span class="o">=</span><span class="n">time_bandwidth_product</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">number_of_tapers</span>
+    <span class="p">)</span>
 
     <span class="c1"># Compute weights from eigenvalues</span>
-    <span class="n">weights</span> <span class="o">=</span> <span class="n">eigenvalues</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">Nw</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">eigenvalues</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">number_of_tapers</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 
-    <span class="c1"># Mutitaper spectral estimation</span>
-    <span class="n">S</span> <span class="o">=</span> <span class="n">rfft</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">tapers</span><span class="p">,</span> <span class="n">data</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">NFFT</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1"># Mutitaper spectral estimation (tapers, stations, frequencies)</span>
+    <span class="n">spectra</span> <span class="o">=</span> <span class="n">rfft</span><span class="p">(</span><span class="n">tapers</span><span class="o">.</span><span class="n">T</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">data</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">nfft</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># Inverse of weighted Power spectrum for scaling</span>
-    <span class="n">Sk_inv</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="n">weights</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="c1"># (not defined for stations without any signal)</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"t,tnf-&gt;nf"</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">power</span><span class="p">[</span><span class="n">power</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="n">scales</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
 
     <span class="c1"># Only compute covariance matrices within the specified frequency band</span>
-    <span class="n">df</span> <span class="o">=</span> <span class="n">fsamp</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">NFFT</span><span class="p">)</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">NFFT</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">df</span>
-    <span class="n">ind</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span> <span class="o">&gt;=</span> <span class="n">freq_band</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">f</span> <span class="o">&lt;</span> <span class="n">freq_band</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nfft</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">fsamp</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">nfft</span><span class="p">)</span>
+    <span class="n">band</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span> <span class="o">&gt;=</span> <span class="n">freq_band</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">f</span> <span class="o">&lt;</span> <span class="n">freq_band</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">spectra</span> <span class="o">=</span> <span class="n">spectra</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">band</span><span class="p">]</span> <span class="o">*</span> <span class="n">scales</span><span class="p">[:,</span> <span class="n">band</span><span class="p">]</span>
 
-    <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">ind</span><span class="p">]</span>
-    <span class="n">Sk_inv</span> <span class="o">=</span> <span class="n">Sk_inv</span><span class="p">[:,</span> <span class="n">ind</span><span class="p">]</span>
+    <span class="c1"># Compute covariance matrices and sum over tapers</span>
+    <span class="n">covariances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
+        <span class="s2">"t,tif,tjf-&gt;fij"</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">spectra</span><span class="p">,</span> <span class="n">spectra</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_stations</span><span class="p">,</span> <span class="n">n_stations</span><span class="p">)</span>
 
-    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">moveaxis</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">Sk_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">moveaxis</span><span class="p">(</span><span class="n">Sk_inv</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">scales</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;...i,...j-&gt;...ij&quot;</span><span class="p">,</span> <span class="n">Sk_inv</span><span class="p">,</span> <span class="n">Sk_inv</span><span class="p">,</span> <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="c1"># Compute covariance matrix</span>
-    <span class="n">C</span> <span class="o">=</span> <span class="n">scales</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;...i,...j-&gt;...ij&quot;</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">optimize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;complex&quot;</span><span class="p">)</span>
-        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">moveaxis</span><span class="p">(</span><span class="n">weights</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
-            <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span>
+    <span class="c1"># Frequencies without any signal at one of the stations are not defined</span>
+    <span class="n">finite</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">covariances</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">finite</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"No signal at all stations within the frequency band </span><span class="si">{</span><span class="n">freq_band</span><span class="si">}</span><span class="s2">!"</span>
         <span class="p">)</span>
-    <span class="p">)</span>
-    <span class="c1"># Sum over tapers</span>
-    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="c1"># Average over frequency range</span>
-    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">C</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">covariances</span><span class="p">[</span><span class="n">finite</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">band</span><span class="p">][</span><span class="n">finite</span><span class="p">])</span>
 
 
-<span class="k">def</span> <span class="nf">plot_beam</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_grid_index</span><span class="p">(</span>
+    <span class="n">angles</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">search</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the index of the closest value in a (min, max, increment) range."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">((</span><span class="n">angles</span> <span class="o">-</span> <span class="n">search</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">search</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_beam</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913, PLR0917</span>
     <span class="n">grid</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">beam_origin</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>  <span class="c1"># noqa: N803</span>
     <span class="n">inclination</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
     <span class="n">azimuth</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
-    <span class="n">ax</span><span class="p">:</span> <span class="n">axes</span><span class="p">,</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
     <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper function to plot the beam power in 3D assuming a homogeneous velocity model.</span>
+<span class="w">    </span><span class="sd">"""Plot the beam power in 3D assuming a homogeneous velocity model.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    grid : :obj:`~numpy.ndarray`</span>
-<span class="sd">        x, y, and z coordinates where the beam should be plotted in an array of dimension Nx3 (N being the number of</span>
-<span class="sd">        points)</span>
+<span class="sd">        x, y, and z coordinates where the beam should be plotted in an array of</span>
+<span class="sd">        dimension Nx3 (N being the number of points)</span>
 <span class="sd">    beam_origin : :obj:`~numpy.ndarray`</span>
 <span class="sd">        x, y, and z coordinate of the origin of the beam</span>
-<span class="sd">    P : :obj:`numpy.ndarray` beam power as a function of inclination and azimuth (2D array or 3D array,</span>
-<span class="sd">        depending on whether the velocity was included in the search)</span>
+<span class="sd">    P : :obj:`numpy.ndarray`</span>
+<span class="sd">        Beam power as a function of inclination and azimuth (2D array or 3D</span>
+<span class="sd">        array, depending on whether the velocity was included in the search)</span>
 <span class="sd">    inclination : :obj:`tuple`</span>
 <span class="sd">        Tuple with the inclination search parameters used to compute P</span>
 <span class="sd">    azimuth : :obj:`tuple`</span>
 <span class="sd">        Tuple with the azimuth search parameters used to compute P</span>
 <span class="sd">    clip : :obj:`float`</span>
-<span class="sd">        Percentage of beam power to be ignored for plotting, everything that has a power P &lt; clip*P.max().max()</span>
-<span class="sd">        will be ignored. (Defaults to 0.2).</span>
+<span class="sd">        Percentage of beam power to be ignored for plotting, everything that</span>
+<span class="sd">        has a power P &lt; clip*P.max().max() will be ignored. (Defaults to 0.2).</span>
 <span class="sd">    ax : :obj:`matplotlib.axes`</span>
-<span class="sd">        Matplotlib axes object where the beam is plotted (defaults to the current axis)</span>
+<span class="sd">        Matplotlib axes object where the beam is plotted (defaults to the</span>
+<span class="sd">        current axis)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">dxdydz</span> <span class="o">=</span> <span class="n">beam_origin</span> <span class="o">-</span> <span class="n">grid</span>
-    <span class="n">azimuth_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]))</span>
-    <span class="n">azimuth_grid</span><span class="p">[</span><span class="n">azimuth_grid</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">360</span>
-    <span class="n">azimuth_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">azimuth_grid</span> <span class="o">/</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="n">inclination_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dxdydz</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
-    <span class="p">)</span>
-    <span class="n">inclination_grid</span><span class="p">[</span><span class="n">inclination_grid</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">180</span>
-    <span class="n">inclination_grid</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">inclination_grid</span> <span class="o">/</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="p">)</span>
-    <span class="n">inclination_grid_index</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">inclination_grid</span> <span class="o">-</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="n">azimuth_grid_index</span> <span class="o">=</span> <span class="p">((</span><span class="n">azimuth_grid</span> <span class="o">-</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="n">inclination_grid_index_use</span> <span class="o">=</span> <span class="p">(</span><span class="n">inclination_grid_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">inclination_grid_index</span> <span class="o">&gt;</span> <span class="mi">0</span>
-    <span class="p">)</span>
-    <span class="n">azimuth_grid_index_use</span> <span class="o">=</span> <span class="p">(</span><span class="n">azimuth_grid_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">azimuth_grid_index</span> <span class="o">&gt;</span> <span class="mi">0</span>
-    <span class="p">)</span>
-    <span class="n">use</span> <span class="o">=</span> <span class="n">inclination_grid_index_use</span> <span class="o">*</span> <span class="n">azimuth_grid_index_use</span>
-    <span class="n">beam_power_grid</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="n">inclination_grid_index</span><span class="p">[</span><span class="n">use</span><span class="p">],</span> <span class="n">azimuth_grid_index</span><span class="p">[</span><span class="n">use</span><span class="p">]]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-    <span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="n">use</span><span class="p">]</span>
-    <span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="n">beam_power_grid</span> <span class="o">&gt;</span> <span class="n">clip</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="p">:]</span>
-    <span class="n">beam_power_grid</span> <span class="o">=</span> <span class="n">beam_power_grid</span><span class="p">[</span><span class="n">beam_power_grid</span> <span class="o">&gt;</span> <span class="n">clip</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()]</span>
+<span class="sd">    """</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="n">beam</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">beam_origin</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">inclination</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">)</span>
+    <span class="n">maximum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+    <span class="n">use</span> <span class="o">=</span> <span class="n">power</span> <span class="o">&gt;</span> <span class="n">clip</span> <span class="o">*</span> <span class="n">maximum</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
-        <span class="n">grid</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
-        <span class="n">grid</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
-        <span class="n">grid</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span>
-        <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
-        <span class="n">c</span><span class="o">=</span><span class="n">beam_power_grid</span><span class="p">,</span>
-        <span class="n">vmin</span><span class="o">=</span><span class="n">clip</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
-        <span class="n">vmax</span><span class="o">=</span><span class="n">P</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
-        <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;inferno&quot;</span><span class="p">,</span>
+        <span class="n">grid</span><span class="p">[</span><span class="n">use</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="n">grid</span><span class="p">[</span><span class="n">use</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">grid</span><span class="p">[</span><span class="n">use</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+        <span class="n">marker</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span>
+        <span class="n">c</span><span class="o">=</span><span class="n">power</span><span class="p">[</span><span class="n">use</span><span class="p">],</span>
+        <span class="n">vmin</span><span class="o">=</span><span class="n">clip</span> <span class="o">*</span> <span class="n">maximum</span><span class="p">,</span>
+        <span class="n">vmax</span><span class="o">=</span><span class="n">maximum</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s2">"inferno"</span><span class="p">,</span>
     <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">beam</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">beam</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913, PLR0917</span>
     <span class="n">grid</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">beam_origin</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">P</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>  <span class="c1"># noqa: N803</span>
     <span class="n">inclination</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
     <span class="n">azimuth</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
-    <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper function to compute the beam power at specific points.</span>
+    <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>  <span class="c1"># noqa: ARG001</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute the beam power at specific points.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    grid : :obj:`~numpy.ndarray`</span>
-<span class="sd">        x, y, and z coordinates where the beam should be computed in an array of dimension Nx3 (N being the number</span>
-<span class="sd">        of points)</span>
+<span class="sd">        x, y, and z coordinates where the beam should be computed in an array</span>
+<span class="sd">        of dimension Nx3 (N being the number of points)</span>
 <span class="sd">    beam_origin : :obj:`~numpy.ndarray`</span>
 <span class="sd">        x, y, and z coordinate of the origin of the beam</span>
-<span class="sd">    P : :obj:`numpy.ndarray` beam power as a function of inclination and azimuth (2D array or 3D array,</span>
-<span class="sd">        depending on whether the velocity was included in the search)</span>
+<span class="sd">    P : :obj:`numpy.ndarray`</span>
+<span class="sd">        Beam power as a function of inclination and azimuth (2D array or 3D</span>
+<span class="sd">        array, depending on whether the velocity was included in the search)</span>
 <span class="sd">    inclination : :obj:`tuple`</span>
 <span class="sd">        Tuple with the inclination search parameters used to compute P</span>
 <span class="sd">    azimuth : :obj:`tuple`</span>
 <span class="sd">        Tuple with the azimuth search parameters used to compute P</span>
 <span class="sd">    clip : :obj:`float`</span>
-<span class="sd">        Percentage of beam power to be ignored for plotting, everything that has a power P &lt; clip*P.max().max()</span>
-<span class="sd">        will be ignored. (Defaults to 0.2).</span>
+<span class="sd">        Not used, all points within the search range are returned</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">dxdydz</span> <span class="o">=</span> <span class="n">beam_origin</span> <span class="o">-</span> <span class="n">grid</span>
-    <span class="n">azimuth_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]))</span>
-    <span class="n">azimuth_grid</span><span class="p">[</span><span class="n">azimuth_grid</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">360</span>
-    <span class="n">azimuth_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">azimuth_grid</span> <span class="o">/</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="n">inclination_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dxdydz</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dxdydz</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    beam_power : :obj:`~numpy.ndarray`</span>
+<span class="sd">        Beam power at each of the N points, 0 outside of the search range</span>
+<span class="sd">    """</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">beam_origin</span> <span class="o">-</span> <span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">minimum</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">increment</span> <span class="o">=</span> <span class="n">azimuth</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span> <span class="o">-</span> <span class="n">minimum</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span>
+    <span class="c1"># The closest direction can be on the other side of the full circle</span>
+    <span class="n">offset</span><span class="p">[</span><span class="n">offset</span> <span class="o">&gt;=</span> <span class="mi">360</span> <span class="o">-</span> <span class="n">increment</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">azimuth_index</span> <span class="o">=</span> <span class="n">_grid_index</span><span class="p">(</span><span class="n">offset</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="n">increment</span><span class="p">))</span>
+    <span class="n">inclination_index</span> <span class="o">=</span> <span class="n">_grid_index</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">z</span><span class="p">)),</span> <span class="n">inclination</span>
     <span class="p">)</span>
-    <span class="n">inclination_grid</span><span class="p">[</span><span class="n">inclination_grid</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">180</span>
-    <span class="n">inclination_grid</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">inclination_grid</span> <span class="o">/</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">use</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">inclination_index</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">inclination_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">azimuth_index</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">azimuth_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="p">)</span>
-    <span class="n">inclination_grid_index</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">inclination_grid</span> <span class="o">-</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">inclination</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="n">azimuth_grid_index</span> <span class="o">=</span> <span class="p">((</span><span class="n">azimuth_grid</span> <span class="o">-</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="n">inclination_grid_index_use</span> <span class="o">=</span> <span class="p">(</span><span class="n">inclination_grid_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">inclination_grid_index</span> <span class="o">&gt;</span> <span class="mi">0</span>
-    <span class="p">)</span>
-    <span class="n">azimuth_grid_index_use</span> <span class="o">=</span> <span class="p">(</span><span class="n">azimuth_grid_index</span> <span class="o">&lt;</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">azimuth_grid_index</span> <span class="o">&gt;</span> <span class="mi">0</span>
-    <span class="p">)</span>
-    <span class="n">use</span> <span class="o">=</span> <span class="n">inclination_grid_index_use</span> <span class="o">*</span> <span class="n">azimuth_grid_index_use</span>
-    <span class="n">beam_power_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],))</span>
-    <span class="n">beam_power_grid</span><span class="p">[</span><span class="n">use</span><span class="p">]</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span>
-        <span class="n">inclination_grid_index</span><span class="p">[</span><span class="n">use</span><span class="p">],</span> <span class="n">azimuth_grid_index</span><span class="p">[</span><span class="n">use</span><span class="p">]</span>
-    <span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">beam_power_grid</span>
+    <span class="c1"># Use the best-fitting velocity if it was included in the search</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">beam_power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+    <span class="n">beam_power</span><span class="p">[</span><span class="n">use</span><span class="p">]</span> <span class="o">=</span> <span class="n">power</span><span class="p">[</span><span class="n">inclination_index</span><span class="p">[</span><span class="n">use</span><span class="p">],</span> <span class="n">azimuth_index</span><span class="p">[</span><span class="n">use</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">beam_power</span>
 </pre></div>
 
                 </article>
@@ -868,16 +1080,12 @@ document.write(`
 
               
               
-                <footer class="bd-footer-article">
+              
+              
+                <footer class="prev-next-footer d-print-none">
                   
-<div class="footer-article-items footer-article__inner">
-  
-    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
-</div></div>
-  
 </div>
-
                 </footer>
               
             </div>
@@ -892,13 +1100,18 @@ document.write(`
   
   <div class="footer-item">
     
+<p class="component-author">
+By Author name not set
+</p>
+
   </div>
   
   <div class="footer-item">
     
+
   <p class="copyright">
     
-      © Copyright 2025, The TwistPy Developers.
+      © Copyright 2026, The TwistPy Developers.
       <br/>
     
   </p>
@@ -907,7 +1120,7 @@ document.write(`
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Mar 11, 2025.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
@@ -925,8 +1138,8 @@ document.write(`
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
 
   <footer class="bd-footer">

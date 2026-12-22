@@ -1,9 +1,8 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-theme="light">
+<html lang="en" data-content_root="../../" data-theme="light">
 
   <head>
     <meta charset="utf-8" />
@@ -16,70 +15,74 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
-  
-  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/style.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/sphinx_highlight.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/twistpy/utils';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://twistpy.org/_modules/twistpy/utils.html" />
-    <link rel="shortcut icon" href="../../_static/twistpy.ico"/>
+    <link rel="icon" href="../../_static/twistpy.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
   </head>
+  <body data-default-mode="light">
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -87,7 +90,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -95,16 +97,67 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
   
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -117,6 +170,9 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
+  
+    
   
 
 <a class="navbar-brand logo" href="../../index.html">
@@ -124,69 +180,78 @@
   
   
   
+  
     
     
     
-    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="Logo image"/>
-    <script>document.write(`<img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Instructions</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/six_component_wave_parameter_estimation.html">6-C Polarization Analysis: Time-domain wave parameter estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/alaska_wave_parameter_estimation.html">6-C Wave parameter estimation: gulf of alaska earthquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/beamforming.html">Array Processing: Beamforming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/source_localization.html">Array Processing: Source localization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/tilt.html">Tilt correction</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation:</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">TwistPy API</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">TwistPy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.filter.html">twistpy.polarization.TimeDomainAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.plot.html">twistpy.polarization.TimeDomainAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.save.html">twistpy.polarization.TimeDomainAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.filter.html">twistpy.polarization.TimeFrequencyAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.plot.html">twistpy.polarization.TimeFrequencyAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.save.html">twistpy.polarization.TimeFrequencyAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel3C.polarization_vector.html">twistpy.polarization.PolarizationModel3C.polarization_vector</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.plot.html">twistpy.polarization.DispersionAnalysis.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.plot_baz.html">twistpy.polarization.DispersionAnalysis.plot_baz</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.DispersionAnalysis.save.html">twistpy.polarization.DispersionAnalysis.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.classify.html">twistpy.polarization.TimeDomainAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.plot.html">twistpy.polarization.TimeDomainAnalysis6C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.save.html">twistpy.polarization.TimeDomainAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.classify.html">twistpy.polarization.TimeFrequencyAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.filter.html">twistpy.polarization.TimeFrequencyAnalysis6C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification.html">twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification</a></li>
@@ -194,33 +259,35 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.save.html">twistpy.polarization.TimeFrequencyAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.compute_steering_vectors.html">twistpy.polarization.EstimatorConfiguration.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.EstimatorConfiguration.search_grid.html">twistpy.polarization.EstimatorConfiguration.search_grid</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.load_model.html">twistpy.polarization.SupportVectorMachine.load_model</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.SupportVectorMachine.train.html">twistpy.polarization.SupportVectorMachine.train</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.polarization.PolarizationModel6C.polarization_vector.html">twistpy.polarization.PolarizationModel6C.polarization_vector</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.tilt.correction.remove_tilt.html">twistpy.tilt.correction.remove_tilt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.tilt.correction.transfer_function.html">twistpy.tilt.correction.transfer_function</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.add_data.html">twistpy.array_processing.BeamformingArray.add_data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.istransform.html">twistpy.utils.istransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/generated/twistpy.utils.load_analysis.html">twistpy.utils.load_analysis</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">References:</span></p>
 <ul class="nav bd-sidenav">
@@ -236,14 +303,19 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -252,14 +324,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -288,7 +360,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -301,23 +373,24 @@
 </button>
 
 
-<script>
-document.write(`
-  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
-    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
-    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
-  </button>
-`);
-</script>
 
-<script>
-document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
 
 </div></div>
       
@@ -341,28 +414,34 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
   <h1>Source code for twistpy.utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">TwistPy utility functions.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="c1"># Copyright (C) 2022 The TwistPy Developers</span>
+<span class="sd">"""TwistPy utility functions."""</span>
 
-<span class="kn">import</span> <span class="nn">pickle</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">scipy</span>
-<span class="kn">from</span> <span class="nn">numpy.lib.stride_tricks</span> <span class="kn">import</span> <span class="n">as_strided</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.lib.stride_tricks</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_strided</span>
 
 
-<div class="viewcode-block" id="load_analysis"><a class="viewcode-back" href="../../api/generated/twistpy.utils.load_analysis.html#twistpy.utils.load_analysis">[docs]</a><span class="k">def</span> <span class="nf">load_analysis</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a TwistPy analysis object from the disk.</span>
+<div class="viewcode-block" id="load_analysis">
+<a class="viewcode-back" href="../../api/generated/twistpy.utils.load_analysis.html#twistpy.utils.load_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_analysis</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># noqa: ANN401</span>
+<span class="w">    </span><span class="sd">"""Read a TwistPy analysis object from the disk.</span>
+
+<span class="sd">    .. warning:: The file is unpickled, which can execute arbitrary code. Only</span>
+<span class="sd">       load files that you trust.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    file : :obj:`str`</span>
-<span class="sd">        File name (include absolute path if the file is not in the current working directory)</span>
+<span class="sd">        File name (include absolute path if the file is not in the current</span>
+<span class="sd">        working directory)</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -371,125 +450,149 @@ document.write(`
 <span class="sd">    :obj:`~twistpy.polarization.timefrequency.TimeFrequencyAnalysis3C` or</span>
 <span class="sd">    :obj:`~twistpy.polarization.timefrequency.TimeFrequencyAnalysis6C` or</span>
 <span class="sd">    :obj:`~twistpy.polarization.dispersion.DispersionAnalysis`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">file</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Please specify the name of the file that you want to load!&quot;</span><span class="p">)</span>
-    <span class="n">fid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span>
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fid</span><span class="p">)</span>
-    <span class="n">fid</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="n">obj</span></div>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Please specify the name of the file that you want to load!"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">file</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fid</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fid</span><span class="p">)</span>  <span class="c1"># noqa: S301</span></div>
 
 
-<div class="viewcode-block" id="stransform"><a class="viewcode-back" href="../../api/generated/twistpy.utils.stransform.html#twistpy.utils.stransform">[docs]</a><span class="k">def</span> <span class="nf">stransform</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dsfacf</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute the discrete S-transform of the input signal.</span>
 
-<span class="sd">    The S-transform or Stockwell transform provides a time-frequency representation of a signal. It is an extension of</span>
-<span class="sd">    the continuous wavelet transform (CWT), obtained using a scalable localizing Gaussian window [1]. It is defined as:</span>
+<div class="viewcode-block" id="stransform">
+<a class="viewcode-back" href="../../api/generated/twistpy.utils.stransform.html#twistpy.utils.stransform">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stransform</span><span class="p">(</span>
+    <span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dsfacf</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Compute the discrete S-transform of the input signal.</span>
+
+<span class="sd">    The S-transform or Stockwell transform provides a time-frequency</span>
+<span class="sd">    representation of a signal. It is an extension of the continuous wavelet</span>
+<span class="sd">    transform (CWT), obtained using a scalable localizing Gaussian window [1].</span>
+<span class="sd">    It is defined as:</span>
 
 <span class="sd">    .. math::</span>
 
 <span class="sd">        S(\tau,\ f)\ =\ \frac{\left|f\right|}{k\sqrt{2\pi}}</span>
-<span class="sd">            \int_{-\infty}^{\infty}{u(t)exp\left(\frac{{-f}^2{(\tau-t)}^2}{2k^2}\right)}e^{-i2\pi ft}dt,</span>
+<span class="sd">            \int_{-\infty}^{\infty}{u(t)</span>
+<span class="sd">            exp\left(\frac{{-f}^2{(\tau-t)}^2}{2k^2}\right)}e^{-i2\pi ft}dt,</span>
 
-<span class="sd">    where :math:`u` is the signal as a continuous function of time :math:`t`, :math:`\tau` is the translation of the</span>
-<span class="sd">    Gaussian window, :math:`f` is frequency, and :math:`k` is a user-set constant specifying a scaling factor</span>
-<span class="sd">    controlling the number of oscillations in the window. When :math:`k` increases, the frequency resolution increases,</span>
-<span class="sd">    with a corresponding loss of time resolution [2].</span>
+<span class="sd">    where :math:`u` is the signal as a continuous function of time :math:`t`,</span>
+<span class="sd">    :math:`\tau` is the translation of the Gaussian window, :math:`f` is</span>
+<span class="sd">    frequency, and :math:`k` is a user-set constant specifying a scaling factor</span>
+<span class="sd">    controlling the number of oscillations in the window. When :math:`k`</span>
+<span class="sd">    increases, the frequency resolution increases, with a corresponding loss of</span>
+<span class="sd">    time resolution [2].</span>
 
 <span class="sd">    .. hint::</span>
-<span class="sd">            [1] Stockwell, R. G., Mansinha, L., and Lowe, R. P. (1996). Localization of the complex spectrum:</span>
-<span class="sd">            the S transform, IEEE Transactions on Signal Processing, 44(4), https://ieeexplore.ieee.org/document/492555</span>
+<span class="sd">            [1] Stockwell, R. G., Mansinha, L., and Lowe, R. P. (1996).</span>
+<span class="sd">            Localization of the complex spectrum: the S transform, IEEE</span>
+<span class="sd">            Transactions on Signal Processing, 44(4),</span>
+<span class="sd">            https://ieeexplore.ieee.org/document/492555</span>
 
-<span class="sd">            [2] Simon, C., Ventosa, S., Schimmel, M., Heldring, A., Dañobeitia, J. J., Gallart, J., &amp; Mànuel, A. (2007).</span>
-<span class="sd">            The S-transform and its inverses: Side effects of discretizing and filtering.IEEE Transactions on Signal</span>
-<span class="sd">            Processing, 55(10), 4928–4937. https://doi.org/10.1109/TSP.2007.897893</span>
+<span class="sd">            [2] Simon, C., Ventosa, S., Schimmel, M., Heldring, A., Dañobeitia,</span>
+<span class="sd">            J. J., Gallart, J., &amp; Mànuel, A. (2007). The S-transform and its</span>
+<span class="sd">            inverses: Side effects of discretizing and filtering. IEEE</span>
+<span class="sd">            Transactions on Signal Processing, 55(10), 4928-4937.</span>
+<span class="sd">            https://doi.org/10.1109/TSP.2007.897893</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    signal : :obj:`numpy.ndarray` of :obj:`float`</span>
 <span class="sd">        Real signal</span>
 <span class="sd">    dsfacf : :obj:`int`, default=1</span>
-<span class="sd">        Down-sampling factor in the frequency direction -&gt; enables efficient computation for long signals.</span>
+<span class="sd">        Down-sampling factor in the frequency direction -&gt; enables efficient</span>
+<span class="sd">        computation for long signals.</span>
 
-<span class="sd">        .. warning::</span>
-<span class="sd">                Downsampling of the frequency axis (dsfacf &gt; 1) prevents the accurate computation of the inverse</span>
-<span class="sd">                transform!</span>
+<span class="sd">        .. warning:: Downsampling of the frequency axis (dsfacf &gt; 1) prevents</span>
+<span class="sd">                the accurate computation of the inverse transform!</span>
 
 <span class="sd">    k : :obj:`float`, default=1.</span>
-<span class="sd">        Scaling factor that controls the number of oscillations in the window. When k increases, the frequency</span>
-<span class="sd">        resolution increases, with a corresponding loss of time resolution [2].</span>
+<span class="sd">        Scaling factor that controls the number of oscillations in the window.</span>
+<span class="sd">        When k increases, the frequency resolution increases, with a</span>
+<span class="sd">        corresponding loss of time resolution [2].</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    stran : :obj:`numpy.ndarray` of :obj:`numpy.complex128`</span>
 <span class="sd">        S-transform of the signal.</span>
 <span class="sd">    f : :obj:`numpy.ndarray` of :obj:`float`</span>
-<span class="sd">        Normalized frequency vector (divide by sampling interval dt to get frequency in Hz).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">U</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
-    <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-    <span class="n">odd</span> <span class="o">=</span> <span class="n">N</span> <span class="o">%</span> <span class="mi">2</span>
-    <span class="n">N_half</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
-    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">N_half</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">odd</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
-    <span class="n">m</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="p">[::</span><span class="n">dsfacf</span><span class="p">]</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-    <span class="n">strides</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">strides</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">U_toeplitz</span> <span class="o">=</span> <span class="n">as_strided</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">U</span><span class="p">,</span> <span class="n">U</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]),</span>
-        <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span>
-        <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">strides</span> <span class="o">*</span> <span class="n">dsfacf</span><span class="p">,</span> <span class="n">strides</span><span class="p">),</span>
+<span class="sd">        Normalized frequency vector (divide by sampling interval dt to get</span>
+<span class="sd">        frequency in Hz).</span>
+<span class="sd">    """</span>
+    <span class="n">spectrum</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+    <span class="n">npts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">n_half</span> <span class="o">=</span> <span class="n">npts</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">n_half</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">npts</span> <span class="o">%</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
     <span class="p">)</span>
-    <span class="n">gaussian</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">m</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">U_toeplitz</span> <span class="o">=</span> <span class="n">U_toeplitz</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:]</span>
-    <span class="n">stran</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">U_toeplitz</span> <span class="o">*</span> <span class="n">gaussian</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">stran_dc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)[::</span><span class="n">dsfacf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+    <span class="c1"># Each row contains the spectrum shifted by the corresponding frequency</span>
+    <span class="n">stride</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">strides</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">shifted</span> <span class="o">=</span> <span class="n">as_strided</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">spectrum</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]),</span>
+        <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">npts</span><span class="p">),</span>
+        <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">stride</span> <span class="o">*</span> <span class="n">dsfacf</span><span class="p">,</span> <span class="n">stride</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">gaussian</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">stran</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">shifted</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">gaussian</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">stran_dc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">npts</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">signal</span><span class="p">))</span>
     <span class="n">stran</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">stran_dc</span><span class="p">,</span> <span class="n">stran</span><span class="p">])</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span> <span class="o">/</span> <span class="n">N</span>
-
-    <span class="k">return</span> <span class="n">stran</span><span class="p">,</span> <span class="n">f</span><span class="p">[::</span><span class="n">dsfacf</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="n">stran</span><span class="p">,</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">npts</span></div>
 
 
-<div class="viewcode-block" id="istransform"><a class="viewcode-back" href="../../api/generated/twistpy.utils.istransform.html#twistpy.utils.istransform">[docs]</a><span class="k">def</span> <span class="nf">istransform</span><span class="p">(</span>
-    <span class="n">st</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">f</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">use_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="istransform">
+<a class="viewcode-back" href="../../api/generated/twistpy.utils.istransform.html#twistpy.utils.istransform">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">istransform</span><span class="p">(</span>
+    <span class="n">st</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">f</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">use_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># noqa: FBT001, FBT002</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute the inverse S-transform.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Compute the inverse S-transform.</span>
 
-<span class="sd">    This function computes the approximate inverse S-transform after Schimmel et al. (2005) [1]. This inverse has some</span>
-<span class="sd">    advantageous properties over the conventional inverse S-transform as it reduces filter artifacts if the</span>
-<span class="sd">    time-frequency spectrum is modified before the back-transform. Note that this inverse is only an approximation of</span>
-<span class="sd">    the true inverse transform (even though a very good one), as described in [2].</span>
-<span class="sd">    The inverse transform that is implemented here is defined as:</span>
+<span class="sd">    This function computes the approximate inverse S-transform after Schimmel</span>
+<span class="sd">    et al. (2005) [1]. This inverse has some advantageous properties over the</span>
+<span class="sd">    conventional inverse S-transform as it reduces filter artifacts if the</span>
+<span class="sd">    time-frequency spectrum is modified before the back-transform. Note that</span>
+<span class="sd">    this inverse is only an approximation of the true inverse transform (even</span>
+<span class="sd">    though a very good one), as described in [2]. The inverse transform that is</span>
+<span class="sd">    implemented here is defined as:</span>
 
 <span class="sd">    .. math::</span>
 
-<span class="sd">        \ u(t)=\ k\sqrt{2\pi}\int_{-\infty}^{\infty}\frac{S(\tau,\ f)}{\left|f\right|}e^{+i2\pi ft}df,</span>
+<span class="sd">        \ u(t)=\ k\sqrt{2\pi}\int_{-\infty}^{\infty}</span>
+<span class="sd">            \frac{S(\tau,\ f)}{\left|f\right|}e^{+i2\pi ft}df,</span>
 
-<span class="sd">    where :math:`S(\tau, \ f)` is the time-frequency spectrum obtained using the forward S-transform, :math:`\tau` is</span>
-<span class="sd">    the translation of the Gaussian window, :math:`f` is frequency, and :math:`k` is the user-set constant specifying</span>
-<span class="sd">    the scaling factor controlling the number of oscillations in the window specified in the forward transform (see</span>
+<span class="sd">    where :math:`S(\tau, \ f)` is the time-frequency spectrum obtained using</span>
+<span class="sd">    the forward S-transform, :math:`\tau` is the translation of the Gaussian</span>
+<span class="sd">    window, :math:`f` is frequency, and :math:`k` is the user-set constant</span>
+<span class="sd">    specifying the scaling factor controlling the number of oscillations in the</span>
+<span class="sd">    window specified in the forward transform (see</span>
 <span class="sd">    :func:`twistpy.utils.stransform` and the example below).</span>
 
 <span class="sd">    The conventional inverse S-transform can simply be obtained as:</span>
 
 <span class="sd">     .. math::</span>
 
-<span class="sd">        \ u(t)=\ \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}{S(\tau,\ f)}e^{+i2\pi ft}d\tau df</span>
+<span class="sd">        \ u(t)=\ \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}</span>
+<span class="sd">            {S(\tau,\ f)}e^{+i2\pi ft}d\tau df</span>
 
 <span class="sd">    Or in Python code::</span>
 
 <span class="sd">        u = scipy.fft.irfft(numpy.sum(st, axis=-1))</span>
 
 
-<span class="sd">    .. hint:: [1] Schimmel, M., &amp; Gallart, J. (2005). The inverse S-transform in filters with time-frequency</span>
-<span class="sd">        localization. IEEE Transactions on Signal Processing, 53(11), 4417–4422. https://doi.org/10.1109/TSP.2005.857065</span>
+<span class="sd">    .. hint:: [1] Schimmel, M., &amp; Gallart, J. (2005). The inverse S-transform</span>
+<span class="sd">        in filters with time-frequency localization. IEEE Transactions on</span>
+<span class="sd">        Signal Processing, 53(11), 4417-4422.</span>
+<span class="sd">        https://doi.org/10.1109/TSP.2005.857065</span>
 
-<span class="sd">        [2] Simon, C., Ventosa, S., Schimmel, M., Heldring, A., Dañobeitia, J. J., Gallart, J., &amp; Mànuel, A. (2007).</span>
-<span class="sd">        The S-transform and its inverses: Side effects of discretizing and filtering.IEEE Transactions on Signal</span>
-<span class="sd">        Processing, 55(10), 4928–4937. https://doi.org/10.1109/TSP.2007.897893</span>
+<span class="sd">        [2] Simon, C., Ventosa, S., Schimmel, M., Heldring, A., Dañobeitia, J.</span>
+<span class="sd">        J., Gallart, J., &amp; Mànuel, A. (2007). The S-transform and its inverses:</span>
+<span class="sd">        Side effects of discretizing and filtering. IEEE Transactions on Signal</span>
+<span class="sd">        Processing, 55(10), 4928-4937. https://doi.org/10.1109/TSP.2007.897893</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -506,33 +609,29 @@ document.write(`
 <span class="sd">    -------</span>
 <span class="sd">    signal : :obj:`numpy.ndarray` of :obj:`float`</span>
 <span class="sd">        Real-valued signal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">weight</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
-    <span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">st</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">st</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span>
-    <span class="n">st</span> <span class="o">*=</span> <span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
-    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="p">)</span>  <span class="c1"># Approximate inverse after Schimmel, which is a filtered version of the</span>
+<span class="sd">    """</span>
+    <span class="n">npts</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">f</span><span class="p">)[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">st</span> <span class="o">/</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="c1"># Approximate inverse after Schimmel, which is a filtered version of the</span>
     <span class="c1"># exact inverse</span>
-    <span class="k">if</span> <span class="n">use_filter</span><span class="p">:</span>
-        <span class="n">M</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-        <span class="n">n_half</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">M</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
-        <span class="n">odd</span> <span class="o">=</span> <span class="n">M</span> <span class="o">%</span> <span class="mi">2</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">n_half</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">odd</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span> <span class="o">/</span> <span class="n">M</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
-        <span class="n">term1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span><span class="p">))</span> <span class="o">/</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">term2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="mi">1</span><span class="p">))))</span>
-        <span class="c1"># Filter after Simon et al. 2007: The S-Transform and its Inverses: Side Effects of Discretizing and Filtering</span>
-        <span class="n">I_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">term1</span> <span class="o">*</span> <span class="n">term2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="n">M</span>
-        <span class="n">I_fft</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">I_t</span><span class="p">)</span>
-        <span class="n">u_fft</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-        <span class="n">ist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">u_fft</span> <span class="o">/</span> <span class="n">I_fft</span><span class="p">))</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">ist</span> <span class="o">=</span> <span class="n">u</span>
-    <span class="k">return</span> <span class="n">ist</span></div>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">npts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">use_filter</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">u</span>
+    <span class="c1"># Filter after Simon et al. 2007: The S-Transform and its Inverses: Side</span>
+    <span class="c1"># Effects of Discretizing and Filtering</span>
+    <span class="n">frequencies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">npts</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">npts</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># The filter is defined with a positive Nyquist frequency</span>
+        <span class="n">frequencies</span><span class="p">[</span><span class="n">npts</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="n">phase</span> <span class="o">=</span> <span class="n">frequencies</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">npts</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">phase</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">phase</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+        <span class="o">/</span> <span class="n">npts</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">response</span><span class="p">)))</span></div>
+
 </pre></div>
 
                 </article>
@@ -540,16 +639,12 @@ document.write(`
 
               
               
-                <footer class="bd-footer-article">
+              
+              
+                <footer class="prev-next-footer d-print-none">
                   
-<div class="footer-article-items footer-article__inner">
-  
-    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
-</div></div>
-  
 </div>
-
                 </footer>
               
             </div>
@@ -564,13 +659,18 @@ document.write(`
   
   <div class="footer-item">
     
+<p class="component-author">
+By Author name not set
+</p>
+
   </div>
   
   <div class="footer-item">
     
+
   <p class="copyright">
     
-      © Copyright 2025, The TwistPy Developers.
+      © Copyright 2026, The TwistPy Developers.
       <br/>
     
   </p>
@@ -579,7 +679,7 @@ document.write(`
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Mar 11, 2025.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
@@ -597,8 +697,8 @@ document.write(`
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
 
   <footer class="bd-footer">

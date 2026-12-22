@@ -1,9 +1,8 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-theme="light">
+<html lang="en" data-content_root="../../../" data-theme="light">
 
   <head>
     <meta charset="utf-8" />
@@ -16,70 +15,74 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
-  
-  <link href="../../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/style.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
-    <script src="../../../_static/jquery.js"></script>
-    <script src="../../../_static/underscore.js"></script>
-    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../../_static/doctools.js"></script>
-    <script src="../../../_static/sphinx_highlight.js"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/twistpy/tilt/correction';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://twistpy.org/_modules/twistpy/tilt/correction.html" />
-    <link rel="shortcut icon" href="../../../_static/twistpy.ico"/>
+    <link rel="icon" href="../../../_static/twistpy.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
+  <body data-default-mode="light">
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -87,7 +90,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -95,16 +97,67 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
   
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -117,6 +170,9 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
+  
+    
   
 
 <a class="navbar-brand logo" href="../../../index.html">
@@ -124,69 +180,78 @@
   
   
   
+  
     
     
     
-    <img src="../../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="Logo image"/>
-    <script>document.write(`<img src="../../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+    <img src="../../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="../../../_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation Instructions</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Examples</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/six_component_wave_parameter_estimation.html">6-C Polarization Analysis: Time-domain wave parameter estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/alaska_wave_parameter_estimation.html">6-C Wave parameter estimation: gulf of alaska earthquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/beamforming.html">Array Processing: Beamforming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/source_localization.html">Array Processing: Source localization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/tilt.html">Tilt correction</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation:</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">TwistPy API</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">TwistPy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.filter.html">twistpy.polarization.TimeDomainAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.plot.html">twistpy.polarization.TimeDomainAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis3C.save.html">twistpy.polarization.TimeDomainAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.filter.html">twistpy.polarization.TimeFrequencyAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.plot.html">twistpy.polarization.TimeFrequencyAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.save.html">twistpy.polarization.TimeFrequencyAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel3C.polarization_vector.html">twistpy.polarization.PolarizationModel3C.polarization_vector</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.DispersionAnalysis.plot.html">twistpy.polarization.DispersionAnalysis.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.DispersionAnalysis.plot_baz.html">twistpy.polarization.DispersionAnalysis.plot_baz</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.DispersionAnalysis.save.html">twistpy.polarization.DispersionAnalysis.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.classify.html">twistpy.polarization.TimeDomainAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.plot.html">twistpy.polarization.TimeDomainAnalysis6C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeDomainAnalysis6C.save.html">twistpy.polarization.TimeDomainAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.classify.html">twistpy.polarization.TimeFrequencyAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.filter.html">twistpy.polarization.TimeFrequencyAnalysis6C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification.html">twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification</a></li>
@@ -194,33 +259,35 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.save.html">twistpy.polarization.TimeFrequencyAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.EstimatorConfiguration.compute_steering_vectors.html">twistpy.polarization.EstimatorConfiguration.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.EstimatorConfiguration.search_grid.html">twistpy.polarization.EstimatorConfiguration.search_grid</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.SupportVectorMachine.load_model.html">twistpy.polarization.SupportVectorMachine.load_model</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.SupportVectorMachine.train.html">twistpy.polarization.SupportVectorMachine.train</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.polarization.PolarizationModel6C.polarization_vector.html">twistpy.polarization.PolarizationModel6C.polarization_vector</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/generated/twistpy.tilt.correction.remove_tilt.html">twistpy.tilt.correction.remove_tilt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/generated/twistpy.tilt.correction.transfer_function.html">twistpy.tilt.correction.transfer_function</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.add_data.html">twistpy.array_processing.BeamformingArray.add_data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/generated/twistpy.utils.istransform.html">twistpy.utils.istransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/generated/twistpy.utils.load_analysis.html">twistpy.utils.load_analysis</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">References:</span></p>
 <ul class="nav bd-sidenav">
@@ -236,14 +303,19 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -252,14 +324,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -288,7 +360,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -301,23 +373,24 @@
 </button>
 
 
-<script>
-document.write(`
-  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
-    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
-    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
-  </button>
-`);
-</script>
 
-<script>
-document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
 
 </div></div>
       
@@ -341,21 +414,34 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
   <h1>Source code for twistpy.tilt.correction</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span> <span class="nn">math</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Tuple</span>
+<span></span><span class="c1"># Copyright (C) 2022 The TwistPy Developers</span>
+<span class="sd">"""Dynamic tilt corrections for seismometers."""</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Shorter Blackman windows are either 1 or vanish</span>
+<span class="n">MINIMUM_WINDOW</span> <span class="o">=</span> <span class="mi">3</span>
 
 
-<span class="k">def</span> <span class="nf">_next_pow2</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-    <span class="k">return</span> <span class="mi">2</span> <span class="o">**</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_next_pow2</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the next larger power of 2."""</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
 
 
-<span class="k">def</span> <span class="nf">_nearest_pow2</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Get nearest power of 2 for a given input x.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_size</span><span class="p">(</span><span class="n">response</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check that both signals have the same number of samples."""</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">source</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Response and source must have the same number of samples!"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_nearest_pow2</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Get nearest power of 2 for a given input x.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -366,20 +452,21 @@ document.write(`
 <span class="sd">    -------</span>
 <span class="sd">    y : :obj:`float`</span>
 <span class="sd">        Nearest power of 2 from x</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
-    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">x</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">a</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">b</span>
+<span class="sd">    """</span>
+    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">rounding</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">rounding</span> <span class="ow">in</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">upper</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lower</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">lower</span>
 
 
-<div class="viewcode-block" id="transfer_function"><a class="viewcode-back" href="../../../api/generated/twistpy.tilt.correction.transfer_function.html#twistpy.tilt.correction.transfer_function">[docs]</a><span class="k">def</span> <span class="nf">transfer_function</span><span class="p">(</span>
+<div class="viewcode-block" id="transfer_function">
+<a class="viewcode-back" href="../../../api/generated/twistpy.tilt.correction.transfer_function.html#twistpy.tilt.correction.transfer_function">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transfer_function</span><span class="p">(</span>
     <span class="n">response</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">smooth</span><span class="p">:</span> <span class="nb">float</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate transfer function and complex coherence between two signals.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Calculate transfer function and coherence between two signals.</span>
+
 <span class="sd">    The transfer function is calculated from smoothed cross- and non-smoothed</span>
 <span class="sd">    autospectral densities of source and response signal. Smoothing is done by</span>
 <span class="sd">    convolution with a Blackman window.</span>
@@ -400,71 +487,65 @@ document.write(`
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    output : 5-:obj:`tuple` of :obj:`numpy.ndarray`</span>
-<span class="sd">        (``freq``, ``XX``, ``YY``, ``Ars``, ``coh``)</span>
+<span class="sd">        (``freq``, ``Grr``, ``Gss``, ``Ars``, ``coh``)</span>
 <span class="sd">        ``freq``: array of frequencies</span>
 <span class="sd">        ``Grr``: autospectral density of response signal,</span>
 <span class="sd">        ``Gss``: autospectral density of source signal,</span>
 <span class="sd">        ``Ars``: source to response transfer function,</span>
 <span class="sd">        ``coh``: smoothed complex coherence between source and response signal</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">source</span><span class="o">.</span><span class="n">size</span>
-    <span class="n">ndat</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span>
-
-    <span class="n">nfft</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">_nearest_pow2</span><span class="p">(</span><span class="n">ndat</span><span class="p">))</span>
-    <span class="n">nfft</span> <span class="o">*=</span> <span class="mi">2</span>
-    <span class="n">gr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nfft</span><span class="p">)</span>
-    <span class="n">gs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nfft</span><span class="p">)</span>
-    <span class="n">gr</span><span class="p">[:</span><span class="n">ndat</span><span class="p">]</span> <span class="o">=</span> <span class="n">response</span>
-    <span class="n">gs</span><span class="p">[:</span><span class="n">ndat</span><span class="p">]</span> <span class="o">=</span> <span class="n">source</span>
+<span class="sd">    """</span>
+    <span class="n">_check_size</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="n">nfft</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">_nearest_pow2</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
 
     <span class="c1"># perform ffts</span>
-    <span class="n">Gr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">gr</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
-    <span class="n">Gs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">gs</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+    <span class="n">spectrum_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+    <span class="n">spectrum_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
     <span class="n">freq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">nfft</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
 
     <span class="c1"># calculate autospectral and crossspectral densities</span>
-    <span class="n">Grs</span> <span class="o">=</span> <span class="n">Gr</span> <span class="o">*</span> <span class="n">Gs</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
-    <span class="n">Grr</span> <span class="o">=</span> <span class="n">Gr</span> <span class="o">*</span> <span class="n">Gr</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
-    <span class="n">Gss</span> <span class="o">=</span> <span class="n">Gs</span> <span class="o">*</span> <span class="n">Gs</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+    <span class="n">g_rs</span> <span class="o">=</span> <span class="n">spectrum_r</span> <span class="o">*</span> <span class="n">spectrum_s</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+    <span class="n">g_rr</span> <span class="o">=</span> <span class="n">spectrum_r</span> <span class="o">*</span> <span class="n">spectrum_r</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+    <span class="n">g_ss</span> <span class="o">=</span> <span class="n">spectrum_s</span> <span class="o">*</span> <span class="n">spectrum_s</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
 
-    <span class="n">nsmooth</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">smooth</span> <span class="o">/</span> <span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">freq</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span>
-    <span class="k">if</span> <span class="n">nsmooth</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">blackman</span><span class="p">(</span><span class="n">nsmooth</span><span class="p">)</span>
-        <span class="n">Grs_smooth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">Grs</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">)</span>
-        <span class="n">Grr_smooth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">Grr</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">)</span>
-        <span class="n">Gss_smooth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">Gss</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">Grs_smooth</span> <span class="o">=</span> <span class="n">Grs</span>
-        <span class="n">Grr_smooth</span> <span class="o">=</span> <span class="n">Grr</span>
-        <span class="n">Gss_smooth</span> <span class="o">=</span> <span class="n">Gss</span>
-
-    <span class="n">Crs_smooth</span> <span class="o">=</span> <span class="n">Grs_smooth</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">Grr_smooth</span> <span class="o">*</span> <span class="n">Gss_smooth</span><span class="p">)</span>
+    <span class="n">n_smooth</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">smooth</span> <span class="o">/</span> <span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">freq</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">blackman</span><span class="p">(</span><span class="n">n_smooth</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n_smooth</span> <span class="o">&gt;=</span> <span class="n">MINIMUM_WINDOW</span>
+        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">n_smooth</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">g_rs_smooth</span><span class="p">,</span> <span class="n">g_rr_smooth</span><span class="p">,</span> <span class="n">g_ss_smooth</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">density</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"same"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">density</span> <span class="ow">in</span> <span class="p">(</span><span class="n">g_rs</span><span class="p">,</span> <span class="n">g_rr</span><span class="p">,</span> <span class="n">g_ss</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">coherence</span> <span class="o">=</span> <span class="n">g_rs_smooth</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g_rr_smooth</span> <span class="o">*</span> <span class="n">g_ss_smooth</span><span class="p">)</span>
 
     <span class="c1"># calculate transfer function</span>
-    <span class="n">Ars</span> <span class="o">=</span> <span class="n">Crs_smooth</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">Grr</span> <span class="o">/</span> <span class="n">Gss</span><span class="p">)</span>
+    <span class="n">transfer</span> <span class="o">=</span> <span class="n">coherence</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">g_rr</span> <span class="o">/</span> <span class="n">g_ss</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">freq</span><span class="p">,</span> <span class="n">Grr</span><span class="p">,</span> <span class="n">Gss</span><span class="p">,</span> <span class="n">Ars</span><span class="p">,</span> <span class="n">Crs_smooth</span></div>
+    <span class="k">return</span> <span class="n">freq</span><span class="p">,</span> <span class="n">g_rr</span><span class="p">,</span> <span class="n">g_ss</span><span class="p">,</span> <span class="n">transfer</span><span class="p">,</span> <span class="n">coherence</span></div>
 
 
-<div class="viewcode-block" id="remove_tilt"><a class="viewcode-back" href="../../../api/generated/twistpy.tilt.correction.remove_tilt.html#twistpy.tilt.correction.remove_tilt">[docs]</a><span class="k">def</span> <span class="nf">remove_tilt</span><span class="p">(</span>
+
+<div class="viewcode-block" id="remove_tilt">
+<a class="viewcode-back" href="../../../api/generated/twistpy.tilt.correction.remove_tilt.html#twistpy.tilt.correction.remove_tilt">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_tilt</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913, PLR0917</span>
     <span class="n">response</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">source</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">fmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">fmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">parallel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">fmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">fmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">parallel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># noqa: FBT001, FBT002</span>
     <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
     <span class="n">smooth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
     <span class="n">g</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">9.81</span><span class="p">,</span>
-    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;coh&quot;</span><span class="p">,</span>
-    <span class="n">trans_coh</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"coh"</span><span class="p">,</span>
+    <span class="n">trans_coh</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Remove tilt noise from translational accelerometer recordings.</span>
-<span class="sd">    See the ``method`` argument for different correction options.</span>
-<span class="sd">    The correction can optionally be applied only in a selected frequency band.</span>
-<span class="sd">    The method is described in Bernauer et al. (2022) and is based on the work of</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Remove tilt noise from translational accelerometer recordings.</span>
+
+<span class="sd">    See the ``method`` argument for different correction options. The</span>
+<span class="sd">    correction can optionally be applied only in a selected frequency band. The</span>
+<span class="sd">    method is described in Bernauer et al. (2022) and is based on the work of</span>
 <span class="sd">    Crawford and Webb (2000).</span>
 
 <span class="sd">    Parameters</span>
@@ -477,34 +558,38 @@ document.write(`
 <span class="sd">        Sampling interval [s].</span>
 <span class="sd">    fmin : :obj:`float`, optional</span>
 <span class="sd">        Minimum frequency for band-limited correction [Hz]. Only applicable in</span>
-<span class="sd">        ``&#39;coh&#39;`` and ``&#39;freq&#39;`` methods.</span>
+<span class="sd">        ``'coh'`` and ``'freq'`` methods.</span>
 <span class="sd">    fmax : :obj:`float`, optional</span>
 <span class="sd">        Maximum frequency for band-limited correction [Hz]. Only applicable in</span>
-<span class="sd">        ``&#39;coh&#39;`` and ``&#39;freq&#39;`` methods.</span>
+<span class="sd">        ``'coh'`` and ``'freq'`` methods.</span>
 <span class="sd">    parallel : :obj:`bool`, optional, Default=True</span>
 <span class="sd">        Flag to indicate if tilt and acceleration axes are parallel (``True``)</span>
-<span class="sd">        or antiparallel (``False``).</span>
+<span class="sd">        or antiparallel (``False``). Not applicable in the ``'freq'`` method,</span>
+<span class="sd">        since the sign is part of the empirical transfer function.</span>
 <span class="sd">    threshold : :obj:`float`, optional, Default=0.5</span>
 <span class="sd">        Correction is applied only where ``abs(coherence) &gt;= threshold``. Only</span>
-<span class="sd">        applicable in ``&#39;coh&#39;`` method.</span>
-<span class="sd">    smooth : :obj:`float`, optional, Defaault=1.0</span>
+<span class="sd">        applicable in ``'coh'`` method.</span>
+<span class="sd">    smooth : :obj:`float`, optional, Default=1.0</span>
 <span class="sd">        Size of the Blackman window [Hz] used for smoothing when calculating</span>
-<span class="sd">        the coherence with :py:func:`tilt_utils.transfer_function`. Only</span>
-<span class="sd">        applicable in ``&#39;coh&#39;`` and ``&#39;freq&#39;`` methods.</span>
+<span class="sd">        the coherence with</span>
+<span class="sd">        :py:func:`twistpy.tilt.correction.transfer_function`. Only applicable</span>
+<span class="sd">        in ``'coh'`` and ``'freq'`` methods.</span>
 <span class="sd">    g : :obj:`float`, optional, Default=9.81</span>
 <span class="sd">        Gravitational acceleration [m/s**2].</span>
-<span class="sd">    method : :obj:`str`, optional, Default=&#39;coh&#39;</span>
+<span class="sd">    method : :obj:`str`, optional, Default='coh'</span>
 <span class="sd">        Correction method to use.</span>
 
-<span class="sd">        ..hint:: &#39;coh&#39;:  apply theoretical transfer</span>
-<span class="sd">                 function where coherence is significant (via frequency domain),</span>
+<span class="sd">        .. hint:: 'coh':  apply theoretical transfer</span>
+<span class="sd">                 function where coherence is significant (via frequency</span>
+<span class="sd">                 domain),</span>
 
-<span class="sd">            &#39;freq&#39;: Use empirical transfer function estimate (via frequency</span>
+<span class="sd">            'freq': Use empirical transfer function estimate (via frequency</span>
 <span class="sd">            domain)</span>
 
-<span class="sd">            &#39;direct&#39;: Apply theoretical transfer function directly (in time domain).</span>
+<span class="sd">            'direct': Apply theoretical transfer function directly (in time</span>
+<span class="sd">            domain).</span>
 
-<span class="sd">    trans_coh : (:obj:`numpy.ndarray`, :obj:`numpy.ndaarray`), optional</span>
+<span class="sd">    trans_coh : (:obj:`numpy.ndarray`, :obj:`numpy.ndarray`), optional</span>
 <span class="sd">        If given, previously calculated transfer function and complex coherence</span>
 <span class="sd">        between the tilt and accelerometer signals, used to decide where</span>
 <span class="sd">        to apply the correction. The size of the given arrays must match the</span>
@@ -517,50 +602,47 @@ document.write(`
 <span class="sd">    -------</span>
 <span class="sd">    signal_out : :obj:`numpy.ndarray`</span>
 <span class="sd">        Data samples of corrected accelerometer signal [m/s**2].</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="n">source</span><span class="o">.</span><span class="n">size</span>
-    <span class="k">assert</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;direct&quot;</span><span class="p">,</span> <span class="s2">&quot;coh&quot;</span><span class="p">,</span> <span class="s2">&quot;freq&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">_check_size</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"direct"</span><span class="p">,</span> <span class="s2">"coh"</span><span class="p">,</span> <span class="s2">"freq"</span><span class="p">}:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid `method` argument: </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="n">sign</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">parallel</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
 
-    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;direct&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"direct"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">response</span> <span class="o">-</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 
-    <span class="n">ndat</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span>
-
-    <span class="n">nfft</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">_nearest_pow2</span><span class="p">(</span><span class="n">ndat</span><span class="p">))</span>
-    <span class="n">nfft</span> <span class="o">*=</span> <span class="mi">2</span>
+    <span class="n">nfft</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">_nearest_pow2</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">trans_coh</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">Ars</span><span class="p">,</span> <span class="n">coh</span> <span class="o">=</span> <span class="n">transfer_function</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">smooth</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">Ars</span><span class="p">,</span> <span class="n">coh</span> <span class="o">=</span> <span class="n">trans_coh</span>
+        <span class="n">trans_coh</span> <span class="o">=</span> <span class="n">transfer_function</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">smooth</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+    <span class="n">transfer</span><span class="p">,</span> <span class="n">coherence</span> <span class="o">=</span> <span class="n">trans_coh</span>
 
-    <span class="n">Gr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span>
-    <span class="n">Gs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span>
+    <span class="n">spectrum_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span>
+    <span class="n">spectrum_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">nfft</span><span class="p">)</span>
     <span class="n">freq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">nfft</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
 
-    <span class="k">assert</span> <span class="n">Ars</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">Gr</span><span class="o">.</span><span class="n">shape</span>
-    <span class="k">assert</span> <span class="n">coh</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">Gr</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">transfer</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">coherence</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">spectrum_r</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"The size of the arrays in `trans_coh` must match the size of the "</span>
+            <span class="sa">f</span><span class="s2">"spectra (</span><span class="si">{</span><span class="n">spectrum_r</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">)!"</span>
+        <span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
-    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coh</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">fmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">mask</span><span class="p">[</span><span class="n">freq</span> <span class="o">&lt;</span> <span class="n">fmin</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-
-    <span class="k">if</span> <span class="n">fmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">mask</span><span class="p">[</span><span class="n">freq</span> <span class="o">&gt;</span> <span class="n">fmax</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-
-    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;coh&quot;</span><span class="p">:</span>
-        <span class="n">corr</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">Gs</span> <span class="o">*</span> <span class="n">mask</span>
-
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;freq&quot;</span><span class="p">:</span>
-        <span class="n">corr</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">Ars</span><span class="p">)</span> <span class="o">*</span> <span class="n">Gs</span>
-
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"coh"</span><span class="p">:</span>
+        <span class="n">correction</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">spectrum_s</span>
+        <span class="n">correction</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coherence</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid `method` argument: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">method</span><span class="p">)</span>
+        <span class="c1"># The empirical transfer function already contains the sign</span>
+        <span class="n">correction</span> <span class="o">=</span> <span class="n">transfer</span> <span class="o">*</span> <span class="n">spectrum_s</span>
+    <span class="k">if</span> <span class="n">fmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">correction</span><span class="p">[</span><span class="n">freq</span> <span class="o">&lt;</span> <span class="n">fmin</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">fmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">correction</span><span class="p">[</span><span class="n">freq</span> <span class="o">&gt;</span> <span class="n">fmax</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">Gr</span> <span class="o">-</span> <span class="n">corr</span><span class="p">)[:</span><span class="n">ndat</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">spectrum_r</span> <span class="o">-</span> <span class="n">correction</span><span class="p">)[:</span> <span class="n">response</span><span class="o">.</span><span class="n">size</span><span class="p">]</span></div>
+
 </pre></div>
 
                 </article>
@@ -568,16 +650,12 @@ document.write(`
 
               
               
-                <footer class="bd-footer-article">
+              
+              
+                <footer class="prev-next-footer d-print-none">
                   
-<div class="footer-article-items footer-article__inner">
-  
-    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
-</div></div>
-  
 </div>
-
                 </footer>
               
             </div>
@@ -592,13 +670,18 @@ document.write(`
   
   <div class="footer-item">
     
+<p class="component-author">
+By Author name not set
+</p>
+
   </div>
   
   <div class="footer-item">
     
+
   <p class="copyright">
     
-      © Copyright 2025, The TwistPy Developers.
+      © Copyright 2026, The TwistPy Developers.
       <br/>
     
   </p>
@@ -607,7 +690,7 @@ document.write(`
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Mar 11, 2025.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
@@ -625,8 +708,8 @@ document.write(`
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
 
   <footer class="bd-footer">

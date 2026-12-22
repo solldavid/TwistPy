@@ -11,7 +11,7 @@
         :class: sphx-glr-download-link-note
 
         :ref:`Go to the end <sphx_glr_download_examples_ml_wave_type_estimation.py>`
-        to download the full example code
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -20,28 +20,30 @@
 
 6-C wave type fingerprinting
 ============================
-In this tutorial, you will learn how to train a machine learning model that enables the
-efficient classification of wave types using six-component polarization analysis. The underlying theory is described in
-the accompanying paper: Sollberger et al. (2023) *Efficient wave type fingerprinting and filtering by six-component
-polarization analysis*, Geophysical Journal International, https://doi.org/10.1093/gji/ggad071.
+In this tutorial, you will learn how to train a machine learning model that
+enables the efficient classification of wave types using six-component
+polarization analysis. The underlying theory is described in the accompanying
+paper: Sollberger et al. (2023) *Efficient wave type fingerprinting and
+filtering by six-component polarization analysis*, Geophysical Journal
+International, https://doi.org/10.1093/gji/ggad071.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-29
+.. GENERATED FROM PYTHON SOURCE LINES 12-32
 
-.. code-block:: default
+.. code-block:: Python
 
 
     import matplotlib.pyplot as plt
     import numpy as np
-    from obspy.core import Trace, Stream
-    from scipy.signal import hilbert, convolve
+    from obspy.core import Stream, Trace
+    from scipy.signal import convolve, hilbert
 
     from twistpy.convenience import ricker
     from twistpy.polarization import (
-        TimeDomainAnalysis6C,
-        TimeFrequencyAnalysis6C,
+        EstimatorConfiguration,
         PolarizationModel6C,
         SupportVectorMachine,
-        EstimatorConfiguration,
+        TimeDomainAnalysis6C,
+        TimeFrequencyAnalysis6C,
     )
     from twistpy.utils import stransform
 
@@ -56,18 +58,21 @@ polarization analysis*, Geophysical Journal International, https://doi.org/10.10
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-36
+.. GENERATED FROM PYTHON SOURCE LINES 33-42
 
-We start by generating a very simple synthetic data set for illustration purposes. The data will contain isolated wave
-arrivals for a P-wave, an SV-wave, an SH wave, a Love-wave, and a Rayleigh wave. To generate the data, we make use
-of the pure state polarization models that are implemented in the class 'twistpy.polarization.PolarizationModel6C'.
-Note that this example is purely meant to illustrate the usage of TwistPy's wave type classification tools, by using
-the same model to generate the synthetics as we use for training and classification, we are practically committing an
-inverse crime, so that the classification will always yield perfect results.
+We start by generating a very simple synthetic data set for illustration
+purposes. The data will contain isolated wave arrivals for a P-wave, an
+SV-wave, an SH wave, a Love-wave, and a Rayleigh wave. To generate the data,
+we make use of the pure state polarization models that are implemented in the
+class 'twistpy.polarization.PolarizationModel6C'. Note that this example is
+purely meant to illustrate the usage of TwistPy's wave type classification
+tools, by using the same model to generate the synthetics as we use for
+training and classification, we are practically committing an inverse crime,
+so that the classification will always yield perfect results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-58
+.. GENERATED FROM PYTHON SOURCE LINES 42-65
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Generate an empty time series for each wave
@@ -82,13 +87,14 @@ inverse crime, so that the classification will always yield perfect results.
     t = np.arange(0, signal1.shape[0]) * dt  # time axis
     wavelet, t_wav, wcenter = ricker(
         t, 20.0
-    )  # generate a Ricker wavelet with 30 Hz center frequency
+    )  # generate a Ricker wavelet with 20 Hz center frequency
     wavelet = wavelet[wcenter - int(len(t) / 2) : wcenter + int(len(t) / 2)]
     wavelet_hilb = np.imag(
         hilbert(wavelet)
     )  # Here we make use of the Hilbert transform to generate a Ricker wavelet
-    # with a 90 degree phase shift. This is to account for the fact that, for Rayleigh waves, the horizontal components are
-    # phase-shifted by 90 degrees with respect to the other components.
+    # with a 90 degree phase shift. This is to account for the fact that, for
+    # Rayleigh waves, the horizontal components are phase-shifted by 90 degrees
+    # with respect to the other components.
 
 
 
@@ -98,24 +104,27 @@ inverse crime, so that the classification will always yield perfect results.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-64
+.. GENERATED FROM PYTHON SOURCE LINES 66-73
 
-We now generate the relative amplitudes with which the waves are recorded on the six-component seismometer. All waves
-will arrive with a propagation azimuth of 30 degrees, the body waves will have an inclination angle of 20 degrees. The
-local P-wave and S-wave velocities at the recording station are assumed to be 1000 m/s and 400 m/s, respectively. Both
-the Love and Rayleigh wave velocities are assumed to be 300 m/s, and the Rayleigh wave ellipticity angle is set to be
--45 degrees.
+We now generate the relative amplitudes with which the waves are recorded on
+the six-component seismometer. All waves will arrive with a propagation
+azimuth of 30 degrees, the body waves will have an inclination angle of 20
+degrees. The local P-wave and S-wave velocities at the recording station are
+assumed to be 1000 m/s and 400 m/s, respectively. Both the Love and Rayleigh
+wave velocities are assumed to be 300 m/s, and the Rayleigh wave ellipticity
+angle is set to be -45 degrees.
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-85
+.. GENERATED FROM PYTHON SOURCE LINES 73-95
 
-.. code-block:: default
+.. code-block:: Python
 
 
     wave1 = PolarizationModel6C(
         wave_type="P", theta=20, phi=30, vp=1000, vs=400
     )  # Generate a P-wave polarization model for
-    # a P-wave recorded at the free surface with an inclination of 20 degrees, an azimuth of 30 degrees. The local P- and
-    # S-wave velocities are 1000 m/s and 400 m/s
+    # a P-wave recorded at the free surface with an inclination of 20 degrees, an
+    # azimuth of 30 degrees. The local P- and S-wave velocities are 1000 m/s and
+    # 400 m/s
     wave2 = PolarizationModel6C(
         wave_type="SV", theta=20, phi=30, vp=1000, vs=400
     )  # Generate an SV-wave polarization model
@@ -138,15 +147,16 @@ the Love and Rayleigh wave velocities are assumed to be 300 m/s, and the Rayleig
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-89
+.. GENERATED FROM PYTHON SOURCE LINES 96-100
 
-Now we populate our signal with the computed amplitudes by setting a spike with the respective amplitude onto the
-different locations of the time axis. Then we convolve the data with the Ricker wavelet to generate our synthetic
+Now we populate our signal with the computed amplitudes by setting a spike
+with the respective amplitude onto the different locations of the time axis.
+Then we convolve the data with the Ricker wavelet to generate our synthetic
 test seismograms.
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-127
+.. GENERATED FROM PYTHON SOURCE LINES 100-139
 
-.. code-block:: default
+.. code-block:: Python
 
 
     signal1[100, :] = wave1.polarization.real.T
@@ -156,19 +166,20 @@ test seismograms.
     signal5[900, 2:] = np.real(wave5.polarization[2:].T)
     signal5[900, 0:2] = np.imag(wave5.polarization[0:2].T)
 
-    for j in range(0, signal1.shape[1]):
+    for j in range(signal1.shape[1]):
         signal1[:, j] = convolve(signal1[:, j], wavelet, mode="same")
         signal2[:, j] = convolve(signal2[:, j], wavelet, mode="same")
         signal3[:, j] = convolve(signal3[:, j], wavelet, mode="same")
         signal4[:, j] = convolve(signal4[:, j], wavelet, mode="same")
-        if (
-            j == 0 or j == 1
-        ):  # Special case for horizontal translational components of the Rayleigh wave
+        # Special case for the horizontal components of the Rayleigh wave
+        if j in {0, 1}:
             signal5[:, j] = convolve(signal5[:, j], wavelet_hilb, mode="same")
         else:
             signal5[:, j] = convolve(signal5[:, j], wavelet, mode="same")
 
-    signal = signal1 + signal2 + signal3 + signal4 + signal5  # sum all signals together
+    signal = (
+        signal1 + signal2 + signal3 + signal4 + signal5
+    )  # sum all signals together
 
     # Plot the data
     plt.figure(figsize=(10, 5))
@@ -200,29 +211,34 @@ test seismograms.
  .. code-block:: none
 
 
-    Text(0.5, 25.722222222222214, 'Time (s)')
+    Text(0.5, 25.83333333333333, 'Time (s)')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-137
+.. GENERATED FROM PYTHON SOURCE LINES 140-152
 
-Note that the translational components and the rotational components have different units. The PolarizationModel6C
-class
-yields the amplitudes in acceleration (m/s/s) for the translational components and in rotation rate (rad/s) for the
-rotational components. Since the rotational signal scales with the local wave slowness, it is barely visible in the
-plot above. For polarization analysis, we want to make sure that both the translational and the rotational components
-have the same units and that the amplitudes are comparable, we therefore divide the translational components by a
-scaling velocity and plot the data again. Here we choose a scaling velocity of 400 m/s. Applying a scaling velocity to
-the recorded data is a crucial step when processing real data. Choose a scaling velocity that ensures that the
+Note that the translational components and the rotational components have
+different units. The PolarizationModel6C class yields the amplitudes in
+acceleration (m/s/s) for the translational components and in rotation rate
+(rad/s) for the rotational components. Since the rotational signal scales
+with the local wave slowness, it is barely visible in the plot above. For
+polarization analysis, we want to make sure that both the translational and
+the rotational components have the same units and that the amplitudes are
+comparable, we therefore divide the translational components by a scaling
+velocity and plot the data again. Here we choose a scaling velocity of 400
+m/s. Applying a scaling velocity to the recorded data is a crucial step when
+processing real data. Choose a scaling velocity that ensures that the
 translational and rotational signals have comparable amplitudes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-156
+.. GENERATED FROM PYTHON SOURCE LINES 152-173
 
-.. code-block:: default
+.. code-block:: Python
 
 
     scaling_velocity = 400.0
-    signal[:, 0:3] /= scaling_velocity  # Apply scaling velocity to the translational data
+    signal[:, 0:3] /= (
+        scaling_velocity  # Apply scaling velocity to the translational data
+    )
 
     plt.figure(figsize=(10, 5))
     plt.plot(t, signal[:, 0], "k:", label="traN")
@@ -253,24 +269,29 @@ translational and rotational signals have comparable amplitudes.
  .. code-block:: none
 
 
-    Text(0.5, 25.722222222222214, 'Time (s)')
+    Text(0.5, 25.83333333333333, 'Time (s)')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-158
+.. GENERATED FROM PYTHON SOURCE LINES 174-176
 
-To make the synthetics accessible to TwistPy, we convert them to an Obspy Stream object.
+To make the synthetics accessible to TwistPy, we convert them to an Obspy
+Stream object.
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-167
+.. GENERATED FROM PYTHON SOURCE LINES 176-189
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data = Stream()
     for n in range(signal.shape[1]):
         trace = Trace(
             data=signal[:, n],
-            header={"delta": t[1] - t[0], "npts": int(signal.shape[0]), "starttime": 0.0},
+            header={
+                "delta": t[1] - t[0],
+                "npts": int(signal.shape[0]),
+                "starttime": 0.0,
+            },
         )
         data += trace
 
@@ -281,15 +302,17 @@ To make the synthetics accessible to TwistPy, we convert them to an Obspy Stream
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 168-171
+.. GENERATED FROM PYTHON SOURCE LINES 190-195
 
-Now to the actual wave type classification. If we haven't done so already, we first need to train a machine learning
-model, that allows us to classify the waves. For this, we set up a support vector machine. In our example, we consider
-wave parameters that are typical for the near surface, so we give the support vector machine a fitting name
+Now to the actual wave type classification. If we haven't done so already, we
+first need to train a machine learning model, that allows us to classify the
+waves. For this, we set up a support vector machine. In our example, we
+consider wave parameters that are typical for the near surface, so we give
+the support vector machine a fitting name
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-174
+.. GENERATED FROM PYTHON SOURCE LINES 195-198
 
-.. code-block:: default
+.. code-block:: Python
 
 
     svm = SupportVectorMachine(name="nearsurface")
@@ -301,19 +324,20 @@ wave parameters that are typical for the near surface, so we give the support ve
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-182
+.. GENERATED FROM PYTHON SOURCE LINES 199-207
 
-Now we can train the model. For details, please check the example on how to train a
-'twistpy.machinelearning.SupportVectorMachine' object. In short, we want to train the model for wave parameters
-that are typical for the near surface, and we want to be able to identify P, SV, SH and Rayleigh waves. This means
-that we do not make a distinction between Love and SH waves here, and Love waves will simply be contained in the SH
-wave class as the special case of horizontally propagating SH waves. Additionally, we make use of a Noise class, for
-analysis windows with a random polarization. We allow waves to arrive from all directions (azimuth range [0 360]
-degrees and inclination range [0 90] degrees).
+Now we can train the model. For details, please check the example on how to
+train a 'twistpy.machinelearning.SupportVectorMachine' object. In short, we
+want to train the model for wave parameters that are typical for the near
+surface, and we want to be able to identify P, SV, SH, Love and Rayleigh
+waves. Additionally, we make use of a
+Noise class, for analysis windows with a random polarization. We allow waves
+to arrive from all directions (azimuth range [0 360] degrees and inclination
+range [0 90] degrees).
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-200
+.. GENERATED FROM PYTHON SOURCE LINES 207-225
 
-.. code-block:: default
+.. code-block:: Python
 
 
     svm.train(
@@ -349,21 +373,22 @@ degrees and inclination range [0 90] degrees).
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.7911666666666667'!
-    Model has been saved as '/Users/Dave/Downloads/TwistPy/twistpy/SVC_models/nearsurface.pkl'!'
+    Training successfully completed. Model score on independent test data is '0.7725'!
+    Model has been saved as 'twistpy/SVC_models/nearsurface.pkl'!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 201-204
+.. GENERATED FROM PYTHON SOURCE LINES 226-230
 
-Now that we have trained the model, we can set up our analysis. We will perform 6C polarization analysis in the time
-domain and use a sliding time window that is 0.05 s long (50 samples) with an overlap between subsequent windows of
-50%.
+Now that we have trained the model, we can set up our analysis. We will
+perform 6C polarization analysis in the time domain and use a sliding time
+window that is 0.05 s long (50 samples) with an overlap between subsequent
+windows of 50%.
 
-.. GENERATED FROM PYTHON SOURCE LINES 204-218
+.. GENERATED FROM PYTHON SOURCE LINES 230-244
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"window_length_seconds": 50.0 * dt, "overlap": 0.5}
@@ -393,20 +418,20 @@ domain and use a sliding time window that is 0.05 s long (50 samples) with an ov
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 219-220
+.. GENERATED FROM PYTHON SOURCE LINES 245-247
 
-To classify the waves, we simply do (yielding a classification of the first eigenvector of the covariance matrix):
+To classify the waves, we simply do (yielding a classification of the first
+eigenvector of the covariance matrix):
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-227
+.. GENERATED FROM PYTHON SOURCE LINES 247-253
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis.classify(svm=svm, eigenvector_to_classify=0)
     classification = analysis.classification["0"]
-    t_windows = (
-        analysis.t_windows
-    )  # Positions of the sliding time windows where the classification was performed
+    # Positions of the sliding time windows where the classification was performed
+    t_windows = analysis.t_windows
 
 
 
@@ -424,13 +449,14 @@ To classify the waves, we simply do (yielding a classification of the first eige
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 228-229
+.. GENERATED FROM PYTHON SOURCE LINES 254-256
 
-Now we plot the results to verify that the wave types are properly classified.
+Now we plot the results to verify that the wave types are properly
+classified.
 
-.. GENERATED FROM PYTHON SOURCE LINES 229-249
+.. GENERATED FROM PYTHON SOURCE LINES 256-276
 
-.. code-block:: default
+.. code-block:: Python
 
 
     fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, figsize=(10, 5))
@@ -466,19 +492,21 @@ Now we plot the results to verify that the wave types are properly classified.
  .. code-block:: none
 
 
-    Text(71.34722222222221, 0.5, 'Classification label')
+    Text(70.72222222222221, 0.5, 'Classification label')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 250-253
+.. GENERATED FROM PYTHON SOURCE LINES 277-282
 
-If we wish to do so, we can perform the same analysis on a time-frequency representation of the signal obtained via
-the S-transform. For this, we specify an analysis window that extends over both time and frequency. The window that
-we choose here is frequency-dependent and extends over a single period in time and 2 Hz in frequency.
+If we wish to do so, we can perform the same analysis on a time-frequency
+representation of the signal obtained via the S-transform. For this, we
+specify an analysis window that extends over both time and frequency. The
+window that we choose here is frequency-dependent and extends over a single
+period in time and 2 Hz in frequency.
 
-.. GENERATED FROM PYTHON SOURCE LINES 253-256
+.. GENERATED FROM PYTHON SOURCE LINES 282-285
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"number_of_periods": 1, "frequency_extent": 2}
@@ -490,14 +518,14 @@ we choose here is frequency-dependent and extends over a single period in time a
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 257-259
+.. GENERATED FROM PYTHON SOURCE LINES 286-288
 
-The data that we have are oversampled, which results in unnecessary computations. We therefore downsample the data
-before we run the analysis:
+The data that we have are oversampled, which results in unnecessary
+computations. We therefore downsample the data before we run the analysis:
 
-.. GENERATED FROM PYTHON SOURCE LINES 259-262
+.. GENERATED FROM PYTHON SOURCE LINES 288-291
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data.resample(120)
@@ -511,17 +539,18 @@ before we run the analysis:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x1814257f0>
+    <obspy.core.stream.Stream object at 0x11b374ec0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 263-264
+.. GENERATED FROM PYTHON SOURCE LINES 292-294
 
-Now we set up the polarization analysis in the time-frequency domain and classify the waves:
+Now we set up the polarization analysis in the time-frequency domain and
+classify the waves:
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-279
+.. GENERATED FROM PYTHON SOURCE LINES 294-309
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis_tf = TimeFrequencyAnalysis6C(
@@ -556,17 +585,20 @@ Now we set up the polarization analysis in the time-frequency domain and classif
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 280-282
+.. GENERATED FROM PYTHON SOURCE LINES 310-313
 
-Now we can plot the classification using the TimeFrequencyAnalysis6C.plot_classification() method. We additionally
-plot the S-transform of the vertical translational component.
+Now we can plot the classification using the
+TimeFrequencyAnalysis6C.plot_classification() method. We additionally plot
+the S-transform of the vertical translational component.
 
-.. GENERATED FROM PYTHON SOURCE LINES 282-331
+.. GENERATED FROM PYTHON SOURCE LINES 313-364
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    fig_tf, (ax1_tf, ax2_tf, ax3_tf) = plt.subplots(3, 1, sharex=True, figsize=(10, 5))
+    fig_tf, (ax1_tf, ax2_tf, ax3_tf) = plt.subplots(
+        3, 1, sharex=True, figsize=(10, 5)
+    )
     ax1_tf.plot(data[0].times(), data[2].data, "k")
     ax2_tf.imshow(
         np.abs(stransform(data[2].data)[0]),
@@ -597,7 +629,7 @@ plot the S-transform of the vertical translational component.
     pos0 = ax2_tf.get_position()
     ax2_tf.set_position([pos0.x0, pos0.y0, pos.width, pos.height])
 
-    est_MUSIC = EstimatorConfiguration(
+    est_music = EstimatorConfiguration(
         wave_types=["R"],
         method="DOT",
         scaling_velocity=scaling_velocity,
@@ -611,7 +643,7 @@ plot the S-transform of the vertical translational component.
         theta=(0, 90, 1),
         music_signal_space_dimension=1,
     )
-    analysis_tf.polarization_analysis(estimator_configuration=est_MUSIC)
+    analysis_tf.polarization_analysis(estimator_configuration=est_music)
 
     plt.show()
 
@@ -637,7 +669,7 @@ plot the S-transform of the vertical translational component.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 2 minutes  34.769 seconds)
+   **Total running time of the script:** (0 minutes 22.480 seconds)
 
 
 .. _sphx_glr_download_examples_ml_wave_type_estimation.py:
@@ -646,16 +678,17 @@ plot the S-transform of the vertical translational component.
 
   .. container:: sphx-glr-footer sphx-glr-footer-example
 
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
-
+      :download:`Download Jupyter notebook: ml_wave_type_estimation.ipynb <ml_wave_type_estimation.ipynb>`
 
     .. container:: sphx-glr-download sphx-glr-download-python
 
       :download:`Download Python source code: ml_wave_type_estimation.py <ml_wave_type_estimation.py>`
 
-    .. container:: sphx-glr-download sphx-glr-download-jupyter
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-      :download:`Download Jupyter notebook: ml_wave_type_estimation.ipynb <ml_wave_type_estimation.ipynb>`
+      :download:`Download zipped: ml_wave_type_estimation.zip <ml_wave_type_estimation.zip>`
 
 
 .. only:: html

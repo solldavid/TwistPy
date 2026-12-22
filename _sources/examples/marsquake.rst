@@ -11,26 +11,29 @@
         :class: sphx-glr-download-link-note
 
         :ref:`Go to the end <sphx_glr_download_examples_marsquake.py>`
-        to download the full example code
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
 .. _sphx_glr_examples_marsquake.py:
 
 
-3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight
-================================================================================================
-This example shows the application of TwistPy's polarization analysis and filtering tools to a marsquake that was
-recorded by NASA's InSight Mars lander on mission sol 173. Here, we  extract time- and frequency-dependent
-polarization attributes of the three-component particle motion such as the ellipticity, the degree-of-polarization and
-the directionality. We then devise a polarization filter to enhance certain phases in the data (in this case, we try
-to enhance S-phases). The filtering that is demonstrated hereafter has, for example, been used to detect seismic phases
-that bounce off the Martian core (see Stähler et al., 2021, *Seismic detection of the martian core*, Science,
+3-C Polarization analysis and filtering: Real data example using a marsquake
+============================================================================
+This example shows the application of TwistPy's polarization analysis and
+filtering tools to a marsquake that was recorded by NASA's InSight Mars lander
+on mission sol 173. Here, we  extract time- and frequency-dependent
+polarization attributes of the three-component particle motion such as the
+ellipticity, the degree-of-polarization and the directionality. We then devise
+a polarization filter to enhance certain phases in the data (in this case, we
+try to enhance S-phases). The filtering that is demonstrated hereafter has, for
+example, been used to detect seismic phases that bounce off the Martian core
+(see Stähler et al., 2021, *Seismic detection of the martian core*, Science,
 https://www.science.org/doi/10.1126/science.abi7730).
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-23
+.. GENERATED FROM PYTHON SOURCE LINES 16-27
 
-.. code-block:: default
+.. code-block:: Python
 
 
     import matplotlib.pyplot as plt
@@ -50,14 +53,14 @@ https://www.science.org/doi/10.1126/science.abi7730).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-26
+.. GENERATED FROM PYTHON SOURCE LINES 28-30
 
-We start by reading in the data, which has already been corrected for the instrument response and rotated to
-a ZNE configuration.
+We start by reading in the data, which has already been corrected for the
+instrument response and rotated to a ZNE configuration.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-29
+.. GENERATED FROM PYTHON SOURCE LINES 30-33
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data = read("../example_data/S0173a.mseed")
@@ -69,17 +72,19 @@ a ZNE configuration.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-35
+.. GENERATED FROM PYTHON SOURCE LINES 34-41
 
-Now we specify the parameters of the time-frequency window that we use for polarization analysis. The spectral
-matrices for polarization analysis will be smoothed in a 2D  window extending over the number of periods specified
-by 'number_of_periods' and over the frequency range (in Hz) specified by 'frequency'. Here, we
-specify a window that is frequency-dependent and extends over a single period in time (1/frequency). In the
+Now we specify the parameters of the time-frequency window that we use for
+polarization analysis. The spectral matrices for polarization analysis will
+be smoothed in a 2D  window extending over the number of periods specified by
+'number_of_periods' and over the frequency range (in Hz) specified by
+'frequency_extent'. Here, we specify a window that is frequency-dependent and
+extends over a single period in time (1/frequency). In the
 frequency-direction the window extends over 50 mHz.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-38
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"number_of_periods": 5, "frequency_extent": 0.05}
@@ -91,14 +96,15 @@ frequency-direction the window extends over 50 mHz.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
-Now we can set up the polarizaiton analysis interface. To compute the S-transform, we use the default value of k=1.
-(see the example on the S-transform for more information on this parameter).
+Now we can set up the polarizaiton analysis interface. To compute the
+S-transform, we use the default value of k=1. (see the example on the
+S-transform for more information on this parameter).
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-46
+.. GENERATED FROM PYTHON SOURCE LINES 48-53
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis = TimeFrequencyAnalysis3C(
@@ -119,13 +125,13 @@ Now we can set up the polarizaiton analysis interface. To compute the S-transfor
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-48
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
 
 To estimate polarization attributes, we use:
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-51
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis.polarization_analysis()
@@ -144,15 +150,17 @@ To estimate polarization attributes, we use:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-55
+.. GENERATED FROM PYTHON SOURCE LINES 59-64
 
-To plot the result, we can make use of the plot_polarization_analysis() method. We want to plot the inclination and
-azimuth of the major semi-axis of the polarization ellipse and only plot the polarization attributes at time frequency
-pixels where the signal strength in all three-components exceeds 5 percent of the maximum value:
+To plot the result, we can make use of the plot() method. We want to plot the
+inclination and azimuth of the major semi-axis of the polarization ellipse
+and only plot the polarization attributes at time
+frequency pixels where the signal strength in all three-components exceeds 5
+percent of the maximum value:
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-58
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis.plot(major_semi_axis=True, clip=0.00, show=False)
@@ -169,18 +177,21 @@ pixels where the signal strength in all three-components exceeds 5 percent of th
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-65
+.. GENERATED FROM PYTHON SOURCE LINES 68-77
 
-Let us now devise a polarization filter that enhances the S-waves in the signal. For S-waves at close-to-
-vertical incidence, we would expect the ground to vibrate predominantly in the horizontal direction, we therefore
-devise a filter that suppresses vertically polarized signals (incidence angle measured from vertical smaller than 60
-degrees). Additionally, we only want to keep the part of the signal that is rectilinearly polarized (i.e., the body
-waves with an ellipticity smaller than 0.4). To automatically generate a plot of the filtered data and the filtered
-polarization attributes by setting plot_filtered_attributes=True.
+Let us now devise a polarization filter that enhances the S-waves in the
+signal. For S-waves at close-to- vertical incidence, we would expect the
+ground to vibrate predominantly in the horizontal direction, we therefore
+devise a filter that suppresses vertically polarized signals (incidence angle
+measured from vertical smaller than 60 degrees). Additionally, we only want
+to keep the part of the signal that is rectilinearly polarized (i.e., the
+body waves with an ellipticity smaller than 0.4). To automatically generate a
+plot of the filtered data and the filtered polarization attributes by setting
+plot_filtered_attributes=True.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-70
+.. GENERATED FROM PYTHON SOURCE LINES 77-82
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_filtered = analysis.filter(
@@ -199,19 +210,23 @@ polarization attributes by setting plot_filtered_attributes=True.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-78
+.. GENERATED FROM PYTHON SOURCE LINES 83-94
 
-Note that P-wave energy is now widely suppressed, while the S-waves are retained. However, there seems to be a
-strong horizontally polarized pulse just on top of the P-wave arrival. This pulse corresponds to a data glitch and is
-not related to the marsquake. Another glitch can be observed at 02:38 UTC. If you look closely, you can see that a
-horizontally and rectilinearly polarized phase seems to arrive at about 02:31 UTC (about 500 seconds after the
-P-wave arrival). This phase is interpreted to be an ScS core phase, bouncing off the martian core-mantle boundary
-(Stähler et al., 2021, Seismic detection of the martian core, Science). Sometimes, it is helpful to plot the
-time-frequency representation (S-transform) of the signal for interpretation. This can be done in the following way:
+Note that P-wave energy is now widely suppressed, while the S-waves are
+retained. However, there seems to be a strong horizontally polarized pulse
+just on top of the P-wave arrival. This pulse corresponds to a data glitch
+and is not related to the marsquake. Another glitch can be observed at 02:38
+UTC. If you look closely, you can see that a horizontally and rectilinearly
+polarized phase seems to arrive at about 02:31 UTC (about 500 seconds after
+the P-wave arrival). This phase is interpreted to be an ScS core phase,
+bouncing off the martian core-mantle boundary (Stähler et al., 2021, Seismic
+detection of the martian core, Science). Sometimes, it is helpful to plot the
+time-frequency representation (S-transform) of the signal for interpretation.
+This can be done in the following way:
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-127
+.. GENERATED FROM PYTHON SOURCE LINES 94-143
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Compute S-transform of North component for plotting
@@ -277,7 +292,7 @@ time-frequency representation (S-transform) of the signal for interpretation. Th
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  38.467 seconds)
+   **Total running time of the script:** (0 minutes 8.600 seconds)
 
 
 .. _sphx_glr_download_examples_marsquake.py:
@@ -286,16 +301,17 @@ time-frequency representation (S-transform) of the signal for interpretation. Th
 
   .. container:: sphx-glr-footer sphx-glr-footer-example
 
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
-
+      :download:`Download Jupyter notebook: marsquake.ipynb <marsquake.ipynb>`
 
     .. container:: sphx-glr-download sphx-glr-download-python
 
       :download:`Download Python source code: marsquake.py <marsquake.py>`
 
-    .. container:: sphx-glr-download sphx-glr-download-jupyter
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-      :download:`Download Jupyter notebook: marsquake.ipynb <marsquake.ipynb>`
+      :download:`Download zipped: marsquake.zip <marsquake.zip>`
 
 
 .. only:: html

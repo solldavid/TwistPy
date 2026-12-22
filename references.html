@@ -1,13 +1,13 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-theme="light">
+<html lang="en" data-content_root="./" data-theme="light">
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>Relevant Publications &#8212; TwistPy</title>
   
   
@@ -16,72 +16,76 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
 
-  
-  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
     <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="_static/style.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'references';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://twistpy.org/references.html" />
-    <link rel="shortcut icon" href="_static/twistpy.ico"/>
+    <link rel="icon" href="_static/twistpy.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Contributors" href="contributors.html" />
     <link rel="prev" title="twistpy.utils.load_analysis" href="api/generated/twistpy.utils.load_analysis.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
   </head>
+  <body data-default-mode="light">
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+  <div id="pst-scroll-pixel-helper"></div>
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="search.html"
       method="get">
@@ -89,7 +93,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search..."
          aria-label="Search..."
          autocomplete="off"
@@ -97,16 +100,69 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
   
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -119,6 +175,9 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
+  
+    
   
 
 <a class="navbar-brand logo" href="index.html">
@@ -126,69 +185,78 @@
   
   
   
+  
     
     
     
-    <img src="_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="Logo image"/>
-    <script>document.write(`<img src="_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+    <img src="_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="_static/logo_textbelow_oneaxis_adobe.png" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation Instructions</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Examples</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/marsquake.html">3-C Polarization analysis and filtering: Real data example using a marsquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/six_component_wave_parameter_estimation.html">6-C Polarization Analysis: Time-domain wave parameter estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/alaska_wave_parameter_estimation.html">6-C Wave parameter estimation: gulf of alaska earthquake</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/ml_wave_type_estimation.html">6-C wave type fingerprinting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/beamforming.html">Array Processing: Beamforming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/source_localization.html">Array Processing: Source localization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/stransform.html">S-transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/dispersion.html">Six-component dispersion analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/tilt.html">Tilt correction</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference documentation:</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">TwistPy API</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">TwistPy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.html">twistpy.polarization.TimeDomainAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.filter.html">twistpy.polarization.TimeDomainAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.plot.html">twistpy.polarization.TimeDomainAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis3C.save.html">twistpy.polarization.TimeDomainAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.html">twistpy.polarization.TimeFrequencyAnalysis3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.filter.html">twistpy.polarization.TimeFrequencyAnalysis3C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.plot.html">twistpy.polarization.TimeFrequencyAnalysis3C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis3C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis3C.save.html">twistpy.polarization.TimeFrequencyAnalysis3C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel3C.html">twistpy.polarization.PolarizationModel3C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel3C.polarization_vector.html">twistpy.polarization.PolarizationModel3C.polarization_vector</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.DispersionAnalysis.html">twistpy.polarization.DispersionAnalysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.DispersionAnalysis.plot.html">twistpy.polarization.DispersionAnalysis.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.DispersionAnalysis.plot_baz.html">twistpy.polarization.DispersionAnalysis.plot_baz</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.DispersionAnalysis.save.html">twistpy.polarization.DispersionAnalysis.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-7"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.html">twistpy.polarization.TimeDomainAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.classify.html">twistpy.polarization.TimeDomainAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.plot.html">twistpy.polarization.TimeDomainAnalysis6C.plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeDomainAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeDomainAnalysis6C.save.html">twistpy.polarization.TimeDomainAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-8"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.html">twistpy.polarization.TimeFrequencyAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.classify.html">twistpy.polarization.TimeFrequencyAnalysis6C.classify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.filter.html">twistpy.polarization.TimeFrequencyAnalysis6C.filter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification.html">twistpy.polarization.TimeFrequencyAnalysis6C.plot_classification</a></li>
@@ -196,33 +264,35 @@
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis.html">twistpy.polarization.TimeFrequencyAnalysis6C.polarization_analysis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.save.html">twistpy.polarization.TimeFrequencyAnalysis6C.save</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-9"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.EstimatorConfiguration.html">twistpy.polarization.EstimatorConfiguration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.EstimatorConfiguration.compute_steering_vectors.html">twistpy.polarization.EstimatorConfiguration.compute_steering_vectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.EstimatorConfiguration.search_grid.html">twistpy.polarization.EstimatorConfiguration.search_grid</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-10"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.SupportVectorMachine.html">twistpy.polarization.SupportVectorMachine</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.SupportVectorMachine.load_model.html">twistpy.polarization.SupportVectorMachine.load_model</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.SupportVectorMachine.train.html">twistpy.polarization.SupportVectorMachine.train</a></li>
 </ul>
-</li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-11"><i class="fa-solid fa-chevron-down"></i></label><ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel6C.html">twistpy.polarization.PolarizationModel6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.polarization.PolarizationModel6C.polarization_vector.html">twistpy.polarization.PolarizationModel6C.polarization_vector</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.tilt.correction.remove_tilt.html">twistpy.tilt.correction.remove_tilt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.tilt.correction.transfer_function.html">twistpy.tilt.correction.transfer_function</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-12"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.html">twistpy.array_processing.BeamformingArray</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.add_data.html">twistpy.array_processing.BeamformingArray.add_data</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.beamforming.html">twistpy.array_processing.BeamformingArray.beamforming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/generated/twistpy.array_processing.BeamformingArray.compute_steering_vectors.html">twistpy.array_processing.BeamformingArray.compute_steering_vectors</a></li>
 </ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.utils.stransform.html">twistpy.utils.stransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.utils.istransform.html">twistpy.utils.istransform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/generated/twistpy.utils.load_analysis.html">twistpy.utils.load_analysis</a></li>
 </ul>
-</li>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">References:</span></p>
 <ul class="current nav bd-sidenav">
@@ -238,14 +308,19 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -254,14 +329,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -338,7 +413,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -351,26 +426,27 @@
 </button>
 
 
-<script>
-document.write(`
-  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
-    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
-    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
-  </button>
-`);
-</script>
 
-<script>
-document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
   </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -390,7 +466,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-polarization-analysis">6-C polarization analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3-C polarization analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tilt-corrections">Tilt corrections</a></li>
@@ -405,13 +481,13 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
-  <div class="section" id="relevant-publications">
-<h1>Relevant Publications<a class="headerlink" href="#relevant-publications" title="Permalink to this heading">#</a></h1>
+  <section id="relevant-publications">
+<h1>Relevant Publications<a class="headerlink" href="#relevant-publications" title="Link to this heading">#</a></h1>
 <p>TwistPy codes are based on the papers listed below.</p>
-<div class="section" id="c-polarization-analysis">
-<h2>6-C polarization analysis<a class="headerlink" href="#c-polarization-analysis" title="Permalink to this heading">#</a></h2>
+<section id="c-polarization-analysis">
+<h2>6-C polarization analysis<a class="headerlink" href="#c-polarization-analysis" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Sollberger, D., Bradley, N., Edme, P., Robertsson, J. O. A. (2023). <em>Efficient
 wave type fingerprinting and filtering by six-component polarization analysis</em>. Geophysical Journal International. 234, 25-39, <a class="reference external" href="https://doi.org/10.1093/gji/ggad071">https://doi.org/10.1093/gji/ggad071</a>.</p></li>
@@ -423,42 +499,50 @@ Wassermann, J.,Robertsson, J. O. A. (2020).
 <em>6-C polarization analysis using point measurements of translational and rotational ground-motion: theory and
 applications</em>. Geophysical Journal International, 213(1), 77–97.  <a class="reference external" href="https://doi.org/10.1093/gji/ggx542">https://doi.org/10.1093/gji/ggx542</a></p></li>
 </ul>
-</div>
-<div class="section" id="id1">
-<h2>3-C polarization analysis<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h2>
+</section>
+<section id="id1">
+<h2>3-C polarization analysis<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Brinkman, N., Sollberger, D., Schmelzbach, C., Stähler, S. C., &amp; Robertsson, J. O. A. (2023).
 <em>Applications of Time-Frequency Domain Polarization Filtering to InSight Seismic Data</em>. Earth and Space Science, 10, e2023EA003169. <a class="reference external" href="https://doi.org/10.1029/2023EA003169">https://doi.org/10.1029/2023EA003169</a>.</p></li>
 </ul>
-</div>
-<div class="section" id="tilt-corrections">
-<h2>Tilt corrections<a class="headerlink" href="#tilt-corrections" title="Permalink to this heading">#</a></h2>
+</section>
+<section id="tilt-corrections">
+<h2>Tilt corrections<a class="headerlink" href="#tilt-corrections" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Bernauer, F., Wassermann, J., Igel, H. (2020). <em>Dynamic Tilt Correction Using Direct Rotational Motion Measurements</em>.
 Seismological Research Letters, 91(5), 2872-2880. <a class="reference external" href="https://doi.org/10.1785/0220200132">https://doi.org/10.1785/0220200132</a>.</p></li>
 <li><p>Crawford, W. C., Webb, S. C. (2000). <em>Identifying and Removing Tilt Noise from Low-Frequency (&lt;0.1 Hz) Seafloor
 Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90(4), 952-963. <a class="reference external" href="https://doi.org/10.1785/0119990121">https://doi.org/10.1785/0119990121</a>.</p></li>
 </ul>
-</div>
-<div class="section" id="twistpy-citation">
-<h2>TwistPy citation<a class="headerlink" href="#twistpy-citation" title="Permalink to this heading">#</a></h2>
+</section>
+<section id="twistpy-citation">
+<h2>TwistPy citation<a class="headerlink" href="#twistpy-citation" title="Link to this heading">#</a></h2>
 <p>If you use TwistPy in your research, please consider citing the most relevant paper of the ones listed above. The code is also available on Zenodo:</p>
-<a class="reference external image-reference" href="https://doi.org/10.5281/zenodo.8124030"><img alt="https://zenodo.org/badge/DOI/10.5281/zenodo.8124030.svg" src="https://zenodo.org/badge/DOI/10.5281/zenodo.8124030.svg" /></a>
+<a class="reference external image-reference" href="https://doi.org/10.5281/zenodo.8124030"><img alt="https://zenodo.org/badge/DOI/10.5281/zenodo.8124030.svg" src="https://zenodo.org/badge/DOI/10.5281/zenodo.8124030.svg" />
+</a>
 <p>It can be cited as:</p>
 <ul class="simple">
 <li><p>Sollberger, D. (2023). solldavid/TwistPy: TwistPy - First release (v0.0.1-beta). Zenodo. <a class="reference external" href="https://doi.org/10.5281/zenodo.8124030">https://doi.org/10.5281/zenodo.8124030</a></p></li>
 <li><p>Sollberger, D., Heimann, S., Bernauer, F., Eibl, E. P. S., Donner, S., Hadziioannou, C., Igel, H., Yuan, S., &amp; Wassermann, J. (2023). <em>TwistPy: An open-source Python toolbox for wavefield inertial sensing techniques</em>. EGU23. <a class="reference external" href="https://doi.org/10.5194/egusphere-egu23-7563">https://doi.org/10.5194/egusphere-egu23-7563</a>.</p></li>
 </ul>
-</div>
-<div class="section" id="papers-using-twistpy">
-<h2>Papers using TwistPy<a class="headerlink" href="#papers-using-twistpy" title="Permalink to this heading">#</a></h2>
+</section>
+<section id="papers-using-twistpy">
+<h2>Papers using TwistPy<a class="headerlink" href="#papers-using-twistpy" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Stähler, S. C. <em>et al.</em> (2021) <em>Seismic detection of the martian core</em>. Science, 373, 438–448. <a class="reference external" href="https://doi.org/10.1126/science.abi7730">https://doi.org/10.1126/science.abi7730</a></p></li>
 <li><p>Ling, O. A. K., Stähler, S. C., Sollberger, D., &amp; Giardini, D. (2023) <em>Enhancement of Seismic Phase Identification Using Polarization Filtering and Array Analysis</em>. Bulletin of the Seismological Society of America. <a class="reference external" href="https://doi.org/10.1785/0120230135">https://doi.org/10.1785/0120230135</a>.</p></li>
 <li><p>Duran, C., Khan, A., Kemper, J., Fernandes, I., Mosegaard, K., Tromp, J., Dugue, M., Sollberger, D., Giardini, D. (2025) <em>Searching the InSight Seismic Data for Mars’s Background‐Free Oscillations</em>. Seismological Research Letters. <a class="reference external" href="https://doi.org/10.1785/0220240167">https://doi.org/10.1785/0220240167</a>.</p></li>
+<li><p>Soto-Moncada, V., &amp; Lopez-Caballero, F. (2025) <em>Basin-induced surface wave parameter identification for enhanced seismic hazard assessment</em>. Journal of Seismology, 29, 385–401. <a class="reference external" href="https://doi.org/10.1007/s10950-025-10287-y">https://doi.org/10.1007/s10950-025-10287-y</a>.</p></li>
+<li><p>Durán, C., Khan, A., Helffrich, G., &amp; Giardini, D. (2025) <em>Constraints on Midmantle Discontinuities in Mars from Analysis of InSight Seismic Data</em>. The Seismic Record, 5(2), 207–217. <a class="reference external" href="https://doi.org/10.1785/0320240047">https://doi.org/10.1785/0320240047</a>.</p></li>
+<li><p>Izgi, G., Eibl, E. P. S., Krüger, F., &amp; Bernauer, F. (2025) <em>Seismic Source Tracking Using Direct 6C Observations and Polarization-Based Wave-Type Fingerprinting</em>. Seismological Research Letters, 96(5), 2941–2956. <a class="reference external" href="https://doi.org/10.1785/0220240479">https://doi.org/10.1785/0220240479</a>.</p></li>
+<li><p>Möllhoff, M., &amp; Bean, C. J. (2025) <em>Fin whale song recordings by onshore seismometers open new horizons for cetacean coastal monitoring</em>. Scientific Reports, 15, 13475. <a class="reference external" href="https://doi.org/10.1038/s41598-025-97638-4">https://doi.org/10.1038/s41598-025-97638-4</a>.</p></li>
+<li><p>Hendrickx, A. E., ten Kate, I. L., &amp; Deuss, A. (2026) <em>On the detection of normal modes using InSight and their use in constraining Mars’ seismic structure</em>. Geophysical Journal International, 244(3), ggaf505. <a class="reference external" href="https://doi.org/10.1093/gji/ggaf505">https://doi.org/10.1093/gji/ggaf505</a>.</p></li>
+<li><p>Russell, S., Hannemann, K., Cottaar, S., Plesa, A.-C., Thomas, C., &amp; Breuer, D. (2026) <em>An examination of the evidence for and feasibility of a molten silicate basal layer in Mars’ mantle</em>. Icarus, 457, 117149. <a class="reference external" href="https://doi.org/10.1016/j.icarus.2026.117149">https://doi.org/10.1016/j.icarus.2026.117149</a>.</p></li>
+<li><p>Gangemi, M. V. <em>et al.</em> (2026) <em>Seismic analysis of bedload discharge at Tagliamento River during flood events</em>. Natural Hazards and Earth System Sciences, 26, 5133–5150. <a class="reference external" href="https://doi.org/10.5194/nhess-26-5133-2026">https://doi.org/10.5194/nhess-26-5133-2026</a>.</p></li>
 </ul>
-</div>
-</div>
+</section>
+</section>
 
 
                 </article>
@@ -466,11 +550,10 @@ Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90
 
               
               
-                <footer class="bd-footer-article">
+              
+              
+                <footer class="prev-next-footer d-print-none">
                   
-<div class="footer-article-items footer-article__inner">
-  
-    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
        href="api/generated/twistpy.utils.load_analysis.html"
@@ -490,24 +573,24 @@ Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
-</div></div>
-  
 </div>
-
                 </footer>
               
             </div>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-polarization-analysis">6-C polarization analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3-C polarization analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tilt-corrections">Tilt corrections</a></li>
@@ -526,13 +609,18 @@ Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90
   
   <div class="footer-item">
     
+<p class="component-author">
+By Author name not set
+</p>
+
   </div>
   
   <div class="footer-item">
     
+
   <p class="copyright">
     
-      © Copyright 2025, The TwistPy Developers.
+      © Copyright 2026, The TwistPy Developers.
       <br/>
     
   </p>
@@ -541,7 +629,7 @@ Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Mar 11, 2025.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
@@ -559,8 +647,8 @@ Vertical Seismic Data</em>. Bulletin of the Seismological Society of America, 90
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
-<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
 
   <footer class="bd-footer">

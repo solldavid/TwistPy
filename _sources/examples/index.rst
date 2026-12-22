@@ -5,11 +5,16 @@
 Examples
 --------
 
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
 
 .. raw:: html
 
     <div class="sphx-glr-thumbnails">
 
+.. thumbnail-parent-div-open
 
 .. raw:: html
 
@@ -20,7 +25,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_3Cpolarization_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_3Cpolarization.py`
+  :doc:`/examples/3Cpolarization`
 
 .. raw:: html
 
@@ -37,7 +42,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_3Cpolarization_timefrequency_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_3Cpolarization_timefrequency.py`
+  :doc:`/examples/3Cpolarization_timefrequency`
 
 .. raw:: html
 
@@ -47,18 +52,18 @@ Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSigh...">
+    <div class="sphx-glr-thumbcontainer" tooltip="3-C Polarization analysis and filtering: Real data example using a marsquake">
 
 .. only:: html
 
   .. image:: /examples/images/thumb/sphx_glr_marsquake_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_marsquake.py`
+  :doc:`/examples/marsquake`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">3-C Polarization analysis and filtering: Real data example using a marsquake recorded by InSight</div>
+      <div class="sphx-glr-thumbnail-title">3-C Polarization analysis and filtering: Real data example using a marsquake</div>
     </div>
 
 
@@ -71,7 +76,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_six_component_wave_parameter_estimation_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_six_component_wave_parameter_estimation.py`
+  :doc:`/examples/six_component_wave_parameter_estimation`
 
 .. raw:: html
 
@@ -88,7 +93,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_alaska_wave_parameter_estimation_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_alaska_wave_parameter_estimation.py`
+  :doc:`/examples/alaska_wave_parameter_estimation`
 
 .. raw:: html
 
@@ -105,7 +110,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_ml_wave_type_estimation_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_ml_wave_type_estimation.py`
+  :doc:`/examples/ml_wave_type_estimation`
 
 .. raw:: html
 
@@ -122,11 +127,28 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_beamforming_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_beamforming.py`
+  :doc:`/examples/beamforming`
 
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Array Processing: Beamforming</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Array Processing: Source localization">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_source_localization_thumb.png
+    :alt:
+
+  :doc:`/examples/source_localization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Array Processing: Source localization</div>
     </div>
 
 
@@ -139,7 +161,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_stransform_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_stransform.py`
+  :doc:`/examples/stransform`
 
 .. raw:: html
 
@@ -156,7 +178,7 @@ Examples
   .. image:: /examples/images/thumb/sphx_glr_dispersion_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_dispersion.py`
+  :doc:`/examples/dispersion`
 
 .. raw:: html
 
@@ -166,20 +188,22 @@ Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This script implements a simple example for dynamic tilt correction. It reproduces the tilt tab...">
+    <div class="sphx-glr-thumbcontainer" tooltip="This script implements a simple example for dynamic tilt correction. It reproduces the tilt table experiment from Bernauer et al (2020) based on the method by Crawford and Webb (2000).">
 
 .. only:: html
 
   .. image:: /examples/images/thumb/sphx_glr_tilt_thumb.png
     :alt:
 
-  :ref:`sphx_glr_examples_tilt.py`
+  :doc:`/examples/tilt`
 
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Tilt correction</div>
     </div>
 
+
+.. thumbnail-parent-div-close
 
 .. raw:: html
 
@@ -196,6 +220,7 @@ Examples
    /examples/alaska_wave_parameter_estimation
    /examples/ml_wave_type_estimation
    /examples/beamforming
+   /examples/source_localization
    /examples/stransform
    /examples/dispersion
    /examples/tilt

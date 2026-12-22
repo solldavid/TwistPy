@@ -11,7 +11,7 @@
         :class: sphx-glr-download-link-note
 
         :ref:`Go to the end <sphx_glr_download_examples_beamforming.py>`
-        to download the full example code
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -20,11 +20,13 @@
 
 Array Processing: Beamforming
 =================================
-In this tutorial, you will learn how to use TwistPy's Array processing tools for beamforming.
+In this tutorial, you will learn how to use TwistPy's Array processing tools
+for beamforming.
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-17
+.. GENERATED FROM PYTHON SOURCE LINES 8-20
 
-.. code-block:: default
+.. code-block:: Python
+
 
     import matplotlib.pyplot as plt
     import numpy as np
@@ -44,16 +46,18 @@ In this tutorial, you will learn how to use TwistPy's Array processing tools for
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-22
+.. GENERATED FROM PYTHON SOURCE LINES 21-27
 
-Instantiate an object of class BeamformingArray(), the basic interface that we use to perform array processing.
-We pass a name to uniquely identify the array and the coordinates of the receivers. The coordinates should be defined
-in a left-handed coordinate system as North, East, Up. Additionally, we specify the index
-of a reference receiver, all phase delays inside the array are computed with respect to this receiver:
+Instantiate an object of class BeamformingArray(), the basic interface that
+we use to perform array processing. We pass a name to uniquely identify the
+array and the coordinates of the receivers. The coordinates should be defined
+in a left-handed coordinate system as North, East, Up. Additionally, we
+specify the index of a reference receiver, all phase delays inside the array
+are computed with respect to this receiver:
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-36
+.. GENERATED FROM PYTHON SOURCE LINES 27-44
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Define tetrahedral array coordinates
@@ -66,8 +70,11 @@ of a reference receiver, all phase delays inside the array are computed with res
         [[-1, 1, 1], [1, -1, 1], [1, 1, -1], [-1, -1, -1]]
     )
 
-    # Instantiate BeamformingArray object (the fourth receiver (with index 3) is specified to be the reference receiver)
-    array = BeamformingArray(name="My Array", coordinates=coordinates, reference_receiver=3)
+    # Instantiate BeamformingArray object (the fourth receiver (with index 3) is
+    # specified to be the reference receiver)
+    array = BeamformingArray(
+        name="My Array", coordinates=coordinates, reference_receiver=3
+    )
 
 
 
@@ -76,13 +83,14 @@ of a reference receiver, all phase delays inside the array are computed with res
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
-In this example, we generate some synthetic data with a source located at the origin:
+In this example, we generate some synthetic data with a source located at the
+origin:
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-41
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
 
-.. code-block:: default
+.. code-block:: Python
 
 
     source_coordinates = np.asarray([0, 0, 0])  # Source at the origin
@@ -94,13 +102,13 @@ In this example, we generate some synthetic data with a source located at the or
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-43
+.. GENERATED FROM PYTHON SOURCE LINES 51-52
 
 Plot the source-receiver configuration:
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-67
+.. GENERATED FROM PYTHON SOURCE LINES 52-81
 
-.. code-block:: default
+.. code-block:: Python
 
 
     fig = plt.figure()
@@ -118,13 +126,18 @@ Plot the source-receiver configuration:
         marker="v",
     )
     ax.scatter(
-        source_coordinates[1], source_coordinates[0], source_coordinates[2], marker="*"
+        source_coordinates[1],
+        source_coordinates[0],
+        source_coordinates[2],
+        marker="*",
     )
     ax.legend(["Receiver", "Reference receiver", "Source"])
     ax.set_xlabel("E")
     ax.set_ylabel("N")
     ax.set_zlabel("Z")
-    ax.set_box_aspect((np.ptp(ax.get_xlim()), np.ptp(ax.get_ylim()), np.ptp(ax.get_zlim())))
+    ax.set_box_aspect(
+        (np.ptp(ax.get_xlim()), np.ptp(ax.get_ylim()), np.ptp(ax.get_zlim()))
+    )
 
 
 
@@ -138,13 +151,13 @@ Plot the source-receiver configuration:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-69
+.. GENERATED FROM PYTHON SOURCE LINES 82-83
 
 Specify medium and data parameters for the computation of synthetics:
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-92
+.. GENERATED FROM PYTHON SOURCE LINES 83-108
 
-.. code-block:: default
+.. code-block:: Python
 
 
     velocity = 6000  # Set medium velocity to 6000 m/s
@@ -152,7 +165,7 @@ Specify medium and data parameters for the computation of synthetics:
     tmax = 0.1  # total simulation time (s)
     wavelet_center_frequency = 100  # wavelet center frequency in Hz
     t = np.arange(0, tmax, dt)
-    nt = int(len(t))  # Number of samples
+    nt = len(t)  # Number of samples
 
     # Generate synthetic data using a Ricker wavelet
     data = generate_synthetics(
@@ -162,7 +175,9 @@ Specify medium and data parameters for the computation of synthetics:
         velocity=velocity,
         center_frequency=wavelet_center_frequency,
     )  # Use helper function to generate synthetics
-    data += rng.normal(scale=1e-2, size=data.shape)  # Add noise for numerical stability
+    data += rng.normal(
+        scale=1e-2, size=data.shape
+    )  # Add noise for numerical stability
 
     # Plot data
     plt.figure()
@@ -183,33 +198,34 @@ Specify medium and data parameters for the computation of synthetics:
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x1813c9d00>
+    <matplotlib.legend.Legend object at 0x11c24a120>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-96
+.. GENERATED FROM PYTHON SOURCE LINES 109-112
 
-We now need to feed the data to our BeamformingArray object. BeamformingArray objects only accept data in ObsPy
-Stream() format.
-We therefore convert the synthetic data to an ObsPy Stream:
+We now need to feed the data to our BeamformingArray object. BeamformingArray
+objects only accept data in ObsPy Stream() format. We therefore convert the
+synthetic data to an ObsPy Stream:
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-110
+.. GENERATED FROM PYTHON SOURCE LINES 112-127
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Convert data to Obspy Stream format
-    start_time = UTCDateTime(2022, 2, 1, 10, 00, 00, 0)  # Recording time of first sample
+    start_time = UTCDateTime(
+        2022, 2, 1, 10, 00, 00, 0
+    )  # Recording time of first sample
     data_st = to_obspy_stream(
         data, start_time, dt
     )  # Use helper function to convert data to ObsPy Stream()
     print(data_st)
 
     # Add data to array object
-    array.add_data(
-        data_st
-    )  # add_data() will automatically check that the data is in  Stream() format and that the
-    # number of traces in the data agrees with the number of receivers
+    # add_data() will automatically check that the data is in Stream() format and
+    # that the number of traces in the data agrees with the number of receivers
+    array.add_data(data_st)
 
 
 
@@ -229,31 +245,28 @@ We therefore convert the synthetic data to an ObsPy Stream:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-113
+.. GENERATED FROM PYTHON SOURCE LINES 128-130
 
 Specify parameters for array processing:
 Frequency band over which to perform frequency-domain beamforming
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-130
+.. GENERATED FROM PYTHON SOURCE LINES 130-144
 
-.. code-block:: default
+.. code-block:: Python
 
 
     freq_band = (90.0, 110.0)
-    inclination = (
-        0,
-        90,
-        1,
-    )  # Search space for the inclination in degrees (min_value, max_value, increment)
-    azimuth = (
-        0,
-        360,
-        1,
-    )  # Search space for the back-azimuth in degrees (min_value, max_value, increment)
-    velocity = 6000.0  # Intra-array velocity in m/s, either a float or a tuple as for azimuth and inclination if velocity
-    # is unknown and part of the search
-    number_of_sources = 1  # Specify the number of interfering sources that will be estimated in the time window
-    # (only relevant for MUSIC)
+    # Search space for the inclination in degrees (min_value, max_value, increment)
+    inclination = (0, 90, 1)
+    # Search space for the propagation azimuth in degrees
+    # (min_value, max_value, increment)
+    azimuth = (0, 360, 1)
+    # Intra-array velocity in m/s, either a float or a tuple as for azimuth and
+    # inclination if velocity is unknown and part of the search
+    velocity = 6000.0
+    # Specify the number of interfering sources that will be estimated in the time
+    # window (only relevant for MUSIC)
+    number_of_sources = 1
 
 
 
@@ -262,17 +275,17 @@ Frequency band over which to perform frequency-domain beamforming
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 131-132
+.. GENERATED FROM PYTHON SOURCE LINES 145-147
 
-Now we have everything we need to compute the steering vectors:
+Now we have everything we need to compute the steering vectors. They are
+automatically matched to the frequency band that is used for beamforming:
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-140
+.. GENERATED FROM PYTHON SOURCE LINES 147-154
 
-.. code-block:: default
+.. code-block:: Python
 
 
     array.compute_steering_vectors(
-        frequency=np.mean(freq_band),
         inclination=inclination,
         azimuth=azimuth,
         intra_array_velocity=velocity,
@@ -291,15 +304,18 @@ Now we have everything we need to compute the steering vectors:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-144
+.. GENERATED FROM PYTHON SOURCE LINES 155-161
 
-Let's now perform beamforming at a specific time. Currently, three different beamforming methods are implemented:
-'MUSIC', 'MVDR' (minimum variance distortionless response or Capon Beamformer), and 'BARTLETT'
-(conventional beamforming). To compute the beam power at time=event_time, we do:
+Let's now perform beamforming at a specific time. Currently, three different
+beamforming methods are implemented: 'MUSIC', 'MVDR' (minimum variance
+distortionless response or Capon Beamformer), and 'BARTLETT' (conventional
+beamforming). For MVDR, the covariance matrix is stabilized before it is
+inverted, which can be adjusted with the parameter diagonal_loading. To
+compute the beam power at time=event_time, we do:
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-166
+.. GENERATED FROM PYTHON SOURCE LINES 161-187
 
-.. code-block:: default
+.. code-block:: Python
 
 
     event_time = (
@@ -317,11 +333,15 @@ Let's now perform beamforming at a specific time. Currently, three different bea
         method="MVDR", event_time=event_time, frequency_band=freq_band, window=5
     )
     P_BARTLETT = array.beamforming(
-        method="BARTLETT", event_time=event_time, frequency_band=freq_band, window=5
+        method="BARTLETT",
+        event_time=event_time,
+        frequency_band=freq_band,
+        window=5,
     )
-    # Window specifies the width of the time window, here corresponding to 5 times the dominant period in the specified
-    # frequency band
-    # If you want to perform a time-depenent analysis you would slide the window down the data by adjusting event_time
+    # Window specifies the width of the time window, here corresponding to 5 times
+    # the dominant period in the specified frequency band. If you want to perform a
+    # time-dependent analysis you would slide the window down the data by adjusting
+    # event_time
 
 
 
@@ -330,24 +350,27 @@ Let's now perform beamforming at a specific time. Currently, three different bea
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 167-170
+.. GENERATED FROM PYTHON SOURCE LINES 188-192
 
-Plot the results. The azimuth is defined clock-wise from the North axis. The inclination is measured from the vertical
-axis downward. The extracted azimuth and inclination point into the direction of propagation of the wave (away from
-the source).
+Plot the results. The azimuth is defined clock-wise from the North axis. The
+inclination is measured from the vertical axis, 0 degrees corresponds to a
+wave that propagates vertically upward. The extracted azimuth and inclination
+point into the direction of propagation of the wave (away from the source).
 
-.. GENERATED FROM PYTHON SOURCE LINES 170-220
+.. GENERATED FROM PYTHON SOURCE LINES 192-244
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    # Compute the true propagation direction at the center point of the array as a reference to evaluate beamforming
-    # performance
+    # Compute the true propagation direction at the center point of the array as a
+    # reference to evaluate beamforming performance
     propagation_direction = center_point - source_coordinates
     print(np.linalg.norm(propagation_direction))
-    propagation_direction = propagation_direction / np.linalg.norm(propagation_direction)
+    propagation_direction = propagation_direction / np.linalg.norm(
+        propagation_direction
+    )
 
-    # negative to go from counter-clockwise to clockwise definition of angles
+    # Azimuth clock-wise from North (x points North and y points East)
     azimuth_true = np.arctan2(propagation_direction[1], propagation_direction[0])
     if azimuth_true < 0:
         azimuth_true += 2 * np.pi
@@ -409,22 +432,30 @@ the source).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 221-222
+.. GENERATED FROM PYTHON SOURCE LINES 245-247
 
-For a polar plot with the azimuth plotted as the polar angle and the inclination as the radius:
+For a polar plot with the azimuth plotted as the polar angle and the
+inclination as the radius:
 
-.. GENERATED FROM PYTHON SOURCE LINES 222-243
+.. GENERATED FROM PYTHON SOURCE LINES 247-275
 
-.. code-block:: default
+.. code-block:: Python
 
 
     azi_plot = np.arange(azimuth[0], azimuth[1] + azimuth[2], azimuth[2])
-    inc_plot = np.arange(inclination[0], inclination[1] + inclination[2], inclination[2])
+    inc_plot = np.arange(
+        inclination[0], inclination[1] + inclination[2], inclination[2]
+    )
 
     azi_plot, inc_plot = np.meshgrid(np.radians(azi_plot), inc_plot)
 
     fig_bf_polar, ax_bf_polar = plt.subplots(
-        1, 3, sharex=True, sharey=True, figsize=(15, 6), subplot_kw=dict(polar=True)
+        1,
+        3,
+        sharex=True,
+        sharey=True,
+        figsize=(15, 6),
+        subplot_kw={"polar": True},
     )
     for ax_p in ax_bf_polar:
         ax_p.set_theta_direction(-1)
@@ -452,17 +483,18 @@ For a polar plot with the azimuth plotted as the polar angle and the inclination
  .. code-block:: none
 
 
-    Text(0.5, 1.0773428912783753, 'BARTLETT')
+    Text(0.5, 1.0771804062126646, 'BARTLETT')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 244-245
+.. GENERATED FROM PYTHON SOURCE LINES 276-278
 
-To visualize the beam power in 3D, we use a simple back-projection of the beam assuming straight rays:
+To visualize the beam power in 3D, we use a simple back-projection of the
+beam assuming straight rays:
 
-.. GENERATED FROM PYTHON SOURCE LINES 245-346
+.. GENERATED FROM PYTHON SOURCE LINES 278-401
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Plot the beam in 3D domain
@@ -471,12 +503,15 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
         111,
         61,
     )  # number of points in x-, y- and z- direction where beam is plotted
-    xmin, xmax = 0, 110  # min and max locations in x-direction where beam will be plotted
+    xmin, xmax = (
+        0,
+        110,
+    )  # min and max locations in x-direction where beam will be plotted
     ymin, ymax = 0, 110
     zmin, zmax = 0, 60
     x = np.linspace(xmin, xmax, nx)
     y = np.linspace(ymin, ymax, ny)
-    z = np.linspace(zmin, zmax, nx)
+    z = np.linspace(zmin, zmax, nz)
 
     (
         X,
@@ -486,7 +521,7 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
     grid = np.asarray([X.flatten(), Y.flatten(), Z.flatten()]).T
     beam_origin = center_point  # location where the origin of the beam is located
 
-    # Plot the beam intensity for the four different methods
+    # Plot the beam intensity for the three different methods
     fig_beam, ax_beam = plt.subplots(
         3, 1, figsize=(10, 15), subplot_kw={"projection": "3d"}
     )
@@ -507,7 +542,10 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
         marker="v",
     )
     ax_beam[0].scatter(
-        source_coordinates[1], source_coordinates[0], source_coordinates[2], marker="*"
+        source_coordinates[1],
+        source_coordinates[0],
+        source_coordinates[2],
+        marker="*",
     )
     ax_beam[0].set_xlabel("E")
     ax_beam[0].set_ylabel("N")
@@ -517,7 +555,9 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
     )
     ax_beam[0].set_title("MUSIC")
 
-    plot_beam(grid, beam_origin, P_MVDR, inclination, azimuth, ax=ax_beam[1], clip=0.05)
+    plot_beam(
+        grid, beam_origin, P_MVDR, inclination, azimuth, ax=ax_beam[1], clip=0.05
+    )
     ax_beam[1].scatter(
         array.coordinates[:, 1],
         array.coordinates[:, 0],
@@ -531,7 +571,10 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
         marker="v",
     )
     ax_beam[1].scatter(
-        source_coordinates[1], source_coordinates[0], source_coordinates[2], marker="*"
+        source_coordinates[1],
+        source_coordinates[0],
+        source_coordinates[2],
+        marker="*",
     )
     ax_beam[1].set_xlabel("E")
     ax_beam[1].set_ylabel("N")
@@ -541,7 +584,15 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
     )
     ax_beam[1].set_title("MVDR (Capon)")
 
-    plot_beam(grid, beam_origin, P_BARTLETT, inclination, azimuth, ax=ax_beam[2], clip=0.8)
+    plot_beam(
+        grid,
+        beam_origin,
+        P_BARTLETT,
+        inclination,
+        azimuth,
+        ax=ax_beam[2],
+        clip=0.8,
+    )
     ax_beam[2].scatter(
         array.coordinates[:, 1],
         array.coordinates[:, 0],
@@ -555,7 +606,10 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
         marker="v",
     )
     ax_beam[2].scatter(
-        source_coordinates[1], source_coordinates[0], source_coordinates[2], marker="*"
+        source_coordinates[1],
+        source_coordinates[0],
+        source_coordinates[2],
+        marker="*",
     )
     ax_beam[2].set_xlabel("E")
     ax_beam[2].set_ylabel("N")
@@ -577,14 +631,17 @@ To visualize the beam power in 3D, we use a simple back-projection of the beam a
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 347-348
+.. GENERATED FROM PYTHON SOURCE LINES 402-406
 
-If multiple arrays are available, the beamforming results can be combined (e.g., multiplied) to provide a location.
+If multiple arrays are available, the beamforming results can be combined
+(e.g., multiplied) to provide a location. If the source is close to the
+array, it can also be located with a single array, see
+:ref:`sphx_glr_examples_source_localization.py`.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  12.614 seconds)
+   **Total running time of the script:** (0 minutes 6.687 seconds)
 
 
 .. _sphx_glr_download_examples_beamforming.py:
@@ -593,16 +650,17 @@ If multiple arrays are available, the beamforming results can be combined (e.g.,
 
   .. container:: sphx-glr-footer sphx-glr-footer-example
 
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
-
+      :download:`Download Jupyter notebook: beamforming.ipynb <beamforming.ipynb>`
 
     .. container:: sphx-glr-download sphx-glr-download-python
 
       :download:`Download Python source code: beamforming.py <beamforming.py>`
 
-    .. container:: sphx-glr-download sphx-glr-download-jupyter
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-      :download:`Download Jupyter notebook: beamforming.ipynb <beamforming.ipynb>`
+      :download:`Download zipped: beamforming.zip <beamforming.zip>`
 
 
 .. only:: html

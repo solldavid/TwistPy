@@ -14,6 +14,7 @@
       :toctree: .
    
       ~twistpy.polarization.EstimatorConfiguration.compute_steering_vectors
+      ~twistpy.polarization.EstimatorConfiguration.search_grid
    
    
 

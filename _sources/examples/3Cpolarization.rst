@@ -11,7 +11,7 @@
         :class: sphx-glr-download-link-note
 
         :ref:`Go to the end <sphx_glr_download_examples_3Cpolarization.py>`
-        to download the full example code
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -20,22 +20,25 @@
 
 3-C Polarization analysis and filtering in the time domain
 ==========================================================
-In this example, you will learn how to use TwistPy to perform a three-component polarization analysis in the
-time domain.  You will learn how to estimate polarization attributes such as the ellipticity,
-the degree of polarization, and the directionality of the particle motion as a function of time and how
-to use those attributes to filter the time series. The analysis is performed on the complex analytic signal
+In this example, you will learn how to use TwistPy to perform a three-component
+polarization analysis in the time domain.  You will learn how to estimate
+polarization attributes such as the ellipticity, the degree of polarization,
+and the directionality of the particle motion as a function of time and how to
+use those attributes to filter the time series. The analysis is performed on
+the complex analytic signal
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-22
+.. GENERATED FROM PYTHON SOURCE LINES 12-26
 
-.. code-block:: default
+.. code-block:: Python
+
 
     import matplotlib.pyplot as plt
     import numpy as np
-    from obspy.core import Trace, Stream
-    from scipy.signal import hilbert, convolve
+    from obspy.core import Stream, Trace
+    from scipy.signal import convolve, hilbert
 
     from twistpy.convenience import ricker
-    from twistpy.polarization import TimeDomainAnalysis3C, PolarizationModel3C
+    from twistpy.polarization import PolarizationModel3C, TimeDomainAnalysis3C
     from twistpy.utils import load_analysis
 
     rng = np.random.default_rng(1)
@@ -49,15 +52,17 @@ to use those attributes to filter the time series. The analysis is performed on 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-26
+.. GENERATED FROM PYTHON SOURCE LINES 27-32
 
-We start by generating a very simple synthetic data set for illustration purposes. The data will contain isolated wave
-arrivals for a P-wave, an SV-wave, an SH wave, a Love-wave, and a Rayleigh wave. To generate the data, we make use
-of the pure state polarization models that are implemented in the class 'twistpy.polarization.PolarizationModel3C'.
+We start by generating a very simple synthetic data set for illustration
+purposes. The data will contain isolated wave arrivals for a P-wave, an
+SV-wave, an SH wave, a Love-wave, and a Rayleigh wave. To generate the data,
+we make use of the pure state polarization models that are implemented in the
+class 'twistpy.polarization.PolarizationModel3C'.
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-48
+.. GENERATED FROM PYTHON SOURCE LINES 32-55
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # Generate an empty time series for each wave
@@ -77,8 +82,9 @@ of the pure state polarization models that are implemented in the class 'twistpy
     wavelet_hilb = np.imag(
         hilbert(wavelet)
     )  # Here we make use of the Hilbert transform to generate a Ricker wavelet
-    # with a 90 degree phase shift. This is to account for the fact that, for Rayleigh waves, the horizontal components are
-    # phase-shifted by 90 degrees with respect to the other components.
+    # with a 90 degree phase shift. This is to account for the fact that, for
+    # Rayleigh waves, the horizontal components are phase-shifted by 90 degrees
+    # with respect to the other components.
 
 
 
@@ -88,29 +94,39 @@ of the pure state polarization models that are implemented in the class 'twistpy
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-54
+.. GENERATED FROM PYTHON SOURCE LINES 56-64
 
-We now generate the relative amplitudes with which the waves are recorded on the three-component seismometer. All
-waves will arrive with a propagation azimuth of 30 degrees (ecxept for the P-wave, which we specify to have an azimuth
-of 60 degrees), the body waves will have an inclination angle of 20 degrees. The
-local P-wave and S-wave velocities at the recording station are assumed to be 1000 m/s and 400 m/s, respectively. The
-Rayleigh wave ellipticity angle is set to be -45 degrees resulting in a circular polarization.
+We now generate the relative amplitudes with which the waves are recorded on
+the three-component seismometer. All waves will arrive with a propagation
+azimuth of 30 degrees (except for the P-wave, which we specify to have an
+azimuth of 60 degrees), the body waves will have an inclination angle of 20
+degrees. The local P-wave and S-wave velocities at the recording station are
+assumed to be 1000 m/s and 400 m/s, respectively. The Rayleigh wave
+ellipticity angle is set to be -45 degrees resulting in a circular
+polarization.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-75
+.. GENERATED FROM PYTHON SOURCE LINES 64-92
 
-.. code-block:: default
+.. code-block:: Python
 
 
     wave1 = PolarizationModel3C(
         wave_type="P", theta=20.0, phi=60.0, vp=1000.0, vs=400.0, free_surface=True
     )
-    # Generate a P-wave polarization model for
-    # a P-wave recorded at the free surface with an inclination of 20 degrees, an azimuth of 60 degrees. The local P- and
-    # S-wave velocities are 1000 m/s and 400 m/s
+    # Generate a P-wave polarization model for a P-wave recorded at the free
+    # surface with an inclination of 20 degrees, an azimuth of 60 degrees. The
+    # local P- and S-wave velocities are 1000 m/s and 400 m/s
     wave2 = PolarizationModel3C(
-        wave_type="SV", theta=20.0, phi=30.0, vp=1000.0, vs=400.0, free_surface=True
+        wave_type="SV",
+        theta=20.0,
+        phi=30.0,
+        vp=1000.0,
+        vs=400.0,
+        free_surface=True,
     )  # Generate an SV-wave polarization model
-    wave3 = PolarizationModel3C(wave_type="SH", theta=20.0, phi=30.0, free_surface=True)
+    wave3 = PolarizationModel3C(
+        wave_type="SH", theta=20.0, phi=30.0, free_surface=True
+    )
     # Generate an SH-wave polarization model
     wave4 = PolarizationModel3C(
         wave_type="L", phi=30.0
@@ -128,15 +144,16 @@ Rayleigh wave ellipticity angle is set to be -45 degrees resulting in a circular
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-79
+.. GENERATED FROM PYTHON SOURCE LINES 93-97
 
-Now we populate our signal with the computed amplitudes by setting a spike with the respective amplitude onto the
-different locations of the time axis. Then we convolve the data with the Ricker wavelet to generate our synthetic
+Now we populate our signal with the computed amplitudes by setting a spike
+with the respective amplitude onto the different locations of the time axis.
+Then we convolve the data with the Ricker wavelet to generate our synthetic
 test seismograms.
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-118
+.. GENERATED FROM PYTHON SOURCE LINES 97-137
 
-.. code-block:: default
+.. code-block:: Python
 
 
     signal1[100, :] = wave1.polarization.real.T
@@ -146,22 +163,23 @@ test seismograms.
     signal5[900, 2:] = np.real(wave5.polarization[2:].T)
     signal5[900, 0:2] = np.imag(wave5.polarization[0:2].T)
 
-    for j in range(0, signal1.shape[1]):
+    for j in range(signal1.shape[1]):
         signal1[:, j] = convolve(signal1[:, j], wavelet, mode="same")
         signal2[:, j] = convolve(signal2[:, j], wavelet, mode="same")
         signal3[:, j] = convolve(signal3[:, j], wavelet, mode="same")
         signal4[:, j] = convolve(signal4[:, j], wavelet, mode="same")
-        if (
-            j == 0 or j == 1
-        ):  # Special case for horizontal translational components of the Rayleigh wave
+        # Special case for the horizontal components of the Rayleigh wave
+        if j in {0, 1}:
             signal5[:, j] = convolve(signal5[:, j], wavelet_hilb, mode="same")
         else:
             signal5[:, j] = convolve(signal5[:, j], wavelet, mode="same")
 
-    signal = signal1 + signal2 + signal3 + signal4 + signal5  # sum all signals together
+    signal = (
+        signal1 + signal2 + signal3 + signal4 + signal5
+    )  # sum all signals together
 
     # We add some random noise to the signal
-    noise = rng.random((signal.shape))
+    noise = rng.random(signal.shape)
     signal += 0.1 * noise
 
     # Plot the data
@@ -191,24 +209,29 @@ test seismograms.
  .. code-block:: none
 
 
-    Text(0.5, 25.722222222222214, 'Time (s)')
+    Text(0.5, 25.83333333333333, 'Time (s)')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-120
+.. GENERATED FROM PYTHON SOURCE LINES 138-140
 
-To make the synthetics accessible to TwistPy, we convert them to an Obspy Stream object.
+To make the synthetics accessible to TwistPy, we convert them to an Obspy
+Stream object.
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-129
+.. GENERATED FROM PYTHON SOURCE LINES 140-153
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data = Stream()
     for n in range(signal.shape[1]):
         trace = Trace(
             data=signal[:, n],
-            header={"delta": t[1] - t[0], "npts": int(signal.shape[0]), "starttime": 0.0},
+            header={
+                "delta": t[1] - t[0],
+                "npts": int(signal.shape[0]),
+                "starttime": 0.0,
+            },
         )
         data += trace
 
@@ -219,15 +242,17 @@ To make the synthetics accessible to TwistPy, we convert them to an Obspy Stream
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-133
+.. GENERATED FROM PYTHON SOURCE LINES 154-159
 
-To perform the polarization analysis, we first specify the parameters of the time window that we want to use. Here,
-we choose a window that extends over 20 samples in time (20 milliseconds). Overlap, specifies the percentage of
-overlap of neighbouring windows, as the window is slided down the signal. Here, we specify an overlap of 50 Percent.
+To perform the polarization analysis, we first specify the parameters of the
+time window that we want to use. Here, we choose a window that extends over
+20 samples in time (20 milliseconds). Overlap, specifies the percentage of
+overlap of neighbouring windows, as the window is slided down the signal.
+Here, we specify an overlap of 80 percent.
 
-.. GENERATED FROM PYTHON SOURCE LINES 133-136
+.. GENERATED FROM PYTHON SOURCE LINES 159-162
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"window_length_seconds": 20.0 * dt, "overlap": 0.8}
@@ -239,13 +264,13 @@ overlap of neighbouring windows, as the window is slided down the signal. Here, 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-138
+.. GENERATED FROM PYTHON SOURCE LINES 163-164
 
 To run the analysis, we use:
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-144
+.. GENERATED FROM PYTHON SOURCE LINES 164-170
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis = TimeDomainAnalysis3C(
@@ -271,13 +296,13 @@ To run the analysis, we use:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 145-146
+.. GENERATED FROM PYTHON SOURCE LINES 171-172
 
 And to plot the result:
 
-.. GENERATED FROM PYTHON SOURCE LINES 146-148
+.. GENERATED FROM PYTHON SOURCE LINES 172-174
 
-.. code-block:: default
+.. code-block:: Python
 
     analysis.plot(show=False)
 
@@ -293,16 +318,17 @@ And to plot the result:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 149-153
+.. GENERATED FROM PYTHON SOURCE LINES 175-180
 
-We can now use the computed polarization attributes to devise a polarization filter.
-Depending on the number of samples in the seismograms, the computation of the polarization attributes can become quite
-expensive. If you do not want to recompute the polarization attributes, everytime you try a new filter, consider
-saving them to disk with:
+We can now use the computed polarization attributes to devise a polarization
+filter. Depending on the number of samples in the seismograms, the
+computation of the polarization attributes can become quite expensive. If you
+do not want to recompute the polarization attributes, everytime you try a new
+filter, consider saving them to disk with:
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-156
+.. GENERATED FROM PYTHON SOURCE LINES 180-183
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis.save("my_analysis.pkl")
@@ -314,13 +340,13 @@ saving them to disk with:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-158
+.. GENERATED FROM PYTHON SOURCE LINES 184-185
 
 To reload your analysis from the disk, use:
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-161
+.. GENERATED FROM PYTHON SOURCE LINES 185-188
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis = load_analysis("my_analysis.pkl")
@@ -332,16 +358,19 @@ To reload your analysis from the disk, use:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 162-166
+.. GENERATED FROM PYTHON SOURCE LINES 189-196
 
-Once the polarization attributes are computed, you can access them as c lass attributes. The available attributes are:
-'dop' (degree of polarization), 'elli' (Ellipticity), 'inc1' (Inclination of the major semi-axis of the polarization
-ellipse), 'inc2' (Inclination of the minor semi-axis), 'azi1' (Azimuth of the major semi-axis), and 'azi2' (Azimuth of
-the minor semi-axis). So, for example,  if you want to access the ellipticity, you would do:
+Once the polarization attributes are computed, you can access them as class
+attributes. The available attributes are: 'dop' (degree of polarization),
+'elli' (Ellipticity), 'inc1' (Inclination of the major semi-axis of the
+polarization ellipse), 'inc2' (Inclination of the minor semi-axis), 'azi1'
+(Azimuth of the major semi-axis), and 'azi2' (Azimuth of the minor
+semi-axis). So, for example,  if you want to access the ellipticity, you
+would do:
 
-.. GENERATED FROM PYTHON SOURCE LINES 166-169
+.. GENERATED FROM PYTHON SOURCE LINES 196-199
 
-.. code-block:: default
+.. code-block:: Python
 
 
     elli = analysis.elli
@@ -353,13 +382,13 @@ the minor semi-axis). So, for example,  if you want to access the ellipticity, y
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 170-171
+.. GENERATED FROM PYTHON SOURCE LINES 200-201
 
 The corresponding time axis is:
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-173
+.. GENERATED FROM PYTHON SOURCE LINES 201-203
 
-.. code-block:: default
+.. code-block:: Python
 
     time = analysis.t_windows
 
@@ -370,17 +399,19 @@ The corresponding time axis is:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 174-179
+.. GENERATED FROM PYTHON SOURCE LINES 204-211
 
-Now, let us devise a simple polarization filter. First, we need to ensure that we compute polarization attributes at
-each sample in the time series. Above we have used a sliding time window with 80% overlap between adjacent windows.
-For polarization filtering, we need to ensure that we only move the sliding time window by one sample. To do so
-we recompute the analysis above but specify that adjacent time windows should fully overlap (except for the 1 sample
-that the window is moved):
+Now, let us devise a simple polarization filter. First, we need to ensure
+that we compute polarization attributes at each sample in the time series.
+Above we have used a sliding time window with 80% overlap between adjacent
+windows. For polarization filtering, we need to ensure that we only move the
+sliding time window by one sample. To do so we recompute the analysis above
+but specify that adjacent time windows should fully overlap (except for the 1
+sample that the window is moved):
 
-.. GENERATED FROM PYTHON SOURCE LINES 179-186
+.. GENERATED FROM PYTHON SOURCE LINES 211-218
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"window_length_seconds": 20.0 * dt, "overlap": 1.0}
@@ -410,17 +441,19 @@ that the window is moved):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 187-192
+.. GENERATED FROM PYTHON SOURCE LINES 219-226
 
-Now we can use the filter() method for polarization filtering.  For example, we can
-devise a filter that will only keep the parts of the signal that are rectilinearly polarized (i.e., low ellipticity
-below 0.2), show a high degree of polarization (larger than 0.7), and that have a predominantly vertical
-polarization (inclination angle of the major semi-axis smaller than 40). The inclination is measured from the vertical
-axis downward, meaning that a wave at completely vertical incidence has an inclination of 0 degrees.
+Now we can use the filter() method for polarization filtering.  For example,
+we can devise a filter that will only keep the parts of the signal that are
+rectilinearly polarized (i.e., low ellipticity below 0.2), show a high degree
+of polarization (larger than 0.7), and that have a predominantly vertical
+polarization (inclination angle of the major semi-axis smaller than 40). The
+inclination is measured from the vertical axis downward, meaning that a wave
+at completely vertical incidence has an inclination of 0 degrees.
 
-.. GENERATED FROM PYTHON SOURCE LINES 192-197
+.. GENERATED FROM PYTHON SOURCE LINES 226-231
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_filtered = analysis.filter(
@@ -439,17 +472,22 @@ axis downward, meaning that a wave at completely vertical incidence has an incli
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-199
+.. GENERATED FROM PYTHON SOURCE LINES 232-234
 
-By using the option suppress=True, we can alternatively suppress all signal parts that meet the filter criteria.
+By using the option suppress=True, we can alternatively suppress all signal
+parts that meet the filter criteria.
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-204
+.. GENERATED FROM PYTHON SOURCE LINES 234-243
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_filtered = analysis.filter(
-        plot_filtered_attributes=True, suppress = True, elli=[0.0, 0.2], dop=[0.7, 1], inc1=[0, 40]
+        plot_filtered_attributes=True,
+        suppress=True,
+        elli=[0.0, 0.2],
+        dop=[0.7, 1],
+        inc1=[0, 40],
     )
 
 
@@ -464,14 +502,14 @@ By using the option suppress=True, we can alternatively suppress all signal part
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 205-207
+.. GENERATED FROM PYTHON SOURCE LINES 244-246
 
-Similarly, we could devise a filter that only retains the elliptically polarized parts of the signal (e.g., surface
-waves).
+Similarly, we could devise a filter that only retains the elliptically
+polarized parts of the signal (e.g., surface waves).
 
-.. GENERATED FROM PYTHON SOURCE LINES 207-212
+.. GENERATED FROM PYTHON SOURCE LINES 246-251
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_filtered_rayleigh = analysis.filter(
@@ -490,14 +528,14 @@ waves).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 213-215
+.. GENERATED FROM PYTHON SOURCE LINES 252-254
 
-To filter out parts of the signal that exhibit particle motion along a specific direction (e.g., an azimuth around 60
-degrees), we could use:
+To filter out parts of the signal that exhibit particle motion along a
+specific direction (e.g., an azimuth around 60 degrees), we could use:
 
-.. GENERATED FROM PYTHON SOURCE LINES 215-221
+.. GENERATED FROM PYTHON SOURCE LINES 254-260
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_filtered_60degrees_azimuth = analysis.filter(
@@ -520,7 +558,7 @@ degrees), we could use:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  2.205 seconds)
+   **Total running time of the script:** (0 minutes 0.581 seconds)
 
 
 .. _sphx_glr_download_examples_3Cpolarization.py:
@@ -529,16 +567,17 @@ degrees), we could use:
 
   .. container:: sphx-glr-footer sphx-glr-footer-example
 
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
-
+      :download:`Download Jupyter notebook: 3Cpolarization.ipynb <3Cpolarization.ipynb>`
 
     .. container:: sphx-glr-download sphx-glr-download-python
 
       :download:`Download Python source code: 3Cpolarization.py <3Cpolarization.py>`
 
-    .. container:: sphx-glr-download sphx-glr-download-jupyter
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-      :download:`Download Jupyter notebook: 3Cpolarization.ipynb <3Cpolarization.ipynb>`
+      :download:`Download zipped: 3Cpolarization.zip <3Cpolarization.zip>`
 
 
 .. only:: html

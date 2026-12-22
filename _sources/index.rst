@@ -20,7 +20,8 @@ Some of the tools available in TwistPy are:
 - Six-component wave type fingerprinting.
 - Single-station six-component Love- and Rayleigh-wave dispersion and Rayleigh wave ellipticity angle estimation.
 - Dynamic tilt corrections for seismometers using direct rotation measurements.
-- Beamforming (Bartlett, MVDR, and MUSIC algorithm).
+- Beamforming (Bartlett, MVDR, and MUSIC algorithm) with plane waves or
+  spherical waves, e.g., for source localization.
 - Forward and inverse S-transform (Stockwell transform).
 
 .. toctree::

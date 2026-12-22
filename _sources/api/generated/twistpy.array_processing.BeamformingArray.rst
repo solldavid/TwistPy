@@ -15,6 +15,7 @@
    
       ~twistpy.array_processing.BeamformingArray.add_data
       ~twistpy.array_processing.BeamformingArray.beamforming
+      ~twistpy.array_processing.BeamformingArray.compute_spherical_steering_vectors
       ~twistpy.array_processing.BeamformingArray.compute_steering_vectors
    
    

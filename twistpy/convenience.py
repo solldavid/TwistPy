@@ -1,15 +1,53 @@
-"""TwistPy convenience functions
+# Copyright (C) 2022 The TwistPy Developers
+"""TwistPy convenience functions.
 
-The functions provided herein are merely meant for illustration purposes and help to keep the Tutorials more readable
-by limiting the ammount of code that needs to be included.
+The functions provided herein are merely meant for illustration purposes and
+help to keep the Tutorials more readable by limiting the amount of code that
+needs to be included.
 """
 
-import numpy as np
-from obspy.core import UTCDateTime, Stream, Trace
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+import numpy as np
+from obspy.core import Stream, Trace, UTCDateTime
 from scipy import fft
 
-from twistpy.array_processing import BeamformingArray
+if TYPE_CHECKING:
+    from twistpy.array_processing import BeamformingArray
+
+
+def _propagate(
+    offsets: np.ndarray,
+    t: np.ndarray,
+    velocity: float,
+    center_frequency: float,
+) -> np.ndarray:
+    """Delay a Ricker wavelet by the travel time to each receiver.
+
+    Parameters
+    ----------
+    offsets : :obj:`~numpy.ndarray`
+        Position of each receiver relative to the source, of shape (N, 3)
+    t : :obj:`numpy.ndarray`
+        Time vector for the seismogram
+    velocity : :obj:`float`
+        Medium velocity in m/s
+    center_frequency : :obj:`float`
+        Center frequency of Ricker wavelet
+
+    Returns
+    -------
+    data : :obj:`numpy.ndarray`
+        Seismograms of shape (N, Nt)
+    """
+    travel_times = np.linalg.norm(offsets, axis=1) / velocity
+    wavelet, _, wcenter = ricker(t, f0=center_frequency)
+    shifted = fft_roll(wavelet, travel_times, t[1] - t[0])[:, wcenter:]
+    # The wavelet is one sample shorter if the number of samples is even
+    data = np.zeros((len(offsets), len(t)))
+    data[:, : shifted.shape[1]] = shifted
+    return data
 
 
 def generate_synthetics(
@@ -18,8 +56,8 @@ def generate_synthetics(
     t: np.ndarray,
     velocity: float = 6000,
     center_frequency: float = 10,
-):
-    """Generates synthetics for a given BeamformingArray object assuming a homogeneous velocity model.
+) -> np.ndarray:
+    """Generate synthetics for an array in a homogeneous velocity model.
 
     Parameters
     ----------
@@ -37,26 +75,15 @@ def generate_synthetics(
     Returns
     -------
     data : :obj:`numpy.ndarray`
-        Synthetic data as an array of shape (N, Nt), with N being the number of stations in the array and Nt the number
-        of time samples
+        Synthetic data as an array of shape (N, Nt), with N being the number of
+        stations in the array and Nt the number of time samples
     """
-    tt = (
-        np.linalg.norm(
-            array.coordinates - np.tile(source_coordinates, (array.N, 1)), axis=1
-        )
-    ) / velocity
-    dt = t[1] - t[0]
-    wavelet, t_wavelet, wcenter = ricker(t, f0=center_frequency)
-    data = fft_roll(wavelet, tt, dt)
-    data = data[:, wcenter:]
-    if len(t) % 2 == 0:
-        data_pad = np.zeros((array.N, len(t)))
-        data_pad[:, 0 : data.shape[1]] = data
-        data = data_pad
-    return np.asarray(data, dtype="float")
+    return _propagate(
+        array.coordinates - source_coordinates, t, velocity, center_frequency
+    )
 
 
-def generate_multicomponent_synthetics(
+def generate_multicomponent_synthetics(  # noqa: PLR0913, PLR0917
     source_coordinates: np.ndarray,
     receiver_coordinates: np.ndarray,
     t: np.ndarray,
@@ -64,8 +91,9 @@ def generate_multicomponent_synthetics(
     center_frequency: float = 10,
     wave_type: str = "P",
 ) -> list:
-    r"""Generates multicomponent synthetics for a given wave_type and source-receiver configuration
-     object assuming a homogeneous velocity model.
+    r"""Generate multicomponent synthetics for a given wave type.
+
+    The velocity model is assumed to be homogeneous.
 
     Parameters
     ----------
@@ -85,55 +113,43 @@ def generate_multicomponent_synthetics(
     Returns
     -------
     data : :obj:`numpy.ndarray`
-        Synthetic data as a list of arrays  of shape (N, Nt), with N being the number of stations in the array
-        and Nt the number of time samples. The list has 3 elements, one for each component (X, Y, Z).
+        Synthetic data as a list of arrays  of shape (N, Nt), with N being the
+        number of stations in the array and Nt the number of time samples. The
+        list has 3 elements, one for each component (X, Y, Z).
     """
-    if wave_type not in ["P", "SV", "SH"]:
-        raise ValueError("wave_type must be either 'P', 'SV' or 'SH'")
-
-    tt = (
-        np.linalg.norm(
-            receiver_coordinates
-            - np.tile(source_coordinates, (receiver_coordinates.shape[0], 1)),
-            axis=1,
-        )
-    ) / velocity
-    dt = t[1] - t[0]
-    wavelet, t_wavelet, wcenter = ricker(t, f0=center_frequency)
-    data = fft_roll(wavelet, tt, dt)
-    data = data[:, wcenter:]
-    if len(t) % 2 == 0:
-        data_pad = np.zeros((receiver_coordinates.shape[0], len(t)))
-        data_pad[:, 0 : data.shape[1]] = data
-        data = data_pad
-    data_3C = []
+    if wave_type not in {"P", "SV", "SH"}:
+        msg = "wave_type must be either 'P', 'SV' or 'SH'"
+        raise ValueError(msg)
 
     propagation_direction = receiver_coordinates - source_coordinates
-    polar = to_spherical(propagation_direction)
-    theta = polar[:, 1]
-    phi = polar[:, 2]
+    data = _propagate(propagation_direction, t, velocity, center_frequency)
+    _, theta, phi = to_spherical(propagation_direction).T
     if wave_type == "P":
-        data_3C.append((np.sin(theta) * np.cos(phi))[:, None] * data)
-        data_3C.append((np.sin(theta) * np.sin(phi))[:, None] * data)
-        data_3C.append(np.cos(theta)[:, None] * data)
+        polarization = (
+            np.sin(theta) * np.cos(phi),
+            np.sin(theta) * np.sin(phi),
+            np.cos(theta),
+        )
     elif wave_type == "SV":
-        data_3C.append((-np.cos(theta) * np.cos(phi))[:, None] * data)
-        data_3C.append((-np.cos(theta) * np.sin(phi))[:, None] * data)
-        data_3C.append((np.sin(theta))[:, None] * data)
-    elif wave_type == "SH":
-        data_3C.append(-np.sin(phi)[:, None] * data)
-        data_3C.append(np.cos(phi)[:, None] * data)
-        data_3C.append(0 * data)
+        polarization = (
+            -np.cos(theta) * np.cos(phi),
+            -np.cos(theta) * np.sin(phi),
+            np.sin(theta),
+        )
+    else:
+        polarization = (-np.sin(phi), np.cos(phi), np.zeros_like(phi))
+    return [component[:, np.newaxis] * data for component in polarization]
 
-    return data_3C
 
-
-def ricker(t, f0=10):
-    r"""Ricker wavelet
+def ricker(
+    t: np.ndarray, f0: float = 10
+) -> tuple[np.ndarray, np.ndarray, int]:
+    r"""Create a Ricker wavelet.
 
     Create a Ricker wavelet given time axis ``t`` and central frequency ``f_0``
 
-    _seealso:: This function is taken from Pylops: https://pylops.readthedocs.io/en/stable/
+    .. seealso:: This function is taken from Pylops:
+    https://pylops.readthedocs.io/en/stable/
 
     Parameters
     ----------
@@ -164,7 +180,7 @@ def ricker(t, f0=10):
 
 
 def fft_roll(signal: np.ndarray, dt: np.ndarray, samp: float) -> np.ndarray:
-    """Helper routine to shift a signal according to moveouts `dt`.
+    """Shift a signal according to moveouts `dt`.
 
     Parameters
     ----------
@@ -180,24 +196,15 @@ def fft_roll(signal: np.ndarray, dt: np.ndarray, samp: float) -> np.ndarray:
     signal_shifted : :obj:`numpy.ndarray`
         Shifted signals
     """
-
-    Nrec = len(dt)
-    Nt = len(signal)
-
-    freqs = fft.rfftfreq(Nt, d=samp)
-    F = fft.rfft(signal)
-
-    R = np.zeros((Nrec, len(F)), dtype=np.complex128)
-
-    for i in range(Nrec):
-        R[i] = F * np.exp(-2j * np.pi * freqs * dt[i])
-
-    signal_shifted = fft.irfft(R, axis=1)
-
-    return signal_shifted
+    npts = len(signal)
+    frequencies = fft.rfftfreq(npts, d=samp)
+    shifts = np.exp(-2j * np.pi * frequencies * np.asarray(dt)[:, np.newaxis])
+    return fft.irfft(fft.rfft(signal) * shifts, n=npts, axis=1)
 
 
-def to_obspy_stream(data: np.ndarray, starttime: UTCDateTime, dt: float) -> Stream:
+def to_obspy_stream(
+    data: np.ndarray, starttime: UTCDateTime, dt: float
+) -> Stream:
     """Convert synthetic, dummy data from numpy array to Obspy Stream object.
 
     This function is only used for illustration purposes in the tutorials.
@@ -234,7 +241,7 @@ def to_obspy_stream(data: np.ndarray, starttime: UTCDateTime, dt: float) -> Stre
     return st
 
 
-def to_spherical(xyz):
+def to_spherical(xyz: np.ndarray) -> np.ndarray:
     """Convert Cartesian to Spherical coordinates.
 
     Parameters
@@ -253,17 +260,17 @@ def to_spherical(xyz):
     polar[:, 1] = np.arctan2(
         np.sqrt(xy), xyz[:, 2]
     )  # for elevation angle defined from Z-axis down
-    # polar[:, 1] = np.arctan2(xyz[:, 2], np.sqrt(xy))  # for elevation angle defined from XY-plane up
     polar[:, 2] = np.arctan2(xyz[:, 1], xyz[:, 0])
     return polar
 
 
 def get_project_root() -> Path:
+    """Get the directory that contains the package."""
     return Path(__file__).parent.parent
 
 
-def _centered(arr, newsize):
-    # Return the center newsize portion of the array.
+def _centered(arr: np.ndarray, newsize: tuple[int, ...]) -> np.ndarray:
+    """Return the center newsize portion of the array."""
     newsize = np.asarray(newsize)
     currsize = np.array(arr.shape)
     startind = (currsize - newsize) // 2

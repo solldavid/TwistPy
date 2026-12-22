@@ -1,32 +1,31 @@
-#!/usr/bin/env python
+# Copyright (C) 2022 The TwistPy Developers
 
-import sys
-from typing import Tuple
+"""Utilities for the analysis of step table experiments."""
 
 import numpy as np
 from obspy import read_inventory
-from obspy.core import UTCDateTime, read, Trace, Stream
+from obspy.core import Stream, Trace, UTCDateTime, read
 from obspy.signal.trigger import classic_sta_lta, plot_trigger
 
 
-def get_data(
+def get_data(  # noqa: PLR0913, PLR0917
     stream1: str,
     stream2: str,
     utctime: str,
     duration: float,
-    seis_channel: str,
-    rot_channel: str,
+    seis_channel: str,  # noqa: ARG001
+    rot_channel: str,  # noqa: ARG001
     inventory: str,
     ch_r: str,
     ch_s: str,
-) -> Tuple[Stream, Stream]:
-    r"""
-    Read in data from two files and do basic pre-processing.
+) -> tuple[Stream, Stream]:
+    r"""Read in data from two files and do basic pre-processing.
+
     1. sort the channels
     2. remove the response
     3. rotate to zne-system if required
     4. cut out required time span
-    5. select source and reciever channles
+    5. select source and receiver channles
 
     Parameters
     ----------
@@ -40,9 +39,9 @@ def get_data(
     duration : :obj:`float`
         Length of time span to by analysed in sec
     seis_channel : :obj:`str`
-        Channel(s) containing seismometer recordings
+        Channel(s) containing seismometer recordings (not used)
     rot_channel : :obj:`str`
-        Channel(s) containing rotation rate recordings
+        Channel(s) containing rotation rate recordings (not used)
     inventory : :obj:`str`
         Path to *.xml file containing response information
     ch_r : :obj:`str`
@@ -67,10 +66,6 @@ def get_data(
 
     # get the strat time right
     t = UTCDateTime(utctime)
-
-    # define the seismometer and rotation sensor input channels
-    chan1 = seis_channel  # TODO: not used and probably not needed?  # noqa
-    chan2 = rot_channel  # noqa
 
     # -------------------------------------------------------------------------
     # process the classic seismometer records
@@ -126,22 +121,22 @@ def get_data(
     # 1. check for sampling rate
     # 2. check for number of samples
     if df1 != df2:
-        print("Sampling rates not the same, exit!!")
-        sys.exit(1)
+        msg = "The sampling rates of both sensors must be the same!"
+        raise ValueError(msg)
 
     if npts1 != npts2:
-        print("Number of data points not the same, exit!!")
-        sys.exit(1)
+        msg = "The number of samples of both sensors must be the same!"
+        raise ValueError(msg)
 
     # -------------------------------------------------------------------------
-    # return the reciever and the source channel as defined in the arguments
+    # return the receiver and the source channel as defined in the arguments
     r = sz1.select(channel=ch_r)
     s = sz2.select(channel=ch_s)
 
     return r, s
 
 
-def trigger(
+def trigger(  # noqa: PLR0913, PLR0917
     tr1: Trace,
     a: int,
     b: int,
@@ -151,15 +146,16 @@ def trigger(
     c_off: float,
     start: float,
     stop: float,
-    plot: bool = False,
-) -> Tuple[list, list]:
-    r"""
-    This function searches for time spans when the steps are performed.
+    plot: bool = False,  # noqa: FBT001, FBT002
+) -> tuple[list, list]:
+    r"""Search for time spans when the steps are performed.
+
     STA/LTA- trigger is used to calculate the characteristic function.
     A constant offset can be applied bacause the steps are uniform.
 
     Parameters
-    ----------:
+    ----------
+    ----------
     tr1 : :obj:`~obspy.core.Trace`
         Rotation rate recording containing steps
     a : :obj:`int`
@@ -186,48 +182,67 @@ def trigger(
     off : :obj:`list`
         End time of each step
     """
-    # define some parameters
-    data1 = tr1.data
-    # df1 = tr1.stats.sampling_rate
-
     # get the characteristic function
-    cft1 = classic_sta_lta(data1, int(a), int(b))
+    cft1 = classic_sta_lta(tr1.data, int(a), int(b))
 
     # you can plot it if you want
     if plot:
         plot_trigger(tr1, cft1, d0, d1)
 
     # find the on/off time stamps of each step
-    _on = np.where(cft1 < d0)[0]
-    _off = np.where(cft1 > d1)[0]
-
-    on = []
-    on0 = 0
-    for i in range(len(_on) - 1):
-        if _on[i + 1] - _on[i] > 1:
-            trigg = _on[i] * tr1.stats.delta
-            if trigg >= start and trigg <= stop:
-                if np.abs((trigg + c_on) - on0) > 1.0:
-                    on.append(trigg + c_on)
-                    on0 = trigg + c_on
-    off = []
-    off0 = 0
-    for i in range(len(_off) - 1):
-        if _off[i + 1] - _off[i] > 1:
-            trigg = _off[i] * tr1.stats.delta
-            if trigg >= start and trigg <= stop:
-                if np.abs((trigg + c_off) - off0) > 1.0:
-                    off.append(trigg + c_off)
-                    off0 = trigg + c_off
-
+    delta = tr1.stats.delta
+    on = _trigger_times(
+        np.where(cft1 < d0)[0], delta, c_on, start=start, stop=stop
+    )
+    off = _trigger_times(
+        np.where(cft1 > d1)[0], delta, c_off, start=start, stop=stop
+    )
     return on, off
+
+
+def _trigger_times(
+    active: np.ndarray,
+    delta: float,
+    correction: float,
+    *,
+    start: float,
+    stop: float,
+) -> list[float]:
+    """Get the time of the last sample of each active time span.
+
+    Parameters
+    ----------
+    active : :obj:`numpy.ndarray` of :obj:`int`
+        Indices of all samples at which the trigger is active
+    delta : :obj:`float`
+        Sampling interval in sec
+    correction : :obj:`float`
+        Constant correction added to each time in sec
+    start : :obj:`float`
+        Offset in sec to start searching
+    stop : :obj:`float`
+        Offset in sec to stop searching
+
+    Returns
+    -------
+    times : :obj:`list` of :obj:`float`
+        Trigger times, which are more than 1 sec apart from each other
+    """
+    times = []
+    previous = 0
+    for sample in active[:-1][np.diff(active) > 1]:
+        trigg = sample * delta
+        time = trigg + correction
+        if start <= trigg <= stop and np.abs(time - previous) > 1.0:
+            times.append(time)
+            previous = time
+    return times
 
 
 def find_nearest(
     t: np.ndarray, data: np.ndarray, on: float, off: float
-) -> Tuple[int, int, float, float]:
-    """
-    This function finds the nearest sample in 'data' to 'on' and 'off'
+) -> tuple[int, int, float, float]:
+    """Find the nearest sample in 'data' to 'on' and 'off'.
 
     Parameters
     ----------
@@ -257,11 +272,16 @@ def find_nearest(
 
 
 def calc_residual_disp(
-    tr1: Trace, on: list, off: list, r: np.ndarray, theo: bool = False
-) -> Tuple[list, list, float, float]:
-    """
-    This function calculates the residual displacement (lateral displacement
-    introduced by the tilt motion) which is left over after tilt correction.
+    tr1: Trace,
+    on: list,
+    off: list,
+    r: np.ndarray,
+    theo: bool = False,  # noqa: FBT001, FBT002
+) -> tuple[list, list, float, float]:
+    """Calculate the residual displacement after tilt correction.
+
+    The residual displacement is the lateral displacement introduced by the
+    tilt motion.
 
     Parameters
     ----------
@@ -284,11 +304,10 @@ def calc_residual_disp(
     disp : :obj:`list`
         List containing residual displacement for each step.
     mean : :obj:`float`
-        Geometric mean value of 'disp'
+        Mean value of 'disp'
     sigma : :obj:`float`
         Standard deviation of 'disp'
     """
-
     disp_tr = []
     disp = []
     time = []
@@ -296,11 +315,11 @@ def calc_residual_disp(
     t = np.arange(len(tr1[0].data)) / (tr1[0].stats.sampling_rate)
 
     for i in range(len(on)):
-        idx_on, idx_off, d_0, d_1 = find_nearest(t, tr1[0].data, on[i], off[i])
+        idx_on, idx_off, _, _ = find_nearest(t, tr1[0].data, on[i], off[i])
 
         data = tr1[0].data[idx_on:idx_off]
-        stats = tr1[0].stats
-        stats.starttime = tr1[0].stats.starttime + idx_on * tr1[0].stats.delta
+        stats = tr1[0].stats.copy()
+        stats.starttime += idx_on * stats.delta
         tr = Trace(data=data, header=stats)
 
         # suppose that velocity is zero at the beginning and at the end of a
@@ -331,8 +350,7 @@ def calc_residual_disp(
 
 
 def get_angle(st: Stream, on: list, off: list) -> np.ndarray:
-    """
-    This method calculates the absolute angle for each step.
+    """Calculate the absolute angle for each step.
 
     Parameters
     ----------
@@ -351,17 +369,17 @@ def get_angle(st: Stream, on: list, off: list) -> np.ndarray:
     t = np.arange(len(st[0].data)) / (st[0].stats.sampling_rate)
     alpha = []
     for i in range(len(on)):
-        idx_on, idx_off, d_0, d_1 = find_nearest(t, st[0].data, on[i], off[i])
+        _, _, d_0, d_1 = find_nearest(t, st[0].data, on[i], off[i])
         alpha.append(np.abs(d_0 - d_1))
     return np.asarray(alpha)
 
 
 def theo_resid_disp(
     alpha0: np.ndarray, dl: float, h: float, dh: float, rr: float
-) -> Tuple[float, np.ndarray]:
-    """
-    This function calculates the theoretical residual displacement
-    induced by a tilt movement of the angle alpha0
+) -> tuple[float, np.ndarray]:
+    """Calculate the theoretical residual displacement.
+
+    The displacement is induced by a tilt movement of the angle alpha0.
 
     Parameters
     ----------
@@ -395,10 +413,11 @@ def theo_resid_disp(
 
 def calc_height_of_mass(
     disp: list, dl: float, dh: float, alpha: np.ndarray
-) -> Tuple[float, float]:
-    """
-    This method calculates the vertical distance between the bottom
-    of the seismometer and the seismometer mass from the residual displacement.
+) -> tuple[float, float]:
+    """Calculate the height of the seismometer mass.
+
+    The vertical distance between the bottom of the seismometer and the
+    seismometer mass is derived from the residual displacement.
 
     Parameters
     ----------
@@ -424,18 +443,14 @@ def calc_height_of_mass(
         of the seismometer and the seismometer mass
     """
     alpha0 = alpha
-    X = dl * (1.0 - np.cos(alpha0))
-    A = disp - X
-    B = A / np.cos(alpha0)
-    h = np.tan((np.pi / 2.0) - alpha0) * B - dh
+    vertical = (disp - dl * (1.0 - np.cos(alpha0))) / np.cos(alpha0)
+    h = np.tan((np.pi / 2.0) - alpha0) * vertical - dh
 
     return np.mean(h), np.std(h)
 
 
 def p2r(radii: np.ndarray, angles: np.ndarray) -> np.ndarray:
-    """
-    This function converts 'radii, angle' representation of a complex number to
-    'r + ij' representation
+    """Convert a complex number from polar to Cartesian representation.
 
     Parameters
     ----------
@@ -452,10 +467,11 @@ def p2r(radii: np.ndarray, angles: np.ndarray) -> np.ndarray:
     return radii * np.exp(1j * angles)
 
 
-def r2p(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-    """
-    This function converts "r + ij" representation of a complex number to
-    'radii, angle representation.
+def r2p(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Convert a complex number from Cartesian to polar representation.
+
+    Parameters
+    ----------
     x : :obj:`np.ndarray` of :obj:`np.complex`
         Complex "r + ij" representation
 

@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twistpy"
+version = "0.1.0"
+description = "Toolbox for Wavefield Inertial Sensing Techniques"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "LGPL-3.0-only"
+license-files = ["LICENSE.md"]
+authors = [{ name = "The TwistPy Developers" }]
+maintainers = [
+    { name = "David Sollberger", email = "david.sollberger@gmail.com" },
+]
+keywords = [
+    "seismology",
+    "signal processing",
+    "polarization analysis",
+    "polarization filtering",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# The lower bounds are the first releases that support Python 3.14.
+dependencies = [
+    "h5py>=3.15",
+    "matplotlib>=3.10.5",
+    "numpy>=2.3.2",
+    "obspy>=1.5",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.16.1",
+    "spectrum>=0.9",
+]
+
+[project.urls]
+Homepage = "https://twistpy.org/"
+Repository = "https://github.com/solldavid/TwistPy"
+Issues = "https://github.com/solldavid/TwistPy/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=9.0"]
+docs = [
+    "ipython",
+    "nbsphinx",
+    "numpydoc",
+    "sphinx",
+    "sphinx-book-theme",
+    "sphinx-gallery",
+    "sphinx-sitemap",
+]
+
+[dependency-groups]
+lint = ["ruff==0.17.8"]
+dev = ["pre-commit", "pytest>=9.0", { include-group = "lint" }]
+
+[tool.setuptools.packages.find]
+include = ["twistpy*"]
+
+[tool.setuptools.package-data]
+twistpy = ["SVC_models/README.txt"]
+
+[tool.pytest.ini_options]
+addopts = "--verbose"
+testpaths = ["pytests"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Mutually exclusive with D211 and D212, respectively.
+    "D203",
+    "D213",
+    # Incompatible with the ruff formatter, which handles trailing commas.
+    "COM812",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/*" = [
+    "D205",    # Sphinx-Gallery requires a reST title at the top of the script.
+    "D400",    # See D205.
+    "ERA001",  # Sphinx-Gallery is configured by comments that look like code.
+    "INP001",  # The gallery scripts are not a package.
+    "N999",    # The file names determine the URLs of the online gallery.
+    "PLR2004", # Literal numbers are easier to read in a tutorial.
+    "T201",    # The output is part of the rendered gallery.
+]
+"pytests/*" = [
+    "INP001",  # The tests are not a package.
+    "PLR2004", # Tests compare to literal numbers.
+    "S101",    # pytest relies on plain assert statements.
+]
+"docs/source/conf.py" = ["INP001"] # Sphinx configuration, not a package.
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 79
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.format]
+docstring-code-format = true

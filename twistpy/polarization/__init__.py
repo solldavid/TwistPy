@@ -1,6 +1,27 @@
-from .dispersion import *
-from .estimator import *
-from .machinelearning import *
-from .model import *
-from .time import *
-from .timefrequency import *
+# Copyright (C) 2022 The TwistPy Developers
+"""Three- and six-component polarization analysis."""
+
+from twistpy.polarization.dispersion import DispersionAnalysis
+from twistpy.polarization.estimator import EstimatorConfiguration
+from twistpy.polarization.machinelearning import SupportVectorMachine
+from twistpy.polarization.model import PolarizationModel3C, PolarizationModel6C
+from twistpy.polarization.time import (
+    TimeDomainAnalysis3C,
+    TimeDomainAnalysis6C,
+)
+from twistpy.polarization.timefrequency import (
+    TimeFrequencyAnalysis3C,
+    TimeFrequencyAnalysis6C,
+)
+
+__all__ = [
+    "DispersionAnalysis",
+    "EstimatorConfiguration",
+    "PolarizationModel3C",
+    "PolarizationModel6C",
+    "SupportVectorMachine",
+    "TimeDomainAnalysis3C",
+    "TimeDomainAnalysis6C",
+    "TimeFrequencyAnalysis3C",
+    "TimeFrequencyAnalysis6C",
+]

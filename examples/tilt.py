@@ -1,59 +1,70 @@
-r"""Tilt correction
+# Copyright (C) 2022 The TwistPy Developers
+r"""
+Tilt correction
 ===============
 
 This script implements a simple example for dynamic tilt correction. It
 reproduces the tilt table experiment from Bernauer et al (2020) based on the
 method by Crawford and Webb (2000).
 
-The example demonstrates the different correction variants provided by :func:`twistpy.tilt.correction.remove_tilt`.
+The example demonstrates the different correction variants provided by
+:func:`twistpy.tilt.correction.remove_tilt`.
 
-The example data required by this script is included in the TwistPy example_data
-collection.
+The example data required by this script is included in the TwistPy
+example_data collection.
 """
 
-import os
+from typing import TYPE_CHECKING
 
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib import rc
-from matplotlib.transforms import Bbox, TransformedBbox, blended_transform_factory
+from matplotlib.transforms import (
+    Bbox,
+    TransformedBbox,
+    blended_transform_factory,
+)
 from mpl_toolkits.axes_grid1.inset_locator import (
-    BboxPatch,
     BboxConnector,
     BboxConnectorPatch,
+    BboxPatch,
 )
 from obspy import Stream, Trace
 
 from twistpy.tilt.correction import remove_tilt
 from twistpy.tilt.util import (
-    get_data,
-    trigger,
+    calc_height_of_mass,
     calc_residual_disp,
     get_angle,
+    get_data,
     theo_resid_disp,
-    calc_height_of_mass,
+    trigger,
 )
 
-########################################################################################################################
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.transforms import BboxBase
+
+###############################################################################
 # This script implements a simple example for dynamic tilt correction. It
-# reproduces the # tilt table experiment from Bernauer et al. 2020 (SRL).
+# reproduces the tilt table experiment from Bernauer et al. 2020 (SRL).
 
 data_dir = "../example_data/tilt_correction"
 
 
-########################################################################################################################
+###############################################################################
 # This method is needed for the matplotlib zoom effect
 
 
 def connect_bbox(
-    bbox1, bbox2, loc1a, loc2a, loc1b, loc2b, prop_lines, prop_patches=None
-):
-    if prop_patches is None:
-        prop_patches = {
-            **prop_lines,
-            "alpha": prop_lines.get("alpha", 1) * 0.0,
-        }
-
+    bbox1: BboxBase,
+    bbox2: BboxBase,
+    corners: tuple[tuple[int, int], tuple[int, int]],
+    prop_lines: dict,
+    prop_patches: dict,
+) -> tuple:
+    """Connect two corners of *bbox1* with two corners of *bbox2*."""
+    (loc1a, loc1b), (loc2a, loc2b) = corners
     c1 = BboxConnector(bbox1, bbox2, loc1=loc1a, loc2=loc2a, **prop_lines)
     c1.set_clip_on(False)
     c2 = BboxConnector(bbox1, bbox2, loc1=loc1b, loc2=loc2b, **prop_lines)
@@ -63,21 +74,30 @@ def connect_bbox(
     bbox_patch2 = BboxPatch(bbox2, **prop_patches)
 
     p = BboxConnectorPatch(
-        bbox1, bbox2, loc1a=loc1a, loc2a=loc2a, loc1b=loc1b, loc2b=loc2b, **prop_patches
+        bbox1,
+        bbox2,
+        loc1a=loc1a,
+        loc2a=loc2a,
+        loc1b=loc1b,
+        loc2b=loc2b,
+        **prop_patches,
     )
     p.set_clip_on(False)
 
     return c1, c2, bbox_patch1, bbox_patch2, p
 
 
-########################################################################################################################
+###############################################################################
 # This method is needed for the matplotlib zoom effect
 
 
-def zoom_effect01(ax1, ax2, xmin, xmax, **kwargs):
-    """
-    Connect *ax1* and *ax2*. The *xmin*-to-*xmax* range in both axes will
-    be marked.
+def zoom_effect01(
+    ax1: Axes, ax2: Axes, xmin: float, xmax: float, **kwargs: object
+) -> tuple:
+    """Connect *ax1* and *ax2*.
+
+    The *xmin*-to-*xmax* range in both axes will be marked.
+
     Parameters
     ----------
     ax1
@@ -89,7 +109,6 @@ def zoom_effect01(ax1, ax2, xmin, xmax, **kwargs):
     **kwargs
         Arguments passed to the patch constructor.
     """
-
     trans1 = blended_transform_factory(ax1.transData, ax1.transAxes)
     trans2 = blended_transform_factory(ax2.transData, ax2.transAxes)
 
@@ -103,10 +122,7 @@ def zoom_effect01(ax1, ax2, xmin, xmax, **kwargs):
     c1, c2, bbox_patch1, bbox_patch2, p = connect_bbox(
         mybbox1,
         mybbox2,
-        loc1a=3,
-        loc2a=2,
-        loc1b=4,
-        loc2b=1,
+        corners=((3, 4), (2, 1)),
         prop_lines=kwargs,
         prop_patches=prop_patches,
     )
@@ -120,18 +136,16 @@ def zoom_effect01(ax1, ax2, xmin, xmax, **kwargs):
     return c1, c2, bbox_patch1, bbox_patch2, p
 
 
-########################################################################################################################
+###############################################################################
 # This method is needed for the matplotlib zoom effect
 
 
-def zoom_effect02(ax1, ax2, **kwargs):
-    """
-    ax1 : the main axes
-    ax1 : the zoomed axes
+def zoom_effect02(ax1: Axes, ax2: Axes, **kwargs: object) -> tuple:
+    """Connect the main axes *ax1* and the zoomed axes *ax2*.
+
     Similar to zoom_effect01.  The xmin & xmax will be taken from the
     ax1.viewLim.
     """
-
     tt = ax1.transScale + (ax1.transLimits + ax2.transAxes)
     trans = blended_transform_factory(ax2.transData, tt)
 
@@ -143,10 +157,7 @@ def zoom_effect02(ax1, ax2, **kwargs):
     c1, c2, bbox_patch1, bbox_patch2, p = connect_bbox(
         mybbox1,
         mybbox2,
-        loc1a=2,
-        loc2a=3,
-        loc1b=1,
-        loc2b=4,
+        corners=((2, 1), (3, 4)),
         prop_lines=kwargs,
         prop_patches=prop_patches,
     )
@@ -160,47 +171,49 @@ def zoom_effect02(ax1, ax2, **kwargs):
     return c1, c2, bbox_patch1, bbox_patch2, p
 
 
-########################################################################################################################
-# TEST     - tilt table -        #
-#          - high gain, 1/6 -    #
-#          - 166.7mum -          #
-#          - 21 steps -          #
+###############################################################################
+# Test on the tilt table:
+#
+# - high gain, 1/6
+# - 166.7 mum
+# - 21 steps
+#
 # Get raw data from
 
 
-stream1 = os.path.join(data_dir, "XX.TC120..HH*.D.2018.343")
-stream2 = os.path.join(data_dir, "XX.BS1..HJ*.D.2018.343")
+stream1 = f"{data_dir}/XX.TC120..HH*.D.2018.343"
+stream2 = f"{data_dir}/XX.BS1..HJ*.D.2018.343"
 
-########################################################################################################################
+###############################################################################
 # at the time
 
 utctime = "2018-12-09T19:48:48.6"
 
-########################################################################################################################
+###############################################################################
 # how many seconds of data do you want to read in?
 
 duration = 120
 
-########################################################################################################################
+###############################################################################
 # Define the seismometer and rotational sensor stream identifiers
 
 correct_channel = "HH*"
 input_channel = "HJ*"
 
-########################################################################################################################
+###############################################################################
 # Set some trigger parameters and start to search for steps from second
 
 S = 18.0
 # no steps after second
 E = 91.0
 
-########################################################################################################################
+###############################################################################
 # correct the trigger onset by a constant offset, which was determined visually
 
 c_on = -0.075
 c_off = 0.49
 
-########################################################################################################################
+###############################################################################
 # define the zoom windows for the plots
 
 zoom00 = 0.0
@@ -208,21 +221,21 @@ zoom01 = 110.0
 zoom0 = 53.6
 zoom1 = 55.6
 
-########################################################################################################################
+###############################################################################
 # Geometrical parameters of the experiment
 # horizontal distance of center of seismometer to axis of rotation in m
 
-l = 0.32  # noqa
+distance = 0.32
 # vertical distance of bottom of seismometer to axis of rotation in m
 dh = 0.047
 
-########################################################################################################################
+###############################################################################
 # define the source stream (ss) and the receiver stream (sr) channels
 
 ch_sr = "HHN"
 ch_ss = "HJE"
 
-########################################################################################################################
+###############################################################################
 # get the data
 
 vel_orig, rr_orig = get_data(
@@ -232,38 +245,41 @@ vel_orig, rr_orig = get_data(
     duration,
     correct_channel,
     input_channel,
-    os.path.join(data_dir, "station.xml"),
+    f"{data_dir}/station.xml",
     ch_sr,
     ch_ss,
 )
 
-########################################################################################################################
+###############################################################################
 # make four independent streams containing tilt contaminated acceleration
 # recordings:
-# (1) the original tilt contaminated stream for later comparisons
-# (2) the stream that will be treated with the frequency domain (CaW)
-# correction
-# (3) the stream that will be treated with the frequency domain (coh)
-# correction
-# (4) the stream that will be treated with the time domain correction
+#
+# 1. the original tilt contaminated stream for later comparisons
+# 2. the stream that will be treated with the frequency domain (CaW)
+#    correction
+# 3. the stream that will be treated with the frequency domain (coh)
+#    correction
+# 4. the stream that will be treated with the time domain correction
 
 sr = vel_orig.copy()
 sr.filter("bandpass", freqmin=0.03, freqmax=10, corners=8, zerophase=True)
 
 acc_orig = sr.copy()
-acc_orig.differentiate()  # original acc recording (reciever)
+acc_orig.differentiate()  # original acc recording (receiver)
 
 rf1 = sr.copy()
 rf2 = sr.copy()
 rt = sr.copy()
-rf1.differentiate()  # reciever for freq-domain (coh) analysis (acc recording)
-rf2.differentiate()  # reciever for freq-domain (plain) analysis (acc recording)  # noqa
-rt.differentiate()  # reciever for time-domain analysis (acc recording)
+rf1.differentiate()  # receiver for freq-domain (coh) analysis (acc recording)
+# receiver for freq-domain (plain) analysis (acc recording)
+rf2.differentiate()
+rt.differentiate()  # receiver for time-domain analysis (acc recording)
 
-########################################################################################################################
+###############################################################################
 # make two independent streams containing the tilt angle recording
-# (1) original tilt angle recording for later comparisons
-# (2) tilt angle recording as the source for the corrections
+#
+# 1. original tilt angle recording for later comparisons
+# 2. tilt angle recording as the source for the corrections
 
 ss = rr_orig.copy()
 ss.filter("bandpass", freqmin=0.03, freqmax=10, corners=8, zerophase=True)
@@ -274,14 +290,14 @@ ra_orig.integrate()  # original rotation angle recording (source)
 ts = ss.copy()
 ts.integrate()  # source for correction (tilt angle recording)
 
-########################################################################################################################
+###############################################################################
 # In this example, we are treating the North-axis of acceleration and the
 # East-axis of rotation angle. Thus, for a positive rotation, the tilt induced
-# accelertion shows into the same direction as the horizontal ground movement
-# accelertion. We account for this in the subsequent analysis by setting
+# acceleration shows into the same direction as the horizontal ground movement
+# acceleration. We account for this in the subsequent analysis by setting
 par = True
 
-########################################################################################################################
+###############################################################################
 # Now, lets do the tilt corrections!
 #
 # frequency domain (coh)
@@ -347,10 +363,10 @@ acc_corr_time.detrend("demean")
 vel_corr_time = acc_corr_time.copy()
 vel_corr_time.integrate()
 
-########################################################################################################################
+###############################################################################
 # Due to the very well known geometry in the tilt table experiment, we can play
 # some games e.g. try to locate the proof mass of the seismometer and compare
-# the output of our corrections with theortically expercted movements.
+# the output of our corrections with theoretically expected movements.
 
 on, off = trigger(rr_orig[0], 10, 140, 6.0, 5.0, c_on, c_off, S, E, plot=False)
 
@@ -364,7 +380,7 @@ print(len(off))
 
 alpha = get_angle(ts, on, off)  # angle steps recorded by BS1
 
-########################################################################################################################
+###############################################################################
 # in theory: according to Steffen position of the mass is approximately at the
 # middle of the housing
 h_m = 0.0575  # m
@@ -372,7 +388,7 @@ h = h_m  # m
 
 std_m = 0.01
 
-r, centr = theo_resid_disp(ts[0].data, l, h, dh, rr_orig[0].data)
+r, centr = theo_resid_disp(ts[0].data, distance, h, dh, rr_orig[0].data)
 trr = Stream(traces=Trace(data=r, header=ts[0].stats))
 trr.differentiate()
 trr_a = trr.copy()
@@ -380,7 +396,7 @@ trr_a.differentiate()
 time_ttheo, disp_ttheo, mean_disp_ttheo, sigma_ttheo = calc_residual_disp(
     trr, on, off, np.zeros(len(r)), theo=True
 )
-h_ttheo, std_ttheo = calc_height_of_mass(mean_disp_ttheo, l, dh, alpha)
+h_ttheo, std_ttheo = calc_height_of_mass(mean_disp_ttheo, distance, dh, alpha)
 
 tcentr = Stream(traces=Trace(data=centr, header=ts[0].stats))
 tcentr.detrend("demean")
@@ -390,7 +406,7 @@ tcentr.detrend("demean")
 tcentr.detrend("linear")
 tcentr.integrate()
 
-########################################################################################################################
+###############################################################################
 # correct for residual displacement in time domain
 acc_corr_time2 = acc_corr_time.copy()
 acc_corr_time2[0].data = acc_corr_time2[0].data - trr_a[0].data
@@ -408,20 +424,28 @@ tr2_new = vel_corr_freq2.copy()
 tt_new = vel_corr_time.copy()
 tt2_new = vel_corr_time2.copy()
 
-time_tr1, disp_tr1, mean_disp_tr1, sigma_tr1 = calc_residual_disp(tr1_new, on, off, r)
+time_tr1, disp_tr1, mean_disp_tr1, sigma_tr1 = calc_residual_disp(
+    tr1_new, on, off, r
+)
 
-time_tr2, disp_tr2, mean_disp_tr2, sigma_tr2 = calc_residual_disp(tr2_new, on, off, r)
+time_tr2, disp_tr2, mean_disp_tr2, sigma_tr2 = calc_residual_disp(
+    tr2_new, on, off, r
+)
 
-time_tt, disp_tt, mean_disp_tt, sigma_tt = calc_residual_disp(tt_new, on, off, r)
+time_tt, disp_tt, mean_disp_tt, sigma_tt = calc_residual_disp(
+    tt_new, on, off, r
+)
 
-time_tt2, disp_tt2, mean_disp_tt2, sigma_tt2 = calc_residual_disp(tt2_new, on, off, r)
+time_tt2, disp_tt2, mean_disp_tt2, sigma_tt2 = calc_residual_disp(
+    tt2_new, on, off, r
+)
 
-########################################################################################################################
+###############################################################################
 # calculate the position of the seismometer mass
 
-h_tr1, std_tr1 = calc_height_of_mass(mean_disp_tr1, l, dh, alpha)
-h_tr2, std_tr2 = calc_height_of_mass(mean_disp_tr2, l, dh, alpha)
-h_tt, std_tt = calc_height_of_mass(mean_disp_tt, l, dh, alpha)
+h_tr1, std_tr1 = calc_height_of_mass(mean_disp_tr1, distance, dh, alpha)
+h_tr2, std_tr2 = calc_height_of_mass(mean_disp_tr2, distance, dh, alpha)
+h_tt, std_tt = calc_height_of_mass(mean_disp_tt, distance, dh, alpha)
 
 disp_corr_freq1 = vel_corr_freq1.copy()
 disp_corr_freq1.integrate()
@@ -441,32 +465,29 @@ disp_corr_time2.integrate()
 scale = 1.0e3
 scaled = 1.0e6
 
-print("-----------------------------------------------")
-print("mean residual displacement:")
-print(
-    "frequency domain (coh): %.3f +/- %.3f mm"
-    % (mean_disp_tr1 * scale, sigma_tr1 * scale)
-)
-print(
-    "frequency domain (CaW): %.3f +/- %.3f mm"
-    % (mean_disp_tr2 * scale, sigma_tr2 * scale)
-)
-print(
-    "time domain           : %.3f +/- %.3f mm"
-    % (mean_disp_tt * scale, sigma_tt * scale)
-)
-print("")
-print("-----------------------------------------------")
-print("height of seismometer mass:")
-print("frequency domain (coh): %.3f +/- %.3f mm" % (h_tr1 * scale, std_tr1 * scale))
-print("frequency domain (CaW): %.3f +/- %.3f mm" % (h_tr2 * scale, std_tr2 * scale))
-print("time domain           : %.3f +/- %.3f mm" % (h_tt * scale, std_tt * scale))
-print("theoretical           : %.3f +/- %.3f mm" % (h_ttheo * scale, std_ttheo * scale))
-print("measured              : %.3f +/- %.3f mm" % (h_m * scale, std_m * scale))
-print("-----------------------------------------------")
-print("")
+residual_displacements = {
+    "frequency domain (coh)": (mean_disp_tr1, sigma_tr1),
+    "frequency domain (CaW)": (mean_disp_tr2, sigma_tr2),
+    "time domain": (mean_disp_tt, sigma_tt),
+}
+heights = {
+    "frequency domain (coh)": (h_tr1, std_tr1),
+    "frequency domain (CaW)": (h_tr2, std_tr2),
+    "time domain": (h_tt, std_tt),
+    "theoretical": (h_ttheo, std_ttheo),
+    "measured": (h_m, std_m),
+}
+for title, values in (
+    ("mean residual displacement", residual_displacements),
+    ("height of seismometer mass", heights),
+):
+    print("-----------------------------------------------")
+    print(f"{title}:")
+    for label, (mean, std) in values.items():
+        print(f"{label:<22}: {mean * scale:.3f} +/- {std * scale:.3f} mm")
+    print()
 
-########################################################################################################################
+###############################################################################
 # Plots
 # -----------------------------------------------------------------------------
 # Uncomment the following lines in case you want to use latex for type setting
@@ -477,9 +498,9 @@ print("")
 #         r'\usepackage{cmbright}', r'\usepackage{amsmath}']}
 # plt.rcParams.update(params)
 plt.rcParams["figure.figsize"] = 7.1, 9.6
-sizeOfFont = 12
-fontProperties = {"weight": "normal", "size": sizeOfFont}
-rc("font", **fontProperties)
+size_of_font = 12
+font_properties = {"weight": "normal", "size": size_of_font}
+rc("font", **font_properties)
 
 # -----------------------------------------------------------------------------
 # colors and linestyles
@@ -540,10 +561,10 @@ l_freq = "corr. frequency domain (CaW2000)"
 
 l_tdisp = "theo. displacement"
 # END colors and linestyles
-#############################################################################
+###############################################################################
 
 
-gridspec = dict(hspace=0.0, height_ratios=[1, 1, 0.2, 1, 1])
+gridspec = {"hspace": 0.0, "height_ratios": [1, 1, 0.2, 1, 1]}
 fig, axs = plt.subplots(nrows=5, ncols=1, gridspec_kw=gridspec)
 axs[2].set_visible(False)
 
@@ -717,7 +738,13 @@ lines = (
 )
 labels = (l_trig, l_angle, l_vel, l_tdisp, l_coh, l_freq, l_time, l_time2)
 plt.legend(
-    lines, labels, loc=ba, bbox_transform=None, borderaxespad=0.0, frameon=False, ncol=2
+    lines,
+    labels,
+    loc=ba,
+    bbox_transform=None,
+    borderaxespad=0.0,
+    frameon=False,
+    ncol=2,
 )
 
 ax0.set_xlim(zoom00, zoom01)

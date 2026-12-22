@@ -213,12 +213,13 @@ test seismograms.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-150
+.. GENERATED FROM PYTHON SOURCE LINES 138-151
 
 Note that the translational components and the rotational components have
 different units. The PolarizationModel class yields the amplitudes in
 acceleration (m/s/s) for the translational components and in rotation rate
-(rad/s) for the rotational components. Since the rotational signal scales
+(rad/s) for the rotational components (see :ref:`conventions` for the signs
+of all components). Since the rotational signal scales
 with the local wave slowness, it is barely visible in the plot above. For
 polarization analysis, we want to make sure that both the translational and
 the rotational components have the same units and that the amplitudes are
@@ -228,7 +229,7 @@ m/s. Applying a scaling velocity to the recorded data is a crucial step when
 processing real data. Choose a scaling velocity that ensures that the
 translational and rotational signals have comparable amplitudes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-173
+.. GENERATED FROM PYTHON SOURCE LINES 151-174
 
 .. code-block:: Python
 
@@ -273,12 +274,12 @@ translational and rotational signals have comparable amplitudes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 174-176
+.. GENERATED FROM PYTHON SOURCE LINES 175-177
 
 To make the synthetics accessible to TwistPy, we convert them to an Obspy
 Stream object.
 
-.. GENERATED FROM PYTHON SOURCE LINES 176-189
+.. GENERATED FROM PYTHON SOURCE LINES 177-190
 
 .. code-block:: Python
 
@@ -302,7 +303,7 @@ Stream object.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-195
+.. GENERATED FROM PYTHON SOURCE LINES 191-196
 
 Now to the actual wave type classification. If we haven't done so already, we
 first need to train a machine learning model, that allows us to classify the
@@ -310,7 +311,7 @@ waves. For this, we set up a support vector machine. In our example, we
 consider wave parameters that are typical for the near surface, so we give
 the support vector machine a fitting name
 
-.. GENERATED FROM PYTHON SOURCE LINES 195-198
+.. GENERATED FROM PYTHON SOURCE LINES 196-199
 
 .. code-block:: Python
 
@@ -324,7 +325,7 @@ the support vector machine a fitting name
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-209
+.. GENERATED FROM PYTHON SOURCE LINES 200-210
 
 Now we can train the model. For details, please check the example on how to
 train a 'twistpy.machinelearning.SupportVectorMachine' object. In short, we
@@ -337,7 +338,7 @@ Noise class, for analysis windows with a random polarization. We allow waves
 to arrive from all directions (azimuth range [0 360] degrees and inclination
 range [0 90] degrees).
 
-.. GENERATED FROM PYTHON SOURCE LINES 209-226
+.. GENERATED FROM PYTHON SOURCE LINES 210-227
 
 .. code-block:: Python
 
@@ -374,20 +375,20 @@ range [0 90] degrees).
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.9276'!
+    Training successfully completed. Model score on independent test data is '0.8244'!
     Model has been saved as 'twistpy/SVC_models/love_wave.pkl'!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-231
+.. GENERATED FROM PYTHON SOURCE LINES 228-232
 
 Now that we have trained the model, we can set up our analysis. We will
 perform 6C polarization analysis in the time domain and use a sliding time
 window that is 0.05 s long (50 samples). With an overlap of 1.0, the window
 is moved by a single sample at a time.
 
-.. GENERATED FROM PYTHON SOURCE LINES 231-245
+.. GENERATED FROM PYTHON SOURCE LINES 232-246
 
 .. code-block:: Python
 
@@ -419,12 +420,12 @@ is moved by a single sample at a time.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 246-248
+.. GENERATED FROM PYTHON SOURCE LINES 247-249
 
 To classify the waves, we simply do (yielding a classification of the first
 eigenvector of the covariance matrix):
 
-.. GENERATED FROM PYTHON SOURCE LINES 248-265
+.. GENERATED FROM PYTHON SOURCE LINES 249-266
 
 .. code-block:: Python
 
@@ -454,14 +455,14 @@ eigenvector of the covariance matrix):
     *
 
       .. image-sg:: /examples/images/sphx_glr_six_component_wave_parameter_estimation_004.png
-         :alt: Love wave analysis, Back-azimuth, Phase velocity, Degree of polarization
+         :alt: Love wave analysis, Propagation azimuth, Phase velocity, Degree of polarization
          :srcset: /examples/images/sphx_glr_six_component_wave_parameter_estimation_004.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /examples/images/sphx_glr_six_component_wave_parameter_estimation_005.png
-         :alt: Rayleigh wave analysis, Back-azimuth, Phase velocity, Ellipticity angle, Degree of polarization
+         :alt: Rayleigh wave analysis, Propagation azimuth, Phase velocity, Ellipticity angle, Degree of polarization
          :srcset: /examples/images/sphx_glr_six_component_wave_parameter_estimation_005.png
          :class: sphx-glr-multi-img
 
@@ -482,7 +483,7 @@ eigenvector of the covariance matrix):
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.409 seconds)
+   **Total running time of the script:** (0 minutes 6.465 seconds)
 
 
 .. _sphx_glr_download_examples_six_component_wave_parameter_estimation.py:

@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -206,6 +206,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -724,7 +725,7 @@ correction</p></li>
 </span><span class="n">rf2</span><span class="o">.</span><span class="n">differentiate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">rt</span><span class="o">.</span><span class="n">differentiate</span><span class="p">(</span><span class="p">)</span>  <span class="c1"># receiver for time-domain analysis (acc recording)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11aaef390&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11969b980&gt;
 </pre></div>
 </div>
 <p>make two independent streams containing the tilt angle recording</p>
@@ -741,7 +742,7 @@ correction</p></li>
 </span><span class="n">ts</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">ts</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span>  <span class="c1"># source for correction (tilt angle recording)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x10da377a0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x10e8c68f0&gt;
 </pre></div>
 </div>
 <p>In this example, we are treating the North-axis of acceleration and the
@@ -814,7 +815,7 @@ acceleration. We account for this in the subsequent analysis by setting</p>
 </span><span class="n">vel_corr_time</span> <span class="o">=</span> <span class="n">acc_corr_time</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">vel_corr_time</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11c02f070&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x120155c70&gt;
 </pre></div>
 </div>
 <p>Due to the very well known geometry in the tilt table experiment, we can play
@@ -861,7 +862,7 @@ middle of the housing</p>
 </span><span class="n">tcentr</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">linear</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">tcentr</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x109d3f2f0&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11ffd9f40&gt;
 </pre></div>
 </div>
 <p>correct for residual displacement in time domain</p>
@@ -1228,7 +1229,7 @@ measured              : 57.500 +/- 10.000 mm
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_tilt_001.png" srcset="../_images/sphx_glr_tilt_001.png" alt="tilt" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.530 seconds)</p>
+<img src="../_images/sphx_glr_tilt_001.png" srcset="../_images/sphx_glr_tilt_001.png" alt="tilt" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.531 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tilt-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/b0e60644665185967da6231eb778ca31/tilt.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">tilt.ipynb</span></code></a></p>

@@ -198,7 +198,7 @@ Specify medium and data parameters for the computation of synthetics:
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11c24a120>
+    <matplotlib.legend.Legend object at 0x118ba9550>
 
 
 

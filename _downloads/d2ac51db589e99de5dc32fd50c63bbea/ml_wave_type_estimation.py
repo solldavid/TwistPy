@@ -140,7 +140,8 @@ plt.xlabel("Time (s)")
 # Note that the translational components and the rotational components have
 # different units. The PolarizationModel6C class yields the amplitudes in
 # acceleration (m/s/s) for the translational components and in rotation rate
-# (rad/s) for the rotational components. Since the rotational signal scales
+# (rad/s) for the rotational components (see :ref:`conventions` for the signs
+# of all components). Since the rotational signal scales
 # with the local wave slowness, it is barely visible in the plot above. For
 # polarization analysis, we want to make sure that both the translational and
 # the rotational components have the same units and that the amplitudes are

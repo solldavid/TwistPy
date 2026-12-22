@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -201,6 +201,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -510,17 +511,19 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    traN : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        North component of translation</span>
+<span class="sd">        North component of translation (ground acceleration), see</span>
+<span class="sd">        :ref:`conventions`</span>
 <span class="sd">    traE : :obj:`~obspy.core.trace.Trace`</span>
 <span class="sd">        East component of translation</span>
 <span class="sd">    traZ : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        Vertical component of translation (positive downwards!)</span>
+<span class="sd">        Vertical component of translation (positive upwards)</span>
 <span class="sd">    rotN : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        North component of rotation</span>
+<span class="sd">        North component of rotation (rotation rate), right-handed, i.e.</span>
+<span class="sd">        positive counter-clockwise if the axis points towards the observer</span>
 <span class="sd">    rotE : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        East component of rotation</span>
+<span class="sd">        East component of rotation (right-handed)</span>
 <span class="sd">    rotZ : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        Vertical component of rotation (right-handed, pointing downwards!)</span>
+<span class="sd">        Vertical component of rotation (right-handed, axis pointing upwards)</span>
 <span class="sd">    window : :obj:`dict`</span>
 <span class="sd">        Window parameters defined as:</span>
 
@@ -799,11 +802,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_plot</span><span class="p">(</span><span class="n">estimator_configuration</span><span class="p">)</span>
         <span class="n">panels</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">"L"</span><span class="p">:</span> <span class="p">(</span>
-                <span class="p">(</span><span class="s2">"phi_l"</span><span class="p">,</span> <span class="s2">"Back-azimuth"</span><span class="p">,</span> <span class="s2">"Degrees"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"phi_l"</span><span class="p">,</span> <span class="s2">"Propagation azimuth"</span><span class="p">,</span> <span class="s2">"Degrees"</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">"c_l"</span><span class="p">,</span> <span class="s2">"Phase velocity"</span><span class="p">,</span> <span class="s2">"m/s"</span><span class="p">),</span>
             <span class="p">),</span>
             <span class="s2">"R"</span><span class="p">:</span> <span class="p">(</span>
-                <span class="p">(</span><span class="s2">"phi_r"</span><span class="p">,</span> <span class="s2">"Back-azimuth"</span><span class="p">,</span> <span class="s2">"Degrees"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"phi_r"</span><span class="p">,</span> <span class="s2">"Propagation azimuth"</span><span class="p">,</span> <span class="s2">"Degrees"</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">"c_r"</span><span class="p">,</span> <span class="s2">"Phase velocity"</span><span class="p">,</span> <span class="s2">"m/s"</span><span class="p">),</span>
                 <span class="p">(</span><span class="s2">"xi"</span><span class="p">,</span> <span class="s2">"Ellipticity angle"</span><span class="p">,</span> <span class="s2">"Degrees"</span><span class="p">),</span>
             <span class="p">),</span>
@@ -880,7 +883,8 @@
 <span class="sd">    E : :obj:`~obspy.core.trace.Trace`</span>
 <span class="sd">     East component seismogram</span>
 <span class="sd">    Z : :obj:`~obspy.core.trace.Trace`</span>
-<span class="sd">        Vertical component seismogram</span>
+<span class="sd">        Vertical component seismogram (positive upwards), see</span>
+<span class="sd">        :ref:`conventions`</span>
 <span class="sd">    window : :obj:`dict`</span>
 <span class="sd">        Window parameters defined as:</span>
 

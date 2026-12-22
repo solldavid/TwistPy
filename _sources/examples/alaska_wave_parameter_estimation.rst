@@ -45,14 +45,16 @@ laser observatory ROMY in Furstenfeldbruck, Germany after the January, 23rd
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-24
+.. GENERATED FROM PYTHON SOURCE LINES 20-26
 
 We start by reading in the 6DOF data and apply some basic pre-processing to
 it using standard ObsPy functionality. To ensure that the amplitudes of all
 six time series are on the same order of magnitude and have the same unit, we
-apply a scaling velocity to the translational components:
+apply a scaling velocity to the translational components. The vertical axis
+points upwards and the rotations are right-handed, as expected by TwistPy
+(see :ref:`conventions`):
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-37
+.. GENERATED FROM PYTHON SOURCE LINES 26-39
 
 .. code-block:: Python
 
@@ -76,7 +78,7 @@ apply a scaling velocity to the translational components:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-43
+.. GENERATED FROM PYTHON SOURCE LINES 40-45
 
 Now we are ready to set up the 6DOF polarization analysis problem. The
 spectral matrices from which the polarization attributes are estimated are
@@ -84,7 +86,7 @@ computed in a time-frequency window. We choose the window to be
 frequency-dependent and extend over 1 period (1/f) in the time direction and
 over 0.01 Hz in the frequency direction:
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
 .. code-block:: Python
 
@@ -98,7 +100,7 @@ over 0.01 Hz in the frequency direction:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-54
+.. GENERATED FROM PYTHON SOURCE LINES 49-56
 
 Now we are ready to set up the 6DOF polarization analysis problem.  We want
 to perform the analysis in the time-frequency domain, so we set up a
@@ -108,7 +110,7 @@ range between 0.01 and 0.15 Hz, where we expect surface waves to dominate. To
 reduce the computational effort, we only compute wave paramters at every 20th
 sample in time and in frequency:
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-68
+.. GENERATED FROM PYTHON SOURCE LINES 56-70
 
 .. code-block:: Python
 
@@ -140,14 +142,14 @@ sample in time and in frequency:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-73
+.. GENERATED FROM PYTHON SOURCE LINES 71-75
 
 Now we set up an EstimatorConfiguration, specifying for which wave types we
 want to estimate wave parameters (in this example only Rayleigh waves), what
 kind of estimator we want to use, and the range of wave parameters that are
 tested.
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-85
+.. GENERATED FROM PYTHON SOURCE LINES 75-87
 
 .. code-block:: Python
 
@@ -170,11 +172,11 @@ tested.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-87
+.. GENERATED FROM PYTHON SOURCE LINES 88-89
 
 Let's start the analysis!
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-90
+.. GENERATED FROM PYTHON SOURCE LINES 89-92
 
 .. code-block:: Python
 
@@ -196,12 +198,12 @@ Let's start the analysis!
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-93
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 Once the wave parameters are computed, we can access them as a dictionary
 obtained from the attribute wave_parameters.
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-96
+.. GENERATED FROM PYTHON SOURCE LINES 95-98
 
 .. code-block:: Python
 
@@ -251,13 +253,13 @@ obtained from the attribute wave_parameters.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-100
+.. GENERATED FROM PYTHON SOURCE LINES 99-102
 
 To directly extract the Rayleigh wave parameters, we can access them in the
 following way (here we extract the Rayleigh wave propagation azimuth). With
 the corresponding time and frequency vectors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-105
+.. GENERATED FROM PYTHON SOURCE LINES 102-107
 
 .. code-block:: Python
 
@@ -273,7 +275,7 @@ the corresponding time and frequency vectors.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-112
+.. GENERATED FROM PYTHON SOURCE LINES 108-114
 
 You can either plot the estimated parameters yourself or make use of the
 implemented plotting routines, where lh_min and lh_max determine the
@@ -282,7 +284,7 @@ method that we used here, this corresponds to a simple likelihood, meaning
 that we only want to plot the results at time-frequency pixels where the
 Rayleigh wave model fits the data with a likelihoood larger than 0.7.
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-116
+.. GENERATED FROM PYTHON SOURCE LINES 114-118
 
 .. code-block:: Python
 
@@ -305,7 +307,7 @@ Rayleigh wave model fits the data with a likelihoood larger than 0.7.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.080 seconds)
+   **Total running time of the script:** (0 minutes 3.113 seconds)
 
 
 .. _sphx_glr_download_examples_alaska_wave_parameter_estimation.py:

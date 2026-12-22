@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -206,6 +206,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -494,17 +495,19 @@ are estimated at each frequency independently.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>traN</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>North component of translation</p>
+<dt><strong>traN</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>North component of translation (ground acceleration), see
+<a class="reference internal" href="../../conventions.html#conventions"><span class="std std-ref">Data conventions</span></a></p>
 </dd>
 <dt><strong>traE</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>East component of translation</p>
 </dd>
-<dt><strong>traZ</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>Vertical component of translation (positive downwards!)</p>
+<dt><strong>traZ</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>Vertical component of translation (positive upwards)</p>
 </dd>
-<dt><strong>rotN</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>North component of rotation</p>
+<dt><strong>rotN</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>North component of rotation (rotation rate), right-handed, i.e.
+positive counter-clockwise if the axis points towards the observer</p>
 </dd>
-<dt><strong>rotE</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>East component of rotation</p>
+<dt><strong>rotE</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>East component of rotation (right-handed)</p>
 </dd>
-<dt><strong>rotZ</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>Vertical component of rotation (right-handed, pointing downwards!)</p>
+<dt><strong>rotZ</strong><span class="classifier"><a class="reference external" href="https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.html#obspy.core.trace.Trace" title="(in ObsPy v1.5.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Trace</span></code></a></span></dt><dd><p>Vertical component of rotation (right-handed, axis pointing upwards)</p>
 </dd>
 <dt><strong>fmin</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Minimum frequency to be considered in the analysis (in Hz)</p>
 </dd>
@@ -544,13 +547,13 @@ with the following keys:</p>
 <div class="line">‘xi’: Rayleigh wave ellipticity angle (degrees)</div>
 </div>
 <div class="line-block">
-<div class="line">‘phi_r’: Rayleigh wave back-azimuth (degrees)</div>
+<div class="line">‘phi_r’: Rayleigh wave propagation azimuth (degrees)</div>
 </div>
 <div class="line-block">
 <div class="line">‘c_r’: Rayleigh wave phase-velocity (m/s)</div>
 </div>
 <div class="line-block">
-<div class="line">‘phi_l’: Love wave back azimuth (degrees)</div>
+<div class="line">‘phi_l’: Love wave propagation azimuth (degrees)</div>
 </div>
 <div class="line-block">
 <div class="line">‘c_l’: Love wave phase velocity (m/s)</div>

@@ -42,7 +42,7 @@ six-component recordings of ambient noise.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-30
+.. GENERATED FROM PYTHON SOURCE LINES 17-32
 
 We start by reading in the data. The data corresponds to a recording of
 2h40min of ambient noise recorded in the city of Munich with a BlueSeis
@@ -56,9 +56,11 @@ polarization analysis, we convert our data to dimensionless units by scaling
 the translational components with a scaling velocity (see other examples on
 6C polarization analysis). After scaling, the translational and rotational
 components should have comparable amplitudes. This makes the analysis more
-stable.
+stable. TwistPy expects a vertical axis that points upwards and right-handed
+rotations (see :ref:`conventions`), such that we need to reverse the sign of
+three of the components in this data set.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-43
+.. GENERATED FROM PYTHON SOURCE LINES 32-47
 
 .. code-block:: Python
 
@@ -73,6 +75,8 @@ stable.
             trace.data -= np.median(
                 trace.data
             )  # Ensure that the rotational components have a median of 0
+        if trace.stats.channel in {"HHZ", "HJN", "HJE"}:
+            trace.data = -trace.data
         trace.taper(0.05)
 
 
@@ -82,7 +86,7 @@ stable.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-49
+.. GENERATED FROM PYTHON SOURCE LINES 48-53
 
 Now we train the machine learning model for the detection of Love and
 Rayleigh waves. We additionally train the model to be able to detect body
@@ -90,7 +94,7 @@ waves because we want to avoid leakage of body waves into our Love and
 Rayleigh wave dispersion curves. We choose a velocity range that is typical
 for the near-surface in the frequency range we are interested in.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-64
+.. GENERATED FROM PYTHON SOURCE LINES 53-68
 
 .. code-block:: Python
 
@@ -120,13 +124,13 @@ for the near-surface in the frequency range we are interested in.
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.9844'!
+    Training successfully completed. Model score on independent test data is '0.9106'!
     Model has been saved as 'twistpy/SVC_models/dispersion_analysis2.pkl'!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-74
+.. GENERATED FROM PYTHON SOURCE LINES 69-78
 
 We now have everything we need to extract dispersion curves from our ambient
 noise data. We specify that the time window for the analysis should stretch
@@ -138,7 +142,7 @@ automatically filtered to various frequency bands in the interval 1 to 20 Hz,
 each frequency band extends over the number of octaves specified by the
 parameter 'octaves'. Here, we choose quarter octave frequency bands.
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-91
+.. GENERATED FROM PYTHON SOURCE LINES 78-95
 
 .. code-block:: Python
 
@@ -189,13 +193,13 @@ parameter 'octaves'. Here, we choose quarter octave frequency bands.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-95
+.. GENERATED FROM PYTHON SOURCE LINES 96-99
 
 After running the analysis, we can save it to disk (e.g.
 da.save('dispersion_analysis.pkl')) or simply plot it using the provided
 plot() method.
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-97
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 .. code-block:: Python
 
@@ -213,11 +217,11 @@ plot() method.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-99
+.. GENERATED FROM PYTHON SOURCE LINES 102-103
 
 To plot the back-azimuth at a specific frequency, use the plot_baz() method:
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-100
+.. GENERATED FROM PYTHON SOURCE LINES 103-104
 
 .. code-block:: Python
 
@@ -237,7 +241,7 @@ To plot the back-azimuth at a specific frequency, use the plot_baz() method:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 46.401 seconds)
+   **Total running time of the script:** (2 minutes 51.986 seconds)
 
 
 .. _sphx_glr_download_examples_dispersion.py:

@@ -20,7 +20,9 @@ from twistpy.polarization import (
 # We start by reading in the 6DOF data and apply some basic pre-processing to
 # it using standard ObsPy functionality. To ensure that the amplitudes of all
 # six time series are on the same order of magnitude and have the same unit, we
-# apply a scaling velocity to the translational components:
+# apply a scaling velocity to the translational components. The vertical axis
+# points upwards and the rotations are right-handed, as expected by TwistPy
+# (see :ref:`conventions`):
 
 data = read("../example_data/ROMY_gulf_of_alaska_teleseism.mseed")
 scaling_velocity = 4500.0

@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../../../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -201,6 +201,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -625,10 +626,9 @@
         <span class="k">for</span> <span class="n">wave_type</span> <span class="ow">in</span> <span class="n">wave_types</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">wave_type</span> <span class="o">==</span> <span class="s2">"Noise"</span><span class="p">:</span>
                 <span class="n">noise</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">@</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">]</span>
-                <span class="n">noise</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                <span class="n">polarization</span> <span class="o">=</span> <span class="n">orient_eigenvectors</span><span class="p">(</span><span class="n">noise</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">])[</span>
-                    <span class="p">:,</span> <span class="p">:,</span> <span class="mi">0</span>
-                <span class="p">]</span>
+                <span class="n">polarization</span> <span class="o">=</span> <span class="n">noise</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
+                    <span class="n">noise</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">polarization</span> <span class="o">=</span> <span class="n">PolarizationModel6C</span><span class="p">(</span>
                     <span class="n">wave_type</span><span class="o">=</span><span class="n">wave_type</span><span class="p">,</span>
@@ -636,6 +636,11 @@
                     <span class="n">free_surface</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">free_surface</span><span class="p">,</span>
                     <span class="o">**</span><span class="n">parameters</span><span class="p">,</span>
                 <span class="p">)</span><span class="o">.</span><span class="n">polarization</span><span class="o">.</span><span class="n">T</span>
+            <span class="c1"># The phase of the polarization vectors needs to be normalized in</span>
+            <span class="c1"># the same way as for the eigenvectors that are classified</span>
+            <span class="n">polarization</span> <span class="o">=</span> <span class="n">orient_eigenvectors</span><span class="p">(</span><span class="n">polarization</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">])[</span>
+                <span class="p">:,</span> <span class="p">:,</span> <span class="mi">0</span>
+            <span class="p">]</span>
             <span class="c1"># Direction of polarization can either be positive or negative</span>
             <span class="n">vectors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">polarization</span><span class="p">)</span>
         <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span>

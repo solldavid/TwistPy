@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -202,6 +202,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -493,7 +494,9 @@ polarization analysis, we convert our data to dimensionless units by scaling
 the translational components with a scaling velocity (see other examples on
 6C polarization analysis). After scaling, the translational and rotational
 components should have comparable amplitudes. This makes the analysis more
-stable.</p>
+stable. TwistPy expects a vertical axis that points upwards and right-handed
+rotations (see <a class="reference internal" href="../conventions.html#conventions"><span class="std std-ref">Data conventions</span></a>), such that we need to reverse the sign of
+three of the components in this data set.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">../example_data/6C_urban_noise.mseed</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">scaling_velocity</span> <span class="o">=</span> <span class="mf">800.0</span><span class="w">
 </span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">trace</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="p">:</span><span class="w">
@@ -504,6 +507,8 @@ stable.</p>
 </span>        <span class="n">trace</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span><span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.median.html#numpy.median" title="numpy.median"><span class="n">np</span><span class="o">.</span><span class="n">median</span></a><span class="p">(</span><span class="w">
 </span>            <span class="n">trace</span><span class="o">.</span><span class="n">data</span><span class="w">
 </span>        <span class="p">)</span>  <span class="c1"># Ensure that the rotational components have a median of 0</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">trace</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">channel</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">HHZ</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">HJN</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">HJE</span><span class="s2">&quot;</span><span class="p">}</span><span class="p">:</span><span class="w">
+</span>        <span class="n">trace</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="o">-</span><span class="n">trace</span><span class="o">.</span><span class="n">data</span><span class="w">
 </span>    <span class="n">trace</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Now we train the machine learning model for the detection of Love and
@@ -529,7 +534,7 @@ for the near-surface in the frequency range we are interested in.</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Generating random polarization models for training!
 
 Training Support Vector Machine!
-Training successfully completed. Model score on independent test data is '0.9844'!
+Training successfully completed. Model score on independent test data is '0.9106'!
 Model has been saved as 'twistpy/SVC_models/dispersion_analysis2.pkl'!
 </pre></div>
 </div>
@@ -587,7 +592,7 @@ plot() method.</p>
 <img src="../_images/sphx_glr_dispersion_001.png" srcset="../_images/sphx_glr_dispersion_001.png" alt="Love, Rayleigh, Rayleigh" class = "sphx-glr-single-img"/><p>To plot the back-azimuth at a specific frequency, use the plot_baz() method:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">da</span><span class="o">.</span><span class="n">plot_baz</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="mf">14.0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_dispersion_002.png" srcset="../_images/sphx_glr_dispersion_002.png" alt="Back-azimuth at   14.14 Hz, Love waves, Rayleigh waves" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 46.401 seconds)</p>
+<img src="../_images/sphx_glr_dispersion_002.png" srcset="../_images/sphx_glr_dispersion_002.png" alt="Back-azimuth at   14.14 Hz, Love waves, Rayleigh waves" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 51.986 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-dispersion-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/4a08ec0e27f3633df1132e78997b4483/dispersion.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">dispersion.ipynb</span></code></a></p>

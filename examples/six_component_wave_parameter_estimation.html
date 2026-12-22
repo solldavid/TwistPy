@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=e645c8fa"></script>
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -202,6 +202,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Instructions:</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Data conventions</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization.html">3-C Polarization analysis and filtering in the time domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="3Cpolarization_timefrequency.html">3-C Polarization analysis and filtering in the time-frequency domain</a></li>
@@ -600,7 +601,8 @@ test seismograms.</p>
 <p>Note that the translational components and the rotational components have
 different units. The PolarizationModel class yields the amplitudes in
 acceleration (m/s/s) for the translational components and in rotation rate
-(rad/s) for the rotational components. Since the rotational signal scales
+(rad/s) for the rotational components (see <a class="reference internal" href="../conventions.html#conventions"><span class="std std-ref">Data conventions</span></a> for the signs
+of all components). Since the rotational signal scales
 with the local wave slowness, it is barely visible in the plot above. For
 polarization analysis, we want to make sure that both the translational and
 the rotational components have the same units and that the amplitudes are
@@ -684,7 +686,7 @@ range [0 90] degrees).</p>
 <img src="../_images/sphx_glr_six_component_wave_parameter_estimation_003.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_003.png" alt="six component wave parameter estimation" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Generating random polarization models for training!
 
 Training Support Vector Machine!
-Training successfully completed. Model score on independent test data is '0.9276'!
+Training successfully completed. Model score on independent test data is '0.8244'!
 Model has been saved as 'twistpy/SVC_models/love_wave.pkl'!
 </pre></div>
 </div>
@@ -729,8 +731,8 @@ eigenvector of the covariance matrix):</p>
 </span><span class="n">analysis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">estimator_configuration</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">dop_clip</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <ul class="sphx-glr-horizontal">
-<li><img src="../_images/sphx_glr_six_component_wave_parameter_estimation_004.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_004.png" alt="Love wave analysis, Back-azimuth, Phase velocity, Degree of polarization" class = "sphx-glr-multi-img"/></li>
-<li><img src="../_images/sphx_glr_six_component_wave_parameter_estimation_005.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_005.png" alt="Rayleigh wave analysis, Back-azimuth, Phase velocity, Ellipticity angle, Degree of polarization" class = "sphx-glr-multi-img"/></li>
+<li><img src="../_images/sphx_glr_six_component_wave_parameter_estimation_004.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_004.png" alt="Love wave analysis, Propagation azimuth, Phase velocity, Degree of polarization" class = "sphx-glr-multi-img"/></li>
+<li><img src="../_images/sphx_glr_six_component_wave_parameter_estimation_005.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_005.png" alt="Rayleigh wave analysis, Propagation azimuth, Phase velocity, Ellipticity angle, Degree of polarization" class = "sphx-glr-multi-img"/></li>
 </ul>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Performing eigen-decomposition of covariance matrices...
 Eigenvectors and eigenvalues have been computed!
@@ -739,7 +741,7 @@ Wave types have been classified!
 Computing wave parameters...
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.409 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.465 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-six-component-wave-parameter-estimation-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/6e4247bcc377be113a3f57b127257da3/six_component_wave_parameter_estimation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">six_component_wave_parameter_estimation.ipynb</span></code></a></p>

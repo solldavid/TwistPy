@@ -35,6 +35,7 @@ Some of the tools available in TwistPy are:
     :caption: Instructions:
 
     installation.rst
+    conventions.rst
     examples/index.rst
     contributing.rst
 

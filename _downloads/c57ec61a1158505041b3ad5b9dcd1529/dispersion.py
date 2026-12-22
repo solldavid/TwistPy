@@ -26,7 +26,9 @@ from twistpy.polarization.machinelearning import SupportVectorMachine
 # the translational components with a scaling velocity (see other examples on
 # 6C polarization analysis). After scaling, the translational and rotational
 # components should have comparable amplitudes. This makes the analysis more
-# stable.
+# stable. TwistPy expects a vertical axis that points upwards and right-handed
+# rotations (see :ref:`conventions`), such that we need to reverse the sign of
+# three of the components in this data set.
 
 data = read("../example_data/6C_urban_noise.mseed")
 scaling_velocity = 800.0
@@ -38,6 +40,8 @@ for i, trace in enumerate(data):
         trace.data -= np.median(
             trace.data
         )  # Ensure that the rotational components have a median of 0
+    if trace.stats.channel in {"HHZ", "HJN", "HJE"}:
+        trace.data = -trace.data
     trace.taper(0.05)
 
 ###############################################################################

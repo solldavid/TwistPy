@@ -1,5 +1,5 @@
-﻿twistpy.tilt.correction.transfer\_function
-==========================================
+﻿transfer\_function
+==================
 
 .. currentmodule:: twistpy.tilt.correction
 

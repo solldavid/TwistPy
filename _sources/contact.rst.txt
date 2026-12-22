@@ -1,18 +1,12 @@
 Contact
 -------
 
-TwistPy is mainly developed and maintained by David Sollberger at ETH Zürich.
+TwistPy is mainly developed and maintained by David Sollberger.
 
 .. note::
 
     David Sollberger
 
-    Sonneggstr. 5
+    Mondaic AG
 
-    NO H49
-
-    8092 Zürich
-
-    Switzerland
-
-    david.sollberger@erdw.ethz.ch
+    david.sollberger@mondaic.com

@@ -1,5 +1,5 @@
-﻿twistpy.polarization.TimeDomainAnalysis3C
-=========================================
+﻿TimeDomainAnalysis3C
+====================
 
 .. currentmodule:: twistpy.polarization
 

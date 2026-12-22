@@ -10,8 +10,8 @@
     .. note::
         :class: sphx-glr-download-link-note
 
-        Click :ref:`here <sphx_glr_download_examples_stransform.py>`
-        to download the full example code
+        :ref:`Go to the end <sphx_glr_download_examples_stransform.py>`
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -21,19 +21,21 @@
 S-transform
 ============
 This example illustrates the use of TwistPy's S-transform functions
-(:func:`twistpy.utils.stransform` and :func:`twistpy.utils.istransform`) to compute a
-time-frequency representation of a signal and perform some filtering on the time-frequency spectrum.
+(:func:`twistpy.utils.stransform` and :func:`twistpy.utils.istransform`) to
+compute a time-frequency representation of a signal and perform some filtering
+on the time-frequency spectrum.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-15
+.. GENERATED FROM PYTHON SOURCE LINES 10-18
 
-.. code-block:: default
+.. code-block:: Python
+
 
     import matplotlib.pyplot as plt
     import numpy as np
     from scipy.fft import irfft
     from scipy.signal.windows import tukey
 
-    from twistpy.utils import stransform, istransform
+    from twistpy.utils import istransform, stransform
 
 
 
@@ -42,13 +44,14 @@ time-frequency representation of a signal and perform some filtering on the time
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-17
+.. GENERATED FROM PYTHON SOURCE LINES 19-21
 
-Here, we generate a simple signal consisting of two superimposed sinusoids at 10 and 30 Hz.
+Here, we generate a simple signal consisting of two superimposed sinusoids at
+10 and 30 Hz.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-32
+.. GENERATED FROM PYTHON SOURCE LINES 21-38
 
-.. code-block:: default
+.. code-block:: Python
 
 
     dt = 0.005  # Sampling interval (s)
@@ -60,7 +63,9 @@ Here, we generate a simple signal consisting of two superimposed sinusoids at 10
     f1 = 10  # Frequency of first sinusoid
     f2 = 30  # Frequency of second sinusoid
 
-    u = np.sin(2 * np.pi * f1 * t) + 3 * np.sin(2 * np.pi * f2 * t)  # Generate signal
+    u = np.sin(2 * np.pi * f1 * t) + 3 * np.sin(
+        2 * np.pi * f2 * t
+    )  # Generate signal
 
     taper = tukey(len(t))  # Taper the signal to avoid edge artifacts
     u *= taper
@@ -72,18 +77,18 @@ Here, we generate a simple signal consisting of two superimposed sinusoids at 10
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-34
+.. GENERATED FROM PYTHON SOURCE LINES 39-40
 
 The S-transform can be obtained with different k-values as:
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-66
+.. GENERATED FROM PYTHON SOURCE LINES 40-72
 
-.. code-block:: default
+.. code-block:: Python
 
 
     u_stran_k1, f = stransform(u, k=1)  # Compute the S-transform with k=1
     u_stran_k3, _ = stransform(u, k=3)  # Compute the S-transform with k=3
-    f_Hz = f / dt  # Convert frequency vector to Hz
+    f_hz = f / dt  # Convert frequency vector to Hz
 
     figure, axes = plt.subplots(3, 1, sharex=True)
     # Plot the time domain signal
@@ -95,17 +100,17 @@ The S-transform can be obtained with different k-values as:
     axes[1].imshow(
         np.abs(u_stran_k1),
         origin="lower",
-        extent=[tmin, tmax, f_Hz[0], f_Hz[-1]],
+        extent=[tmin, tmax, f_hz[0], f_hz[-1]],
         aspect="auto",
     )
     axes[1].set_ylabel("Frequency (Hz)")
     axes[1].set_title("S-transform (k=1)")
 
-    # Plot the magnitude of the S-transform for k=2
+    # Plot the magnitude of the S-transform for k=3
     axes[2].imshow(
         np.abs(u_stran_k3),
         origin="lower",
-        extent=[tmin, tmax, f_Hz[0], f_Hz[-1]],
+        extent=[tmin, tmax, f_hz[0], f_hz[-1]],
         aspect="auto",
     )
     axes[2].set_xlabel("Time (s)")
@@ -123,8 +128,6 @@ The S-transform can be obtained with different k-values as:
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
@@ -132,15 +135,16 @@ The S-transform can be obtained with different k-values as:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-70
+.. GENERATED FROM PYTHON SOURCE LINES 73-77
 
-Note that increasing the value of *k* increases the frequency-resolution. However, this comes at the expense of a
-lower time-resolution. The inverse S-transform after Schimmel and Gallart (2005,
+Note that increasing the value of *k* increases the frequency-resolution.
+However, this comes at the expense of a lower time-resolution. The inverse
+S-transform after Schimmel and Gallart (2005,
 https://doi.org/10.1109/TSP.2005.857065) can now be obtained as:
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-82
+.. GENERATED FROM PYTHON SOURCE LINES 77-89
 
-.. code-block:: default
+.. code-block:: Python
 
 
     u_ist_k1 = istransform(u_stran_k1, f)
@@ -165,25 +169,24 @@ https://doi.org/10.1109/TSP.2005.857065) can now be obtained as:
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
-    Text(44.222222222222214, 0.5, 'Signal amplitude u(t)')
+    Text(43.722222222222214, 0.5, 'Signal amplitude u(t)')
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-87
+.. GENERATED FROM PYTHON SOURCE LINES 90-95
 
-To investigate the effect of time-frequency filtering on the inverse transform,
-we perform some filtering of the time-frequency decomposed
-signal. Here, we try to isolate the 10 Hz signal between 0.4 and 0.6 seconds. We then evaluate the differences between
-the inverse transform after Schimmel and Gallart and the conventional inverse S-transform.
+To investigate the effect of time-frequency filtering on the inverse
+transform, we perform some filtering of the time-frequency decomposed signal.
+Here, we try to isolate the 10 Hz signal between 0.4 and 0.6 seconds. We then
+evaluate the differences between the inverse transform after Schimmel and
+Gallart and the conventional inverse S-transform.
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-133
+.. GENERATED FROM PYTHON SOURCE LINES 95-141
 
-.. code-block:: default
+.. code-block:: Python
 
 
     filter_mask_time = np.asarray(
@@ -195,7 +198,7 @@ the inverse transform after Schimmel and Gallart and the conventional inverse S-
 
     filter_mask_index = [
         (filter_mask_time / dt).astype("int"),
-        (filter_mask_frequency / (f_Hz[1] - f_Hz[0])).astype("int"),
+        (filter_mask_frequency / (f_hz[1] - f_hz[0])).astype("int"),
     ]
     filter_mask = np.zeros_like(u_stran_k1)
     filter_mask[
@@ -214,7 +217,7 @@ the inverse transform after Schimmel and Gallart and the conventional inverse S-
     axes2[0].imshow(
         np.abs(u_stran_k1 * filter_mask),
         origin="lower",
-        extent=[tmin, tmax, f_Hz[0], f_Hz[-1]],
+        extent=[tmin, tmax, f_hz[0], f_hz[-1]],
         aspect="auto",
     )
     axes2[0].set_ylabel("Frequency (Hz)")
@@ -243,41 +246,42 @@ the inverse transform after Schimmel and Gallart and the conventional inverse S-
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-141
+.. GENERATED FROM PYTHON SOURCE LINES 142-152
 
-Note that the inverse transform after Schimmel & Gallart provides a better time-localization of the filtered signal
-compared to the conventional inverse. However, it has to be noted that this inverse transform is only an approximation
-to the true inverse (the level of approximation is described in Simon, C., Ventosa, S., Schimmel, M., Heldring, A.,
-Dañobeitia, J. J., Gallart, J., & Mànuel, A. 2007. **The S-transform and its inverses: Side effects of discretizing
-and filtering**. *IEEE Transactions on Signal Processing*, **55** (10), 4928–4937.
-https://doi.org/10.1109/TSP.2007.897893). For filtering purposes, the inverse transform after Schimmel et al. is
-usually still the better choice.
+Note that the inverse transform after Schimmel & Gallart provides a better
+time-localization of the filtered signal compared to the conventional
+inverse. However, it has to be noted that this inverse transform is only an
+approximation to the true inverse (the level of approximation is described in
+Simon, C., Ventosa, S., Schimmel, M., Heldring, A., Dañobeitia, J. J.,
+Gallart, J., & Mànuel, A. 2007. **The S-transform and its inverses: Side
+effects of discretizing and filtering**. *IEEE Transactions on Signal
+Processing*, **55** (10), 4928-4937.
+https://doi.org/10.1109/TSP.2007.897893). For filtering purposes, the inverse
+transform after Schimmel et al. is usually still the better choice.
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  0.450 seconds)
+   **Total running time of the script:** (0 minutes 0.232 seconds)
 
 
 .. _sphx_glr_download_examples_stransform.py:
 
+.. only:: html
 
-.. only :: html
+  .. container:: sphx-glr-footer sphx-glr-footer-example
 
- .. container:: sphx-glr-footer
-    :class: sphx-glr-footer-example
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
+      :download:`Download Jupyter notebook: stransform.ipynb <stransform.ipynb>`
 
+    .. container:: sphx-glr-download sphx-glr-download-python
 
-  .. container:: sphx-glr-download sphx-glr-download-python
+      :download:`Download Python source code: stransform.py <stransform.py>`
 
-     :download:`Download Python source code: stransform.py <stransform.py>`
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-
-
-  .. container:: sphx-glr-download sphx-glr-download-jupyter
-
-     :download:`Download Jupyter notebook: stransform.ipynb <stransform.ipynb>`
+      :download:`Download zipped: stransform.zip <stransform.zip>`
 
 
 .. only:: html

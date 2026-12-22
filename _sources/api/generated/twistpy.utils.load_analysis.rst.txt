@@ -1,5 +1,5 @@
-﻿twistpy.utils.load\_analysis
-============================
+﻿load\_analysis
+==============
 
 .. currentmodule:: twistpy.utils
 

@@ -1,0 +1,243 @@
+/* Colors: teal as the only accent, based on the colors of the logo */
+html[data-theme="light"] {
+  --pst-color-primary: #0b6b78;
+  --pst-color-primary-bg: #dcf0f2;
+  --pst-color-primary-highlight: #084f59;
+  --pst-color-secondary: #a8501b;
+  --pst-color-link: #0b6b78;
+  --pst-color-link-hover: #084f59;
+  --pst-color-inline-code: #084f59;
+  --pst-color-text-base: #1d2b30;
+  --pst-color-text-muted: #51636a;
+  --tp-hero-background: #eef6f7;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #5cc4d0;
+  --pst-color-primary-bg: #123c43;
+  --pst-color-primary-highlight: #93dbe3;
+  --pst-color-secondary: #eba375;
+  --pst-color-link: #5cc4d0;
+  --pst-color-link-hover: #93dbe3;
+  --pst-color-inline-code: #93dbe3;
+  --tp-hero-background: #16262b;
+}
+
+/* Typography */
+.bd-article h1,
+.bd-article h2,
+.bd-article h3 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.bd-article h1 {
+  font-size: 2.25rem;
+}
+
+.bd-article h2 {
+  font-size: 1.6rem;
+}
+
+.bd-article h3 {
+  font-size: 1.25rem;
+}
+
+.navbar-brand .logo__title {
+  font-family: var(--pst-font-family-monospace);
+  font-weight: 600;
+}
+
+.highlight pre,
+.sphx-glr-script-out .highlight pre {
+  border-radius: 0.5rem;
+}
+
+/* Landing page: the title, the introduction, and the logo share one panel */
+@media (min-width: 960px) {
+  .bd-main .bd-content .bd-article-container:has(.tp-hero) {
+    max-width: 76rem;
+  }
+}
+
+section:has(> .tp-hero) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+}
+
+section:has(> .tp-hero)::before {
+  background: var(--tp-hero-background);
+  border-radius: 1rem;
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+}
+
+section:has(> .tp-hero) > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+section:has(> .tp-hero) > h1 {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.1rem);
+  grid-column: 1;
+  grid-row: 1;
+  line-height: 1.12;
+  margin: 0;
+  padding: 3.25rem 1rem 0 3rem;
+}
+
+section > div.docutils.container.tp-hero {
+  font-size: 1.15rem;
+  grid-column: 1;
+  grid-row: 2;
+  line-height: 1.6;
+  margin: 0;
+  max-width: none;
+  padding: 1.25rem 1rem 3rem 3rem;
+}
+
+.tp-hero p {
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+.tp-hero p:first-child {
+  display: block;
+  margin-bottom: 1.5rem;
+  max-width: 38rem;
+}
+
+.tp-hero .tp-button {
+  border-radius: 0.5rem;
+  font-weight: 600;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.6rem 1.3rem;
+}
+
+section:has(> .tp-hero) > img.tp-hero-logo {
+  align-self: center;
+  background: none !important;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 0 2.5rem 0 0;
+  width: 100%;
+}
+
+section:has(> .tp-hero) > h2,
+section:has(> .tp-hero) > .rubric {
+  font-size: 1.6rem;
+  margin: 3rem 0 1.25rem;
+}
+
+/* Align the cards with the panel */
+section:has(> .tp-hero) > .sd-container-fluid {
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  section:has(> .tp-hero) > h1,
+  section > div.docutils.container.tp-hero {
+    grid-column: 1 / -1;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  section:has(> .tp-hero) > h1 {
+    padding-top: 2rem;
+  }
+
+  section > div.docutils.container.tp-hero {
+    padding-bottom: 1.5rem;
+  }
+
+  section:has(> .tp-hero) > img.tp-hero-logo {
+    display: none;
+  }
+}
+
+/* Cards of the landing page and of the gallery */
+.tp-cards .sd-card,
+.sphx-glr-thumbcontainer {
+  border: 1px solid var(--pst-color-border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.tp-cards .sd-card:hover,
+.tp-cards .sd-card:focus-within,
+.sphx-glr-thumbcontainer:hover {
+  border-color: var(--pst-color-primary) !important;
+  transform: none !important;
+}
+
+.tp-cards .sd-card-img-top {
+  aspect-ratio: 16 / 10;
+  background: #fff !important;
+  border-radius: 0;
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+/* Only show a detail of figures with many panels */
+.tp-cards .sd-card-img-top.tp-crop {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.tp-cards .sd-card-title {
+  font-size: 1.05rem;
+}
+
+.tp-cards .sd-card-text {
+  color: var(--pst-color-text-muted);
+  font-size: 0.95rem;
+}
+
+.sphx-glr-thumbnails {
+  gap: 1.25rem !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)) !important;
+}
+
+.sphx-glr-thumbcontainer {
+  background: var(--pst-color-background) !important;
+  margin: 0 !important;
+  padding: 0 0 0.75rem !important;
+  width: auto !important;
+}
+
+.sphx-glr-thumbcontainer img {
+  aspect-ratio: 16 / 10;
+  background: #fff !important;
+  border-radius: 0;
+  max-height: none !important;
+  max-width: none !important;
+  object-fit: contain;
+  padding: 0.5rem;
+  width: 100% !important;
+}
+
+.sphx-glr-thumbcontainer .sphx-glr-thumbnail-title {
+  align-self: stretch;
+  padding: 0.75rem 1rem 0;
+  text-align: left;
+}
+
+/* Output of the tutorials */
+html[data-theme] .sphx-glr-script-out .highlight pre {
+  background-color: transparent;
+  border: 1px solid var(--pst-color-border);
+  border-left: 3px solid var(--pst-color-primary);
+  color: var(--pst-color-text-base);
+}
+
+/* Wrap long names of classes and functions */
+.bd-sidebar-secondary a,
+.bd-sidebar-secondary a code,
+.bd-sidebar-secondary a .pre {
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+}

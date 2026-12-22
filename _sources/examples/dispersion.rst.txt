@@ -10,8 +10,8 @@
     .. note::
         :class: sphx-glr-download-link-note
 
-        Click :ref:`here <sphx_glr_download_examples_dispersion.py>`
-        to download the full example code
+        :ref:`Go to the end <sphx_glr_download_examples_dispersion.py>`
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -20,12 +20,13 @@
 
 Six-component dispersion analysis
 =================================
-In this tutorial, you will learn how to extract dispersion curves and frequency-dependent Rayleigh wave ellipticity
-angles from single-station six-component recordings of ambient noise.
+In this tutorial, you will learn how to extract dispersion curves and
+frequency-dependent Rayleigh wave ellipticity angles from single-station
+six-component recordings of ambient noise.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-14
+.. GENERATED FROM PYTHON SOURCE LINES 9-16
 
-.. code-block:: default
+.. code-block:: Python
 
 
     import numpy as np
@@ -41,20 +42,27 @@ angles from single-station six-component recordings of ambient noise.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-23
+.. GENERATED FROM PYTHON SOURCE LINES 17-32
 
-We start by reading in the data. The data corresponds to a recording of 2h40min of ambient noise recorded in the city
-of Munich with a BlueSeis rotational seismometer and a co-located seismometer. Both sensors were mounted on the same
-concrete base plate. With TwistPy, dispersion curves are estimated by 6C polarization analysis. First, Rayleigh waves
-and Love waves are detected using a machine learning algorithm. In time windows, where a Love or Rayleigh wave is
-detected, the phase velocity and ellipticity is estimated from the first eigenvector of the data covariance matrix.
-For polarization analysis, we convert our data to dimensionless units by scaling the translational components with a
-scaling velocity (see other examples on 6C polarization analysis). After scaling, the translational and rotational
-components should have comparable amplitudes. This makes the analysis more stable.
+We start by reading in the data. The data corresponds to a recording of
+2h40min of ambient noise recorded in the city of Munich with a BlueSeis
+rotational seismometer and a co-located seismometer. Both sensors were
+mounted on the same concrete base plate. With TwistPy, dispersion curves are
+estimated by 6C polarization analysis. First, Rayleigh waves and Love waves
+are detected using a machine learning algorithm. In time windows, where a
+Love or Rayleigh wave is detected, the phase velocity and ellipticity is
+estimated from the first eigenvector of the data covariance matrix. For
+polarization analysis, we convert our data to dimensionless units by scaling
+the translational components with a scaling velocity (see other examples on
+6C polarization analysis). After scaling, the translational and rotational
+components should have comparable amplitudes. This makes the analysis more
+stable. TwistPy expects a vertical axis that points upwards and right-handed
+rotations (see :ref:`conventions`), such that we need to reverse the sign of
+three of the components in this data set.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-36
+.. GENERATED FROM PYTHON SOURCE LINES 32-47
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data = read("../example_data/6C_urban_noise.mseed")
@@ -67,6 +75,8 @@ components should have comparable amplitudes. This makes the analysis more stabl
             trace.data -= np.median(
                 trace.data
             )  # Ensure that the rotational components have a median of 0
+        if trace.stats.channel in {"HHZ", "HJN", "HJE"}:
+            trace.data = -trace.data
         trace.taper(0.05)
 
 
@@ -76,16 +86,17 @@ components should have comparable amplitudes. This makes the analysis more stabl
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-41
+.. GENERATED FROM PYTHON SOURCE LINES 48-53
 
-Now we train the machine learning model for the detection of Love and Rayleigh waves. We additionally train the model
-to be able to detect body waves because we want to avoid leakage of body waves into our Love and Rayleigh wave
-dispersion curves. We choose a velocity range that is typical for the near-surface in the frequency range we are
-interested in.
+Now we train the machine learning model for the detection of Love and
+Rayleigh waves. We additionally train the model to be able to detect body
+waves because we want to avoid leakage of body waves into our Love and
+Rayleigh wave dispersion curves. We choose a velocity range that is typical
+for the near-surface in the frequency range we are interested in.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-55
+.. GENERATED FROM PYTHON SOURCE LINES 53-68
 
-.. code-block:: default
+.. code-block:: Python
 
     svm = SupportVectorMachine(name="dispersion_analysis2")
     svm.train(
@@ -99,46 +110,41 @@ interested in.
         xi=(-90, 90),
         theta=(0, 80),
         C=100,
+        plot_confusion_matrix=False,
     )
 
 
 
 
-.. image-sg:: /examples/images/sphx_glr_dispersion_001.png
-   :alt: dispersion
-   :srcset: /examples/images/sphx_glr_dispersion_001.png
-   :class: sphx-glr-single-img
-
 
 .. rst-class:: sphx-glr-script-out
-
- Out:
 
  .. code-block:: none
 
     Generating random polarization models for training! 
 
-    /Users/Dave/PycharmProjects/TwistPy/twistpy/polarization/model.py:217: RuntimeWarning: invalid value encountered in reciprocal
-      * (
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.9968'!
-    Model has been saved as '/Users/Dave/PycharmProjects/TwistPy/twistpy/SVC_models/dispersion_analysis2.pkl'!'
+    Training successfully completed. Model score on independent test data is '0.9196'!
+    Model has been saved as 'twistpy/SVC_models/dispersion_analysis2.pkl'!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-62
+.. GENERATED FROM PYTHON SOURCE LINES 69-78
 
-We now have everything we need to extract dispersion curves from our ambient noise data. We specify that the time
-window for the analysis should stretch over 2 dominant periods at each frequency of interest. Additionally, we specify
-that neighbouring windows should overlap by half the window width in this case ('overlap': 0.5). We want to extract
-Love and Rayleigh wave dispersion curves in the frequency range between 1 and 20 Hz. The data is automatically
-filtered to various frequency bands in the interval 1 to 20 Hz, each frequency band extends over the number of octaves
-specified by the parameter 'octaves'. Here, we choose quarter octave frequency bands.
+We now have everything we need to extract dispersion curves from our ambient
+noise data. We specify that the time window for the analysis should stretch
+over 3 dominant periods at each frequency of interest. Additionally, we
+specify that neighbouring windows should overlap by half the window width in
+this case ('overlap': 0.5). We want to extract Love and Rayleigh wave
+dispersion curves in the frequency range between 1 and 20 Hz. The data is
+automatically filtered to various frequency bands in the interval 1 to 20 Hz,
+each frequency band extends over the number of octaves specified by the
+parameter 'octaves'. Here, we choose quarter octave frequency bands.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-79
+.. GENERATED FROM PYTHON SOURCE LINES 78-95
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"number_of_periods": 3, "overlap": 0.5}
@@ -162,8 +168,6 @@ specified by the parameter 'octaves'. Here, we choose quarter octave frequency b
 
 
 .. rst-class:: sphx-glr-script-out
-
- Out:
 
  .. code-block:: none
 
@@ -189,44 +193,45 @@ specified by the parameter 'octaves'. Here, we choose quarter octave frequency b
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+.. GENERATED FROM PYTHON SOURCE LINES 96-99
 
-After running the analysis, we can save it to disk (e.g. da.save('dispersion_analysis.pkl')) or simply plot it using
-the provided plot() method.
+After running the analysis, we can save it to disk (e.g.
+da.save('dispersion_analysis.pkl')) or simply plot it using the provided
+plot() method.
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-84
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
-.. code-block:: default
+.. code-block:: Python
 
     da.plot()
 
 
 
 
-.. image-sg:: /examples/images/sphx_glr_dispersion_002.png
+.. image-sg:: /examples/images/sphx_glr_dispersion_001.png
    :alt: Love, Rayleigh, Rayleigh
-   :srcset: /examples/images/sphx_glr_dispersion_002.png
+   :srcset: /examples/images/sphx_glr_dispersion_001.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-86
+.. GENERATED FROM PYTHON SOURCE LINES 102-103
 
 To plot the back-azimuth at a specific frequency, use the plot_baz() method:
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-87
+.. GENERATED FROM PYTHON SOURCE LINES 103-104
 
-.. code-block:: default
+.. code-block:: Python
 
     da.plot_baz(freq=14.0)
 
 
 
-.. image-sg:: /examples/images/sphx_glr_dispersion_003.png
+.. image-sg:: /examples/images/sphx_glr_dispersion_002.png
    :alt: Back-azimuth at   14.14 Hz, Love waves, Rayleigh waves
-   :srcset: /examples/images/sphx_glr_dispersion_003.png
+   :srcset: /examples/images/sphx_glr_dispersion_002.png
    :class: sphx-glr-single-img
 
 
@@ -236,28 +241,26 @@ To plot the back-azimuth at a specific frequency, use the plot_baz() method:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 6 minutes  18.972 seconds)
+   **Total running time of the script:** (3 minutes 55.440 seconds)
 
 
 .. _sphx_glr_download_examples_dispersion.py:
 
+.. only:: html
 
-.. only :: html
+  .. container:: sphx-glr-footer sphx-glr-footer-example
 
- .. container:: sphx-glr-footer
-    :class: sphx-glr-footer-example
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
+      :download:`Download Jupyter notebook: dispersion.ipynb <dispersion.ipynb>`
 
+    .. container:: sphx-glr-download sphx-glr-download-python
 
-  .. container:: sphx-glr-download sphx-glr-download-python
+      :download:`Download Python source code: dispersion.py <dispersion.py>`
 
-     :download:`Download Python source code: dispersion.py <dispersion.py>`
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-
-
-  .. container:: sphx-glr-download sphx-glr-download-jupyter
-
-     :download:`Download Jupyter notebook: dispersion.ipynb <dispersion.ipynb>`
+      :download:`Download zipped: dispersion.zip <dispersion.zip>`
 
 
 .. only:: html

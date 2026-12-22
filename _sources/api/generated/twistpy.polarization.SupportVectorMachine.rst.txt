@@ -1,5 +1,5 @@
-﻿twistpy.polarization.SupportVectorMachine
-=========================================
+﻿SupportVectorMachine
+====================
 
 .. currentmodule:: twistpy.polarization
 

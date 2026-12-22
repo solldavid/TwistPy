@@ -10,12 +10,13 @@
     .. note::
         :class: sphx-glr-download-link-note
 
-        Click :ref:`here <sphx_glr_download_examples_tilt.py>`
-        to download the full example code
+        :ref:`Go to the end <sphx_glr_download_examples_tilt.py>`
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
 .. _sphx_glr_examples_tilt.py:
+
 
 Tilt correction
 ===============
@@ -24,39 +25,47 @@ This script implements a simple example for dynamic tilt correction. It
 reproduces the tilt table experiment from Bernauer et al (2020) based on the
 method by Crawford and Webb (2000).
 
-The example demonstrates the different correction variants provided by :func:`twistpy.tilt.correction.remove_tilt`.
+The example demonstrates the different correction variants provided by
+:func:`twistpy.tilt.correction.remove_tilt`.
 
-The example data required by this script is included in the TwistPy example_data
-collection.
+The example data required by this script is included in the TwistPy
+example_data collection.
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-37
+.. GENERATED FROM PYTHON SOURCE LINES 16-48
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    import os
+    from typing import TYPE_CHECKING
 
     import numpy as np
     from matplotlib import pyplot as plt
     from matplotlib import rc
-    from matplotlib.transforms import Bbox, TransformedBbox, blended_transform_factory
+    from matplotlib.transforms import (
+        Bbox,
+        TransformedBbox,
+        blended_transform_factory,
+    )
     from mpl_toolkits.axes_grid1.inset_locator import (
-        BboxPatch,
         BboxConnector,
         BboxConnectorPatch,
+        BboxPatch,
     )
     from obspy import Stream, Trace
 
     from twistpy.tilt.correction import remove_tilt
     from twistpy.tilt.util import (
-        get_data,
-        trigger,
+        calc_height_of_mass,
         calc_residual_disp,
         get_angle,
+        get_data,
         theo_resid_disp,
-        calc_height_of_mass,
+        trigger,
     )
 
+    if TYPE_CHECKING:
+        from matplotlib.axes import Axes
+        from matplotlib.transforms import BboxBase
 
 
 
@@ -64,14 +73,15 @@ collection.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-40
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
 
 This script implements a simple example for dynamic tilt correction. It
-reproduces the # tilt table experiment from Bernauer et al. 2020 (SRL).
+reproduces the tilt table experiment from Bernauer et al. 2020 (SRL).
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-44
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data_dir = "../example_data/tilt_correction"
@@ -84,25 +94,25 @@ reproduces the # tilt table experiment from Bernauer et al. 2020 (SRL).
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-46
+.. GENERATED FROM PYTHON SOURCE LINES 56-57
 
 This method is needed for the matplotlib zoom effect
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-73
+.. GENERATED FROM PYTHON SOURCE LINES 57-90
 
-.. code-block:: default
+.. code-block:: Python
 
 
 
     def connect_bbox(
-        bbox1, bbox2, loc1a, loc2a, loc1b, loc2b, prop_lines, prop_patches=None
-    ):
-        if prop_patches is None:
-            prop_patches = {
-                **prop_lines,
-                "alpha": prop_lines.get("alpha", 1) * 0.0,
-            }
-
+        bbox1: BboxBase,
+        bbox2: BboxBase,
+        corners: tuple[tuple[int, int], tuple[int, int]],
+        prop_lines: dict,
+        prop_patches: dict,
+    ) -> tuple:
+        """Connect two corners of *bbox1* with two corners of *bbox2*."""
+        (loc1a, loc1b), (loc2a, loc2b) = corners
         c1 = BboxConnector(bbox1, bbox2, loc1=loc1a, loc2=loc2a, **prop_lines)
         c1.set_clip_on(False)
         c2 = BboxConnector(bbox1, bbox2, loc1=loc1b, loc2=loc2b, **prop_lines)
@@ -112,7 +122,13 @@ This method is needed for the matplotlib zoom effect
         bbox_patch2 = BboxPatch(bbox2, **prop_patches)
 
         p = BboxConnectorPatch(
-            bbox1, bbox2, loc1a=loc1a, loc2a=loc2a, loc1b=loc1b, loc2b=loc2b, **prop_patches
+            bbox1,
+            bbox2,
+            loc1a=loc1a,
+            loc2a=loc2a,
+            loc1b=loc1b,
+            loc2b=loc2b,
+            **prop_patches,
         )
         p.set_clip_on(False)
 
@@ -126,20 +142,23 @@ This method is needed for the matplotlib zoom effect
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-75
+.. GENERATED FROM PYTHON SOURCE LINES 91-92
 
 This method is needed for the matplotlib zoom effect
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-123
+.. GENERATED FROM PYTHON SOURCE LINES 92-139
 
-.. code-block:: default
+.. code-block:: Python
 
 
 
-    def zoom_effect01(ax1, ax2, xmin, xmax, **kwargs):
-        """
-        Connect *ax1* and *ax2*. The *xmin*-to-*xmax* range in both axes will
-        be marked.
+    def zoom_effect01(
+        ax1: Axes, ax2: Axes, xmin: float, xmax: float, **kwargs: object
+    ) -> tuple:
+        """Connect *ax1* and *ax2*.
+
+        The *xmin*-to-*xmax* range in both axes will be marked.
+
         Parameters
         ----------
         ax1
@@ -151,7 +170,6 @@ This method is needed for the matplotlib zoom effect
         **kwargs
             Arguments passed to the patch constructor.
         """
-
         trans1 = blended_transform_factory(ax1.transData, ax1.transAxes)
         trans2 = blended_transform_factory(ax2.transData, ax2.transAxes)
 
@@ -165,10 +183,7 @@ This method is needed for the matplotlib zoom effect
         c1, c2, bbox_patch1, bbox_patch2, p = connect_bbox(
             mybbox1,
             mybbox2,
-            loc1a=3,
-            loc2a=2,
-            loc1b=4,
-            loc2b=1,
+            corners=((3, 4), (2, 1)),
             prop_lines=kwargs,
             prop_patches=prop_patches,
         )
@@ -189,24 +204,22 @@ This method is needed for the matplotlib zoom effect
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-125
+.. GENERATED FROM PYTHON SOURCE LINES 140-141
 
 This method is needed for the matplotlib zoom effect
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-163
+.. GENERATED FROM PYTHON SOURCE LINES 141-174
 
-.. code-block:: default
+.. code-block:: Python
 
 
 
-    def zoom_effect02(ax1, ax2, **kwargs):
-        """
-        ax1 : the main axes
-        ax1 : the zoomed axes
+    def zoom_effect02(ax1: Axes, ax2: Axes, **kwargs: object) -> tuple:
+        """Connect the main axes *ax1* and the zoomed axes *ax2*.
+
         Similar to zoom_effect01.  The xmin & xmax will be taken from the
         ax1.viewLim.
         """
-
         tt = ax1.transScale + (ax1.transLimits + ax2.transAxes)
         trans = blended_transform_factory(ax2.transData, tt)
 
@@ -218,10 +231,7 @@ This method is needed for the matplotlib zoom effect
         c1, c2, bbox_patch1, bbox_patch2, p = connect_bbox(
             mybbox1,
             mybbox2,
-            loc1a=2,
-            loc2a=3,
-            loc1b=1,
-            loc2b=4,
+            corners=((2, 1), (3, 4)),
             prop_lines=kwargs,
             prop_patches=prop_patches,
         )
@@ -242,37 +252,39 @@ This method is needed for the matplotlib zoom effect
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 164-169
+.. GENERATED FROM PYTHON SOURCE LINES 175-182
 
-TEST     - tilt table -        #
-         - high gain, 1/6 -    #
-         - 166.7mum -          #
-         - 21 steps -          #
+Test on the tilt table:
+
+- high gain, 1/6
+- 166.7 mum
+- 21 steps
+
 Get raw data from
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-174
+.. GENERATED FROM PYTHON SOURCE LINES 182-187
 
-.. code-block:: default
-
-
-
-    stream1 = os.path.join(data_dir, "XX.TC120..HH*.D.2018.343")
-    stream2 = os.path.join(data_dir, "XX.BS1..HJ*.D.2018.343")
+.. code-block:: Python
 
 
+
+    stream1 = f"{data_dir}/XX.TC120..HH*.D.2018.343"
+    stream2 = f"{data_dir}/XX.BS1..HJ*.D.2018.343"
 
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-176
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 188-189
 
 at the time
 
-.. GENERATED FROM PYTHON SOURCE LINES 176-179
+.. GENERATED FROM PYTHON SOURCE LINES 189-192
 
-.. code-block:: default
+.. code-block:: Python
 
 
     utctime = "2018-12-09T19:48:48.6"
@@ -284,13 +296,13 @@ at the time
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 180-181
+.. GENERATED FROM PYTHON SOURCE LINES 193-194
 
 how many seconds of data do you want to read in?
 
-.. GENERATED FROM PYTHON SOURCE LINES 181-184
+.. GENERATED FROM PYTHON SOURCE LINES 194-197
 
-.. code-block:: default
+.. code-block:: Python
 
 
     duration = 120
@@ -302,13 +314,13 @@ how many seconds of data do you want to read in?
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-186
+.. GENERATED FROM PYTHON SOURCE LINES 198-199
 
 Define the seismometer and rotational sensor stream identifiers
 
-.. GENERATED FROM PYTHON SOURCE LINES 186-190
+.. GENERATED FROM PYTHON SOURCE LINES 199-203
 
-.. code-block:: default
+.. code-block:: Python
 
 
     correct_channel = "HH*"
@@ -321,13 +333,13 @@ Define the seismometer and rotational sensor stream identifiers
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 191-192
+.. GENERATED FROM PYTHON SOURCE LINES 204-205
 
 Set some trigger parameters and start to search for steps from second
 
-.. GENERATED FROM PYTHON SOURCE LINES 192-197
+.. GENERATED FROM PYTHON SOURCE LINES 205-210
 
-.. code-block:: default
+.. code-block:: Python
 
 
     S = 18.0
@@ -341,13 +353,13 @@ Set some trigger parameters and start to search for steps from second
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-199
+.. GENERATED FROM PYTHON SOURCE LINES 211-212
 
 correct the trigger onset by a constant offset, which was determined visually
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-203
+.. GENERATED FROM PYTHON SOURCE LINES 212-216
 
-.. code-block:: default
+.. code-block:: Python
 
 
     c_on = -0.075
@@ -360,13 +372,13 @@ correct the trigger onset by a constant offset, which was determined visually
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 204-205
+.. GENERATED FROM PYTHON SOURCE LINES 217-218
 
 define the zoom windows for the plots
 
-.. GENERATED FROM PYTHON SOURCE LINES 205-211
+.. GENERATED FROM PYTHON SOURCE LINES 218-224
 
-.. code-block:: default
+.. code-block:: Python
 
 
     zoom00 = 0.0
@@ -381,17 +393,17 @@ define the zoom windows for the plots
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 212-214
+.. GENERATED FROM PYTHON SOURCE LINES 225-227
 
 Geometrical parameters of the experiment
 horizontal distance of center of seismometer to axis of rotation in m
 
-.. GENERATED FROM PYTHON SOURCE LINES 214-219
+.. GENERATED FROM PYTHON SOURCE LINES 227-232
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    l = 0.32  # noqa
+    distance = 0.32
     # vertical distance of bottom of seismometer to axis of rotation in m
     dh = 0.047
 
@@ -402,13 +414,13 @@ horizontal distance of center of seismometer to axis of rotation in m
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 220-221
+.. GENERATED FROM PYTHON SOURCE LINES 233-234
 
 define the source stream (ss) and the receiver stream (sr) channels
 
-.. GENERATED FROM PYTHON SOURCE LINES 221-225
+.. GENERATED FROM PYTHON SOURCE LINES 234-238
 
-.. code-block:: default
+.. code-block:: Python
 
 
     ch_sr = "HHN"
@@ -421,13 +433,13 @@ define the source stream (ss) and the receiver stream (sr) channels
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 226-227
+.. GENERATED FROM PYTHON SOURCE LINES 239-240
 
 get the data
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-240
+.. GENERATED FROM PYTHON SOURCE LINES 240-253
 
-.. code-block:: default
+.. code-block:: Python
 
 
     vel_orig, rr_orig = get_data(
@@ -437,7 +449,7 @@ get the data
         duration,
         correct_channel,
         input_channel,
-        os.path.join(data_dir, "station.xml"),
+        f"{data_dir}/station.xml",
         ch_sr,
         ch_ss,
     )
@@ -446,37 +458,48 @@ get the data
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+      return func(*args, **kwargs)
+    obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+      return func(*args, **kwargs)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 241-249
+
+.. GENERATED FROM PYTHON SOURCE LINES 254-263
 
 make four independent streams containing tilt contaminated acceleration
 recordings:
-(1) the original tilt contaminated stream for later comparisons
-(2) the stream that will be treated with the frequency domain (CaW)
-correction
-(3) the stream that will be treated with the frequency domain (coh)
-correction
-(4) the stream that will be treated with the time domain correction
 
-.. GENERATED FROM PYTHON SOURCE LINES 249-263
+1. the original tilt contaminated stream for later comparisons
+2. the stream that will be treated with the frequency domain (CaW)
+   correction
+3. the stream that will be treated with the frequency domain (coh)
+   correction
+4. the stream that will be treated with the time domain correction
 
-.. code-block:: default
+.. GENERATED FROM PYTHON SOURCE LINES 263-278
+
+.. code-block:: Python
 
 
     sr = vel_orig.copy()
     sr.filter("bandpass", freqmin=0.03, freqmax=10, corners=8, zerophase=True)
 
     acc_orig = sr.copy()
-    acc_orig.differentiate()  # original acc recording (reciever)
+    acc_orig.differentiate()  # original acc recording (receiver)
 
     rf1 = sr.copy()
     rf2 = sr.copy()
     rt = sr.copy()
-    rf1.differentiate()  # reciever for freq-domain (coh) analysis (acc recording)
-    rf2.differentiate()  # reciever for freq-domain (plain) analysis (acc recording)  # noqa
-    rt.differentiate()  # reciever for time-domain analysis (acc recording)
+    rf1.differentiate()  # receiver for freq-domain (coh) analysis (acc recording)
+    # receiver for freq-domain (plain) analysis (acc recording)
+    rf2.differentiate()
+    rt.differentiate()  # receiver for time-domain analysis (acc recording)
 
 
 
@@ -484,24 +507,23 @@ correction
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x7fe908220690>
+    <obspy.core.stream.Stream object at 0x1190bead0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-267
+.. GENERATED FROM PYTHON SOURCE LINES 279-283
 
 make two independent streams containing the tilt angle recording
-(1) original tilt angle recording for later comparisons
-(2) tilt angle recording as the source for the corrections
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-277
+1. original tilt angle recording for later comparisons
+2. tilt angle recording as the source for the corrections
 
-.. code-block:: default
+.. GENERATED FROM PYTHON SOURCE LINES 283-293
+
+.. code-block:: Python
 
 
     ss = rr_orig.copy()
@@ -519,25 +541,23 @@ make two independent streams containing the tilt angle recording
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x7fe968a64d50>
+    <obspy.core.stream.Stream object at 0x1190e8be0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 278-282
+.. GENERATED FROM PYTHON SOURCE LINES 294-298
 
 In this example, we are treating the North-axis of acceleration and the
 East-axis of rotation angle. Thus, for a positive rotation, the tilt induced
-accelertion shows into the same direction as the horizontal ground movement
-accelertion. We account for this in the subsequent analysis by setting
+acceleration shows into the same direction as the horizontal ground movement
+acceleration. We account for this in the subsequent analysis by setting
 
-.. GENERATED FROM PYTHON SOURCE LINES 282-284
+.. GENERATED FROM PYTHON SOURCE LINES 298-300
 
-.. code-block:: default
+.. code-block:: Python
 
     par = True
 
@@ -548,16 +568,16 @@ accelertion. We account for this in the subsequent analysis by setting
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 285-289
+.. GENERATED FROM PYTHON SOURCE LINES 301-305
 
 Now, lets do the tilt corrections!
 
 frequency domain (coh)
 -----------------------------------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 289-350
+.. GENERATED FROM PYTHON SOURCE LINES 305-366
 
-.. code-block:: default
+.. code-block:: Python
 
     fmin = None
     fmax = None
@@ -626,24 +646,22 @@ frequency domain (coh)
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x7fe968a9bfd0>
+    <obspy.core.stream.Stream object at 0x11996d950>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 351-354
+.. GENERATED FROM PYTHON SOURCE LINES 367-370
 
 Due to the very well known geometry in the tilt table experiment, we can play
 some games e.g. try to locate the proof mass of the seismometer and compare
-the output of our corrections with theortically expercted movements.
+the output of our corrections with theoretically expected movements.
 
-.. GENERATED FROM PYTHON SOURCE LINES 354-367
+.. GENERATED FROM PYTHON SOURCE LINES 370-383
 
-.. code-block:: default
+.. code-block:: Python
 
 
     on, off = trigger(rr_orig[0], 10, 140, 6.0, 5.0, c_on, c_off, S, E, plot=False)
@@ -664,8 +682,6 @@ the output of our corrections with theortically expercted movements.
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
     21
@@ -674,21 +690,21 @@ the output of our corrections with theortically expercted movements.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 368-370
+.. GENERATED FROM PYTHON SOURCE LINES 384-386
 
 in theory: according to Steffen position of the mass is approximately at the
 middle of the housing
 
-.. GENERATED FROM PYTHON SOURCE LINES 370-393
+.. GENERATED FROM PYTHON SOURCE LINES 386-409
 
-.. code-block:: default
+.. code-block:: Python
 
     h_m = 0.0575  # m
     h = h_m  # m
 
     std_m = 0.01
 
-    r, centr = theo_resid_disp(ts[0].data, l, h, dh, rr_orig[0].data)
+    r, centr = theo_resid_disp(ts[0].data, distance, h, dh, rr_orig[0].data)
     trr = Stream(traces=Trace(data=r, header=ts[0].stats))
     trr.differentiate()
     trr_a = trr.copy()
@@ -696,7 +712,7 @@ middle of the housing
     time_ttheo, disp_ttheo, mean_disp_ttheo, sigma_ttheo = calc_residual_disp(
         trr, on, off, np.zeros(len(r)), theo=True
     )
-    h_ttheo, std_ttheo = calc_height_of_mass(mean_disp_ttheo, l, dh, alpha)
+    h_ttheo, std_ttheo = calc_height_of_mass(mean_disp_ttheo, distance, dh, alpha)
 
     tcentr = Stream(traces=Trace(data=centr, header=ts[0].stats))
     tcentr.detrend("demean")
@@ -712,22 +728,20 @@ middle of the housing
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x7fe9489fb810>
+    <obspy.core.stream.Stream object at 0x119605450>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 394-395
+.. GENERATED FROM PYTHON SOURCE LINES 410-411
 
 correct for residual displacement in time domain
 
-.. GENERATED FROM PYTHON SOURCE LINES 395-419
+.. GENERATED FROM PYTHON SOURCE LINES 411-443
 
-.. code-block:: default
+.. code-block:: Python
 
     acc_corr_time2 = acc_corr_time.copy()
     acc_corr_time2[0].data = acc_corr_time2[0].data - trr_a[0].data
@@ -745,33 +759,41 @@ correct for residual displacement in time domain
     tt_new = vel_corr_time.copy()
     tt2_new = vel_corr_time2.copy()
 
-    time_tr1, disp_tr1, mean_disp_tr1, sigma_tr1 = calc_residual_disp(tr1_new, on, off, r)
+    time_tr1, disp_tr1, mean_disp_tr1, sigma_tr1 = calc_residual_disp(
+        tr1_new, on, off, r
+    )
 
-    time_tr2, disp_tr2, mean_disp_tr2, sigma_tr2 = calc_residual_disp(tr2_new, on, off, r)
+    time_tr2, disp_tr2, mean_disp_tr2, sigma_tr2 = calc_residual_disp(
+        tr2_new, on, off, r
+    )
 
-    time_tt, disp_tt, mean_disp_tt, sigma_tt = calc_residual_disp(tt_new, on, off, r)
+    time_tt, disp_tt, mean_disp_tt, sigma_tt = calc_residual_disp(
+        tt_new, on, off, r
+    )
 
-    time_tt2, disp_tt2, mean_disp_tt2, sigma_tt2 = calc_residual_disp(tt2_new, on, off, r)
-
-
-
-
-
-
+    time_tt2, disp_tt2, mean_disp_tt2, sigma_tt2 = calc_residual_disp(
+        tt2_new, on, off, r
+    )
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 420-421
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 444-445
 
 calculate the position of the seismometer mass
 
-.. GENERATED FROM PYTHON SOURCE LINES 421-469
+.. GENERATED FROM PYTHON SOURCE LINES 445-490
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    h_tr1, std_tr1 = calc_height_of_mass(mean_disp_tr1, l, dh, alpha)
-    h_tr2, std_tr2 = calc_height_of_mass(mean_disp_tr2, l, dh, alpha)
-    h_tt, std_tt = calc_height_of_mass(mean_disp_tt, l, dh, alpha)
+    h_tr1, std_tr1 = calc_height_of_mass(mean_disp_tr1, distance, dh, alpha)
+    h_tr2, std_tr2 = calc_height_of_mass(mean_disp_tr2, distance, dh, alpha)
+    h_tt, std_tt = calc_height_of_mass(mean_disp_tt, distance, dh, alpha)
 
     disp_corr_freq1 = vel_corr_freq1.copy()
     disp_corr_freq1.integrate()
@@ -791,30 +813,27 @@ calculate the position of the seismometer mass
     scale = 1.0e3
     scaled = 1.0e6
 
-    print("-----------------------------------------------")
-    print("mean residual displacement:")
-    print(
-        "frequency domain (coh): %.3f +/- %.3f mm"
-        % (mean_disp_tr1 * scale, sigma_tr1 * scale)
-    )
-    print(
-        "frequency domain (CaW): %.3f +/- %.3f mm"
-        % (mean_disp_tr2 * scale, sigma_tr2 * scale)
-    )
-    print(
-        "time domain           : %.3f +/- %.3f mm"
-        % (mean_disp_tt * scale, sigma_tt * scale)
-    )
-    print("")
-    print("-----------------------------------------------")
-    print("height of seismometer mass:")
-    print("frequency domain (coh): %.3f +/- %.3f mm" % (h_tr1 * scale, std_tr1 * scale))
-    print("frequency domain (CaW): %.3f +/- %.3f mm" % (h_tr2 * scale, std_tr2 * scale))
-    print("time domain           : %.3f +/- %.3f mm" % (h_tt * scale, std_tt * scale))
-    print("theoretical           : %.3f +/- %.3f mm" % (h_ttheo * scale, std_ttheo * scale))
-    print("measured              : %.3f +/- %.3f mm" % (h_m * scale, std_m * scale))
-    print("-----------------------------------------------")
-    print("")
+    residual_displacements = {
+        "frequency domain (coh)": (mean_disp_tr1, sigma_tr1),
+        "frequency domain (CaW)": (mean_disp_tr2, sigma_tr2),
+        "time domain": (mean_disp_tt, sigma_tt),
+    }
+    heights = {
+        "frequency domain (coh)": (h_tr1, std_tr1),
+        "frequency domain (CaW)": (h_tr2, std_tr2),
+        "time domain": (h_tt, std_tt),
+        "theoretical": (h_ttheo, std_ttheo),
+        "measured": (h_m, std_m),
+    }
+    for title, values in (
+        ("mean residual displacement", residual_displacements),
+        ("height of seismometer mass", heights),
+    ):
+        print("-----------------------------------------------")
+        print(f"{title}:")
+        for label, (mean, std) in values.items():
+            print(f"{label:<22}: {mean * scale:.3f} +/- {std * scale:.3f} mm")
+        print()
 
 
 
@@ -822,38 +841,35 @@ calculate the position of the seismometer mass
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
     -----------------------------------------------
     mean residual displacement:
     frequency domain (coh): 0.042 +/- 0.005 mm
-    frequency domain (CaW): 0.016 +/- 0.002 mm
+    frequency domain (CaW): 0.001 +/- 0.001 mm
     time domain           : 0.042 +/- 0.005 mm
 
     -----------------------------------------------
     height of seismometer mass:
     frequency domain (coh): 57.400 +/- 0.235 mm
-    frequency domain (CaW): -6.458 +/- 0.091 mm
+    frequency domain (CaW): -44.240 +/- 0.006 mm
     time domain           : 57.400 +/- 0.235 mm
     theoretical           : 57.161 +/- 0.234 mm
     measured              : 57.500 +/- 10.000 mm
-    -----------------------------------------------
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 470-473
+.. GENERATED FROM PYTHON SOURCE LINES 491-494
 
 Plots
 -----------------------------------------------------------------------------
 Uncomment the following lines in case you want to use latex for type setting
 
-.. GENERATED FROM PYTHON SOURCE LINES 473-543
+.. GENERATED FROM PYTHON SOURCE LINES 494-564
 
-.. code-block:: default
+.. code-block:: Python
 
 
     # params = {
@@ -862,9 +878,9 @@ Uncomment the following lines in case you want to use latex for type setting
     #         r'\usepackage{cmbright}', r'\usepackage{amsmath}']}
     # plt.rcParams.update(params)
     plt.rcParams["figure.figsize"] = 7.1, 9.6
-    sizeOfFont = 12
-    fontProperties = {"weight": "normal", "size": sizeOfFont}
-    rc("font", **fontProperties)
+    size_of_font = 12
+    font_properties = {"weight": "normal", "size": size_of_font}
+    rc("font", **font_properties)
 
     # -----------------------------------------------------------------------------
     # colors and linestyles
@@ -932,13 +948,13 @@ Uncomment the following lines in case you want to use latex for type setting
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 544-736
+.. GENERATED FROM PYTHON SOURCE LINES 565-763
 
-.. code-block:: default
+.. code-block:: Python
 
 
 
-    gridspec = dict(hspace=0.0, height_ratios=[1, 1, 0.2, 1, 1])
+    gridspec = {"hspace": 0.0, "height_ratios": [1, 1, 0.2, 1, 1]}
     fig, axs = plt.subplots(nrows=5, ncols=1, gridspec_kw=gridspec)
     axs[2].set_visible(False)
 
@@ -1112,7 +1128,13 @@ Uncomment the following lines in case you want to use latex for type setting
     )
     labels = (l_trig, l_angle, l_vel, l_tdisp, l_coh, l_freq, l_time, l_time2)
     plt.legend(
-        lines, labels, loc=ba, bbox_transform=None, borderaxespad=0.0, frameon=False, ncol=2
+        lines,
+        labels,
+        loc=ba,
+        bbox_transform=None,
+        borderaxespad=0.0,
+        frameon=False,
+        ncol=2,
     )
 
     ax0.set_xlim(zoom00, zoom01)
@@ -1143,28 +1165,26 @@ Uncomment the following lines in case you want to use latex for type setting
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  1.887 seconds)
+   **Total running time of the script:** (0 minutes 0.773 seconds)
 
 
 .. _sphx_glr_download_examples_tilt.py:
 
+.. only:: html
 
-.. only :: html
+  .. container:: sphx-glr-footer sphx-glr-footer-example
 
- .. container:: sphx-glr-footer
-    :class: sphx-glr-footer-example
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
+      :download:`Download Jupyter notebook: tilt.ipynb <tilt.ipynb>`
 
+    .. container:: sphx-glr-download sphx-glr-download-python
 
-  .. container:: sphx-glr-download sphx-glr-download-python
+      :download:`Download Python source code: tilt.py <tilt.py>`
 
-     :download:`Download Python source code: tilt.py <tilt.py>`
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-
-
-  .. container:: sphx-glr-download sphx-glr-download-jupyter
-
-     :download:`Download Jupyter notebook: tilt.ipynb <tilt.ipynb>`
+      :download:`Download zipped: tilt.zip <tilt.zip>`
 
 
 .. only:: html

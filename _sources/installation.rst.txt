@@ -4,67 +4,61 @@ Installation Instructions
 The `conda` Python distribution is recommended, but you can use any Python
 distribution you see fit.
 
-**Install `conda`**
+Set up an environment
+=====================
 
-.. seealso::
-
-    Miniconda package management system:
-    https://docs.conda.io/en/latest/miniconda.html
-
-
-1. Install `miniconda` for your operating system:
+1. Install `Miniconda <https://docs.conda.io/en/latest/miniconda.html>`_ for
+   your operating system.
 2. We recommend to create a new conda environment:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    conda create -n twistpy python=3.7
-    conda activate twistpy
+       conda create -n twistpy python=3.14
+       conda activate twistpy
 
-3. Install the dependencies:
+Make sure that the `twistpy` environment is active when using TwistPy and for
+all the following steps on this page.
 
-.. code-block:: bash
+.. note::
+    TwistPy requires Python 3.14 or newer. If you still have an older
+    installation, we recommend to first save your old environment
+    (``conda create --name twistpy-old --clone twistpy``), then delete it
+    (``conda remove --name twistpy --all``), and create a new one with Python
+    3.14 as described above.
 
-    conda install obspy pandas matplotlib h5py scikit-learn spectrum
+Install TwistPy
+===============
 
-.. note:: Make sure the `twistpy` environment is active when using `TwistPy` and for all the following steps on
-    this page!
-
-**Install TwistPy**
-
-Clone TwistPy
+Clone the repository and install TwistPy together with all of its
+dependencies:
 
 .. code-block:: bash
 
     git clone https://github.com/solldavid/TwistPy.git
-
-.. code-block:: bash
-
     cd TwistPy
-    conda activate twistpy
     pip install -e .
 
-**Update TwistPy**
+Update TwistPy
+==============
 
-To update `TwistPy` please change to the `TwistPy` directory and run
+To update TwistPy, please change to the `TwistPy` directory and run:
 
 .. code-block:: bash
 
     git pull
 
-If that does not work for some reason (e.g. the `TwistPy` repository has seen local changes, ...)
-please do the following
+If the dependencies of TwistPy changed, run the installation again:
+
+.. code-block:: bash
+
+    pip install -e .
+
+If ``git pull`` does not work for some reason (e.g., because you changed files
+in the repository), you can reset the repository:
 
 .. code-block:: bash
 
     git fetch origin main
     git reset --hard origin/main
 
-.. warning:: All your local changes will be deleted!
-
-If the `TwistPy` dependencies changed, just run
-
-.. code-block:: bash
-
-    pip install -e .
-
-again. Make sure the correct `conda` environment is active.
+.. warning:: This deletes all your local changes!

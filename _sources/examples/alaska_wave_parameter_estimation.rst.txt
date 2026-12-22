@@ -10,8 +10,8 @@
     .. note::
         :class: sphx-glr-download-link-note
 
-        Click :ref:`here <sphx_glr_download_examples_alaska_wave_parameter_estimation.py>`
-        to download the full example code
+        :ref:`Go to the end <sphx_glr_download_examples_alaska_wave_parameter_estimation.py>`
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -20,19 +20,23 @@
 
 6-C Wave parameter estimation: gulf of alaska earthquake
 ========================================================
-This tutorial will teach you how to use TwistPy to process six component seismic data as recorded by collocated
-translational and rotational seismometers. The data used in this tutorial was recorded at the large ring laser
-observatory ROMY in Furstenfeldbruck, Germany after the January, 23rd 2018 M7.8 gulf of Alaska earthquake
-(Occurence Time: 2018-01-23 09:31:40 UTC).
+This tutorial will teach you how to use TwistPy to process six component
+seismic data as recorded by collocated translational and rotational
+seismometers. The data used in this tutorial was recorded at the large ring
+laser observatory ROMY in Furstenfeldbruck, Germany after the January, 23rd
+2018 M7.8 gulf of Alaska earthquake (Occurence Time: 2018-01-23 09:31:40 UTC).
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-14
+.. GENERATED FROM PYTHON SOURCE LINES 11-19
 
-.. code-block:: default
+.. code-block:: Python
 
 
     from obspy import read
 
-    from twistpy.polarization import TimeFrequencyAnalysis6C, EstimatorConfiguration
+    from twistpy.polarization import (
+        EstimatorConfiguration,
+        TimeFrequencyAnalysis6C,
+    )
 
 
 
@@ -41,15 +45,18 @@ observatory ROMY in Furstenfeldbruck, Germany after the January, 23rd 2018 M7.8 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-18
+.. GENERATED FROM PYTHON SOURCE LINES 20-26
 
-We start by reading in the 6DOF data and apply some basic pre-processing to it using standard ObsPy functionality.
-To ensure that the amplitudes of all six time series are on the same order of magnitude and have the same unit,
-we apply a scaling velocity to the translational components:
+We start by reading in the 6DOF data and apply some basic pre-processing to
+it using standard ObsPy functionality. To ensure that the amplitudes of all
+six time series are on the same order of magnitude and have the same unit, we
+apply a scaling velocity to the translational components. The vertical axis
+points upwards and the rotations are right-handed, as expected by TwistPy
+(see :ref:`conventions`):
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-29
+.. GENERATED FROM PYTHON SOURCE LINES 26-39
 
-.. code-block:: default
+.. code-block:: Python
 
 
     data = read("../example_data/ROMY_gulf_of_alaska_teleseism.mseed")
@@ -57,7 +64,9 @@ we apply a scaling velocity to the translational components:
 
     for n, trace in enumerate(data):
         trace.detrend("spline", order=5, dspline=100)
-        trace.trim(starttime=trace.stats.starttime, endtime=trace.stats.endtime - 4500)
+        trace.trim(
+            starttime=trace.stats.starttime, endtime=trace.stats.endtime - 4500
+        )
         trace.taper(0.2)
         if n < 3:
             trace.data /= scaling_velocity
@@ -69,15 +78,17 @@ we apply a scaling velocity to the translational components:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-33
+.. GENERATED FROM PYTHON SOURCE LINES 40-45
 
-Now we are ready to set up the 6DOF polarization analysis problem. The spectral matrices from which the polarization
-attributes are estimated are computed in a time-frequency window. We choose the window to be frequency-dependent and
-extend over 1 period (1/f) in the time direction and over 0.01 Hz in the frequency direction:
+Now we are ready to set up the 6DOF polarization analysis problem. The
+spectral matrices from which the polarization attributes are estimated are
+computed in a time-frequency window. We choose the window to be
+frequency-dependent and extend over 1 period (1/f) in the time direction and
+over 0.01 Hz in the frequency direction:
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-36
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
-.. code-block:: default
+.. code-block:: Python
 
 
     window = {"number_of_periods": 1, "frequency_extent": 0.01}
@@ -89,17 +100,19 @@ extend over 1 period (1/f) in the time direction and over 0.01 Hz in the frequen
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-42
+.. GENERATED FROM PYTHON SOURCE LINES 49-56
 
-Now we are ready to set up the 6DOF polarization analysis problem.  We want to perform the analysis in the
-time-frequency domain, so we set up a TimeFrequencyAnalysis6C object and feed it our data and the polarization
-analysis window. Additionally, we restrict the analysis to the frequency range between 0.01 and 0.15 Hz, where
-we expect surface waves to dominate. To reduce the computational effort, we only compute wave paramters at every 20th
+Now we are ready to set up the 6DOF polarization analysis problem.  We want
+to perform the analysis in the time-frequency domain, so we set up a
+TimeFrequencyAnalysis6C object and feed it our data and the polarization
+analysis window. Additionally, we restrict the analysis to the frequency
+range between 0.01 and 0.15 Hz, where we expect surface waves to dominate. To
+reduce the computational effort, we only compute wave paramters at every 20th
 sample in time and in frequency:
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-70
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis = TimeFrequencyAnalysis6C(
@@ -121,8 +134,6 @@ sample in time and in frequency:
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
     Computing covariance matrices...
@@ -131,15 +142,16 @@ sample in time and in frequency:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-60
+.. GENERATED FROM PYTHON SOURCE LINES 71-75
 
-Now we set up an EstimaatorConfiguration, specifying for which wave types we want to estimate wave parameters (in
-this example only Rayleigh waves), what kind of estimator we want to use, and the range of wave parameters that are
+Now we set up an EstimatorConfiguration, specifying for which wave types we
+want to estimate wave parameters (in this example only Rayleigh waves), what
+kind of estimator we want to use, and the range of wave parameters that are
 tested.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-72
+.. GENERATED FROM PYTHON SOURCE LINES 75-87
 
-.. code-block:: default
+.. code-block:: Python
 
 
     est = EstimatorConfiguration(
@@ -160,13 +172,13 @@ tested.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-74
+.. GENERATED FROM PYTHON SOURCE LINES 88-89
 
 Let's start the analysis!
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-77
+.. GENERATED FROM PYTHON SOURCE LINES 89-92
 
-.. code-block:: default
+.. code-block:: Python
 
 
     analysis.polarization_analysis(estimator_configuration=est)
@@ -177,8 +189,6 @@ Let's start the analysis!
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
     Computing wave parameters...
@@ -188,13 +198,14 @@ Let's start the analysis!
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-79
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
-Once the wave parameters are computed, we can access them as a dictionary obtained from the attribute wave_parameters.
+Once the wave parameters are computed, we can access them as a dictionary
+obtained from the attribute wave_parameters.
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-82
+.. GENERATED FROM PYTHON SOURCE LINES 95-98
 
-.. code-block:: default
+.. code-block:: Python
 
 
     print(analysis.wave_parameters)
@@ -205,29 +216,27 @@ Once the wave parameters are computed, we can access them as a dictionary obtain
 
 .. rst-class:: sphx-glr-script-out
 
- Out:
-
  .. code-block:: none
 
-    {'P': {'vp': None, 'vp_to_vs': None, 'theta': None, 'phi': None, 'lh': None}, 'SV': {'vp': None, 'vp_to_vs': None, 'theta': None, 'phi': None, 'lh': None}, 'SH': {'vs': None, 'theta': None, 'phi': None, 'lh': None}, 'R': {'vr': array([[4000, 4000, 4000, ..., 4000, 4000, 4000],
-           [3000, 3000, 3000, ..., 3900, 3800, 3900],
-           [4000, 4000, 3000, ..., 4000, 4000, 4000],
+    {'P': {'vp': None, 'vp_to_vs': None, 'theta': None, 'phi': None, 'lh': None}, 'SV': {'vp': None, 'vp_to_vs': None, 'theta': None, 'phi': None, 'lh': None}, 'SH': {'vs': None, 'theta': None, 'phi': None, 'lh': None}, 'R': {'vr': array([[4000., 4000., 4000., ..., 4000., 4000., 4000.],
+           [3000., 3000., 3000., ..., 3900., 3800., 3900.],
+           [4000., 4000., 3000., ..., 4000., 4000., 4000.],
            ...,
-           [3500, 3000, 3000, ..., 3000, 3000, 3000],
-           [3400, 3000, 3000, ..., 3000, 3000, 3000],
-           [3500, 3000, 3000, ..., 3000, 3000, 4000]]), 'phi': array([[210, 210, 210, ..., 210, 210, 210],
-           [150, 150, 150, ..., 174, 169, 157],
-           [152, 157, 187, ..., 168, 162, 154],
+           [3500., 3000., 3000., ..., 3000., 3000., 3000.],
+           [3400., 3000., 3000., ..., 3000., 3000., 3000.],
+           [3500., 3000., 3000., ..., 3000., 3000., 4000.]], shape=(26, 185)), 'phi': array([[210., 210., 210., ..., 210., 210., 210.],
+           [150., 150., 150., ..., 174., 169., 157.],
+           [152., 157., 187., ..., 168., 162., 154.],
            ...,
-           [150, 150, 196, ..., 150, 151, 210],
-           [150, 150, 193, ..., 150, 151, 210],
-           [163, 150, 187, ..., 156, 154, 210]]), 'xi': array([[-52, -50, -50, ..., -54, -54, -54],
-           [-32, -24, -12, ..., -20, -28, -30],
-           [-72, -68, -28, ..., -76, -72, -68],
+           [150., 150., 196., ..., 150., 151., 210.],
+           [150., 150., 193., ..., 150., 151., 210.],
+           [163., 150., 187., ..., 156., 154., 210.]], shape=(26, 185)), 'xi': array([[-52., -50., -50., ..., -54., -54., -54.],
+           [-32., -24., -12., ..., -20., -28., -30.],
+           [-72., -68., -28., ..., -76., -72., -68.],
            ...,
-           [-56, -16, -22, ..., -76, -84, -76],
-           [-56, -12, -20, ..., -76, -84, -70],
-           [-54, -10, -22, ..., -74, -82, -62]]), 'lh': array([[0.60708311, 0.58872218, 0.50825084, ..., 0.69386143, 0.69218305,
+           [-56., -16., -22., ..., -76., -84., -76.],
+           [-56., -12., -20., ..., -76., -84., -70.],
+           [-54., -10., -22., ..., -74., -82., -62.]], shape=(26, 185)), 'lh': array([[0.60708311, 0.58872218, 0.50825084, ..., 0.69386143, 0.69218305,
             0.6920553 ],
            [0.47834236, 0.45748968, 0.41683573, ..., 0.54862892, 0.54767244,
             0.52601953],
@@ -235,23 +244,24 @@ Once the wave parameters are computed, we can access them as a dictionary obtain
             0.58262612],
            ...,
            [0.53654438, 0.38803749, 0.35921063, ..., 0.46655726, 0.43623477,
-            0.40777023],
+            0.40777024],
            [0.5576458 , 0.37849171, 0.34852738, ..., 0.41553094, 0.45177927,
-            0.43573336],
+            0.43573335],
            [0.53368348, 0.37949115, 0.33713734, ..., 0.37192061, 0.46599798,
-            0.45128402]])}, 'L': {'vl': None, 'phi': None, 'lh': None}}
+            0.45128402]], shape=(26, 185))}, 'L': {'vl': None, 'phi': None, 'lh': None}}
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-85
+.. GENERATED FROM PYTHON SOURCE LINES 99-102
 
-To directly extract the Rayleigh wave parameters, we can access them in the following way (here we extract the
-Rayleigh wave propagation azimuth). With the corresponding time and frequency vectors.
+To directly extract the Rayleigh wave parameters, we can access them in the
+following way (here we extract the Rayleigh wave propagation azimuth). With
+the corresponding time and frequency vectors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-90
+.. GENERATED FROM PYTHON SOURCE LINES 102-107
 
-.. code-block:: default
+.. code-block:: Python
 
 
     azi_rayleigh = analysis.wave_parameters["R"]["phi"]
@@ -265,19 +275,23 @@ Rayleigh wave propagation azimuth). With the corresponding time and frequency ve
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-95
+.. GENERATED FROM PYTHON SOURCE LINES 108-114
 
-You can either plot the estimated parameters yourself or make use of the implemented plotting routines, where lh_min
-and lh_max determine the estimator power range for which the parameters are plotted. For the 'DOT' method that we used
-here, this corresponds to a simple likelihood, meaning that we only want to plot the results at time-frequency pixels
-where the Rayleigh wave model fits the data with a likelihoood larger than 0.7.
+You can either plot the estimated parameters yourself or make use of the
+implemented plotting routines, where lh_min and lh_max determine the
+estimator power range for which the parameters are plotted. For the 'DOT'
+method that we used here, this corresponds to a simple likelihood, meaning
+that we only want to plot the results at time-frequency pixels where the
+Rayleigh wave model fits the data with a likelihoood larger than 0.7.
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-97
+.. GENERATED FROM PYTHON SOURCE LINES 114-118
 
-.. code-block:: default
+.. code-block:: Python
 
 
-    analysis.plot_wave_parameters(estimator_configuration=est, lh_min=0.7, lh_max=1.0)
+    analysis.plot_wave_parameters(
+        estimator_configuration=est, lh_min=0.7, lh_max=1.0
+    )
 
 
 
@@ -293,28 +307,26 @@ where the Rayleigh wave model fits the data with a likelihoood larger than 0.7.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** ( 0 minutes  19.985 seconds)
+   **Total running time of the script:** (0 minutes 5.013 seconds)
 
 
 .. _sphx_glr_download_examples_alaska_wave_parameter_estimation.py:
 
+.. only:: html
 
-.. only :: html
+  .. container:: sphx-glr-footer sphx-glr-footer-example
 
- .. container:: sphx-glr-footer
-    :class: sphx-glr-footer-example
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
 
+      :download:`Download Jupyter notebook: alaska_wave_parameter_estimation.ipynb <alaska_wave_parameter_estimation.ipynb>`
 
+    .. container:: sphx-glr-download sphx-glr-download-python
 
-  .. container:: sphx-glr-download sphx-glr-download-python
+      :download:`Download Python source code: alaska_wave_parameter_estimation.py <alaska_wave_parameter_estimation.py>`
 
-     :download:`Download Python source code: alaska_wave_parameter_estimation.py <alaska_wave_parameter_estimation.py>`
+    .. container:: sphx-glr-download sphx-glr-download-zip
 
-
-
-  .. container:: sphx-glr-download sphx-glr-download-jupyter
-
-     :download:`Download Jupyter notebook: alaska_wave_parameter_estimation.ipynb <alaska_wave_parameter_estimation.ipynb>`
+      :download:`Download zipped: alaska_wave_parameter_estimation.zip <alaska_wave_parameter_estimation.zip>`
 
 
 .. only:: html

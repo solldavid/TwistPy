@@ -1,5 +1,5 @@
-﻿twistpy.utils.istransform
-=========================
+﻿istransform
+===========
 
 .. currentmodule:: twistpy.utils
 

@@ -1,5 +1,5 @@
-﻿twistpy.polarization.PolarizationModel6C
-========================================
+﻿PolarizationModel6C
+===================
 
 .. currentmodule:: twistpy.polarization
 

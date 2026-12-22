@@ -1,5 +1,5 @@
-twistpy.polarization.DispersionAnalysis.plot
-============================================
+DispersionAnalysis.plot
+=======================
 
 .. currentmodule:: twistpy.polarization
 

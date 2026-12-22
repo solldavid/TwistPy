@@ -1,5 +1,5 @@
-﻿twistpy.tilt.correction.remove\_tilt
-====================================
+﻿remove\_tilt
+============
 
 .. currentmodule:: twistpy.tilt.correction
 

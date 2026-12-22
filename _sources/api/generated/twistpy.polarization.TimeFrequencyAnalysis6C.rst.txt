@@ -1,5 +1,5 @@
-﻿twistpy.polarization.TimeFrequencyAnalysis6C
-============================================
+﻿TimeFrequencyAnalysis6C
+=======================
 
 .. currentmodule:: twistpy.polarization
 

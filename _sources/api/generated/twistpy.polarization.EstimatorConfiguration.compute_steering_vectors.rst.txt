@@ -1,5 +1,5 @@
-twistpy.polarization.EstimatorConfiguration.compute\_steering\_vectors
-======================================================================
+EstimatorConfiguration.compute\_steering\_vectors
+=================================================
 
 .. currentmodule:: twistpy.polarization
 

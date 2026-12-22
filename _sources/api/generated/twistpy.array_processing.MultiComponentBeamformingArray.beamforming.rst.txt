@@ -1,0 +1,10 @@
+MultiComponentBeamformingArray.beamforming
+==========================================
+
+.. currentmodule:: twistpy.array_processing
+
+.. automethod:: MultiComponentBeamformingArray.beamforming
+
+.. raw:: html
+
+      <div style='clear:both'></div>

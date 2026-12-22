@@ -1,5 +1,5 @@
-twistpy.array\_processing.BeamformingArray.beamforming
-======================================================
+BeamformingArray.beamforming
+============================
 
 .. currentmodule:: twistpy.array_processing
 

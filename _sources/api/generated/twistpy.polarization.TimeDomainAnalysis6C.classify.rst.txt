@@ -1,5 +1,5 @@
-twistpy.polarization.TimeDomainAnalysis6C.classify
-==================================================
+TimeDomainAnalysis6C.classify
+=============================
 
 .. currentmodule:: twistpy.polarization
 

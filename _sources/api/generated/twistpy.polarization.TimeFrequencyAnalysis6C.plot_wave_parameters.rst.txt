@@ -1,5 +1,5 @@
-twistpy.polarization.TimeFrequencyAnalysis6C.plot\_wave\_parameters
-===================================================================
+TimeFrequencyAnalysis6C.plot\_wave\_parameters
+==============================================
 
 .. currentmodule:: twistpy.polarization
 

@@ -1,5 +1,5 @@
-﻿twistpy.utils.stransform
-========================
+﻿stransform
+==========
 
 .. currentmodule:: twistpy.utils
 

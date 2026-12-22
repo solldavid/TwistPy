@@ -21,3 +21,11 @@ static/*
 db.sqlite3
 .ipynb_checkpoints
 twistpy.egg-info
+
+# Tools and output of the analysis
+.pytest_cache/
+.ruff_cache/
+/build/
+/dist/
+estimator.h5
+/twistpy/SVC_models/*.pkl

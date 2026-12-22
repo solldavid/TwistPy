@@ -1,22 +1,25 @@
-# Configuration file for the Sphinx documentation builder.
-#
-# This file only contains a selection of the most common options. For a full
-# list see the documentation:
-# https://www.sphinx-doc.org/en/master/usage/configuration.html
+# Copyright (C) 2022 The TwistPy Developers
+"""Configuration file for the Sphinx documentation builder.
 
-import datetime
+This file only contains a selection of the most common options. For a full
+list see the documentation:
+https://www.sphinx-doc.org/en/master/usage/configuration.html
+"""
 
-# If extensions (or modules to document with autodoc) are in another directory,
-# add these directories to sys.path here. If the directory is relative to the
-# documentation root, use os.path.abspath to make it absolute, like shown here.
-#
-import os
+import datetime as dt
 import sys
+from pathlib import Path
+from typing import TYPE_CHECKING
 
-# -- Path setup --------------------------------------------------------------
 from sphinx_gallery.sorting import ExampleTitleSortKey
 
-sys.path.insert(0, os.path.abspath("../.."))
+if TYPE_CHECKING:
+    from sphinx.application import Sphinx
+
+# -- Path setup --------------------------------------------------------------
+# If extensions (or modules to document with autodoc) are in another directory,
+# add these directories to sys.path here.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 extensions = [
     # 'sphinx.ext.napoleon',
@@ -37,15 +40,14 @@ extensions = [
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
-    "numpy": ("https://docs.scipy.org/doc/numpy/", None),
-    "scipy": ("https://docs.scipy.org/doc/scipy/reference", None),
-    "sklearn": ("http://scikit-learn.org/stable/", None),
-    "pandas": ("http://pandas.pydata.org/pandas-docs/stable/", None),
-    "matplotlib": ("https://matplotlib.org/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
+    "sklearn": ("https://scikit-learn.org/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
     "obspy": ("https://docs.obspy.org/", None),
 }
 
-exclude_patterns = ["_build", "**.ipynb_checkpoints"]
 source_suffix = ".rst"
 # The encoding of source files.
 master_doc = "index"
@@ -68,7 +70,7 @@ sphinx_gallery_conf = {
     ],
     # path where to save gallery generated examples
     "gallery_dirs": ["examples"],
-    "filename_pattern": "\.py",
+    "filename_pattern": r"\.py",
     "ignore_pattern": "_init_/",
     # Remove the "Download all examples" button from the top level gallery
     "download_all_examples": False,
@@ -96,16 +98,16 @@ numpydoc_attributes_as_param_list = True
 html_theme_options = {
     "repository_url": "https://github.com/solldavid/TwistPy",
     "use_repository_button": True,
-    "logo_only": True,
 }
 
 # -- Project information -----------------------------------------------------
-year = datetime.date.today().year
+year = dt.datetime.now(tz=dt.UTC).year
 project = "TwistPy"
-copyright = f"{year}, The TwistPy Developers"
+author = "The TwistPy Developers"
+copyright = f"{year}, {author}"  # noqa: A001
 
 # The full version, including alpha/beta/rc tags
-release = "0.0.1"
+release = "0.1.0"
 
 html_last_updated_fmt = "%b %d, %Y"
 html_title = "TwistPy"
@@ -136,7 +138,12 @@ templates_path = ["_templates"]
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
+exclude_patterns = [
+    "_build",
+    "**.ipynb_checkpoints",
+    # Rendered by Sphinx-Gallery, nbsphinx would run the examples again
+    "examples/*.ipynb",
+]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -156,7 +163,11 @@ html_context = {
     "doc_path": "docs/source",
     "galleries": sphinx_gallery_conf["gallery_dirs"],
     "gallery_dir": dict(
-        zip(sphinx_gallery_conf["gallery_dirs"], sphinx_gallery_conf["examples_dirs"])
+        zip(
+            sphinx_gallery_conf["gallery_dirs"],
+            sphinx_gallery_conf["examples_dirs"],
+            strict=False,
+        )
     ),
     "github_project": "TwistPy",
     "github_repo": "twistpy",
@@ -166,6 +177,7 @@ html_context = {
 
 
 # Load the custom CSS files (needs sphinx >= 1.6 for this to work)
-def setup(app):
+def setup(app: Sphinx) -> None:
+    """Add custom style sheets and disable the parser for notebooks."""
     app.add_css_file("style.css")
     app.registry.source_suffix.pop(".ipynb", None)

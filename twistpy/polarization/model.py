@@ -1,24 +1,247 @@
-import sys
+# Copyright (C) 2022 The TwistPy Developers
+"""Pure-state polarization models."""
 
 import numpy as np
 
+WAVE_TYPES = ("P", "SV", "SH", "L", "R")
 
-class PolarizationModel6C:
+
+def _reflect_p(
+    theta: np.ndarray, vp: np.ndarray, vs: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Reflect a P-wave at the free surface.
+
+    Parameters
+    ----------
+    theta : :obj:`numpy.ndarray`
+        Inclination angle of the incident wave (radians)
+    vp : :obj:`numpy.ndarray`
+        P-wave velocity
+    vs : :obj:`numpy.ndarray`
+        S-wave velocity
+
+    Returns
+    -------
+    theta_s : :obj:`numpy.ndarray`
+        Angle of the reflected S-wave (radians)
+    alpha_pp : :obj:`numpy.ndarray`
+        Amplitude of the reflected P-wave
+    alpha_ps : :obj:`numpy.ndarray`
+        Amplitude of the reflected S-wave
+    """
+    kappa = vp / vs
+    theta_s = np.arcsin(np.sin(theta) / kappa)
+    sines = np.sin(2 * theta) * np.sin(2 * theta_s)
+    cosines = kappa**2 * np.cos(2 * theta_s) ** 2
+    alpha_pp = (sines - cosines) / (sines + cosines)
+    alpha_ps = (2 * kappa * np.sin(2 * theta) * np.cos(2 * theta_s)) / (
+        sines + cosines
+    )
+    return theta_s, alpha_pp, alpha_ps
+
+
+def _reflect_sv(
+    theta: np.ndarray, vp: np.ndarray, vs: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Reflect an SV-wave at the free surface.
+
+    Parameters
+    ----------
+    theta : :obj:`numpy.ndarray`
+        Inclination angle of the incident wave (radians)
+    vp : :obj:`numpy.ndarray`
+        P-wave velocity
+    vs : :obj:`numpy.ndarray`
+        S-wave velocity
+
+    Returns
+    -------
+    theta_p : :obj:`numpy.ndarray` of :obj:`numpy.complex128`
+        Angle of the reflected P-wave (radians), which is complex above the
+        critical angle
+    alpha_sp : :obj:`numpy.ndarray` of :obj:`numpy.complex128`
+        Amplitude of the reflected P-wave
+    alpha_ss : :obj:`numpy.ndarray` of :obj:`numpy.complex128`
+        Amplitude of the reflected S-wave
+    """
+    kappa = vp / vs
+    theta_crit = np.arcsin(1 / kappa)
+    theta_p = np.zeros_like(theta, dtype="complex")
+    alpha_sp = np.zeros_like(theta, dtype="complex")
+    alpha_ss = np.zeros_like(theta, dtype="complex")
+
+    # Special case, critical angle
+    index = theta == theta_crit
+    theta_p[index] = np.pi / 2.0
+    alpha_sp[index] = (4.0 * (kappa[index] ** 2 - 1)) / (
+        kappa[index] * (2 - kappa[index] ** 2)
+    )
+    alpha_ss[index] = -1
+
+    # Above critical angle (complex polarization)
+    index = theta > theta_crit
+    angle, ratio = theta[index], kappa[index]
+    theta_p[index] = np.emath.arcsin(np.sin(angle) * ratio)
+    real = np.cos(2 * angle) ** 2
+    imag = (
+        2
+        * np.sqrt(np.sin(angle) ** 2 - ratio**-2)
+        * np.sin(2 * angle)
+        * np.sin(angle)
+    )
+    # The reflection is total, i.e. the amplitude of alpha_ss is 1
+    alpha_ss[index] = (imag**2 - real**2 + 2j * real * imag) / (
+        real**2 + imag**2
+    )
+    alpha_sp[index] = (
+        2
+        / ratio
+        * np.sin(2 * angle)
+        * np.cos(2 * angle)
+        * (real - 1j * imag)
+        / (real**2 + imag**2)
+    )
+
+    # Below critical angle
+    index = theta < theta_crit
+    angle, ratio = theta[index], kappa[index]
+    angle_p = np.arcsin(np.sin(angle) * ratio)
+    theta_p[index] = angle_p
+    sines = np.sin(2 * angle) * np.sin(2 * angle_p)
+    cosines = ratio**2 * np.cos(2 * angle) ** 2
+    alpha_ss[index] = (sines - cosines) / (sines + cosines)
+    alpha_sp[index] = -(ratio * np.sin(4 * angle)) / (sines + cosines)
+    return theta_p, alpha_sp, alpha_ss
+
+
+class _PolarizationModel:
+    """Base class of the polarization models."""
+
+    def __init__(
+        self,
+        wave_type: str,
+        *,
+        free_surface: bool,
+        **parameters: np.ndarray | None,
+    ) -> None:
+        if wave_type not in WAVE_TYPES:
+            msg = f"Invalid wave type '{wave_type}' specified!"
+            raise ValueError(msg)
+        self.free_surface, self.wave_type = free_surface, wave_type
+        for name, value in parameters.items():
+            setattr(self, name, value)
+
+    def _get(self, *names: str) -> list[np.ndarray]:
+        """Get wave parameters as arrays that share the same shape.
+
+        Angles are converted to radians.
+        """
+        values = []
+        for name in names:
+            value = getattr(self, name)
+            if value is None:
+                msg = (
+                    f"The parameter '{name}' is required to model "
+                    f"'{self.wave_type}'-waves!"
+                )
+                raise ValueError(msg)
+            value = np.atleast_1d(np.asarray(value, dtype="float"))
+            if name in {"theta", "phi", "xi"}:
+                value = np.radians(value)
+            values.append(value)
+        return [array.copy() for array in np.broadcast_arrays(*values)]
+
+    def _get_sv(self) -> list[np.ndarray]:
+        """Get the parameters of an SV-wave at the free surface."""
+        theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
+        theta[theta == np.pi / 4] = np.nan
+        return [theta, phi, vp, vs]
+
+    def _translation(self) -> list[np.ndarray]:
+        """Compute the translational components."""
+        if self.wave_type == "P":
+            return self._translation_p()
+        if self.wave_type == "SV":
+            return self._translation_sv()
+        if self.wave_type == "R":
+            phi, xi = self._get("phi", "xi")
+            return [
+                -1j * np.sin(xi) * np.cos(phi),
+                -1j * np.sin(xi) * np.sin(phi),
+                -np.cos(xi),
+            ]
+        # SH- and Love-waves
+        (phi,) = self._get("phi")
+        return [np.sin(phi), -np.cos(phi), np.zeros_like(phi)]
+
+    def _translation_p(self) -> list[np.ndarray]:
+        """Compute the translational components of P-waves."""
+        theta, phi = self._get("theta", "phi")
+        horizontal, vertical = np.sin(theta), np.cos(theta)
+        if self.free_surface:
+            theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
+            theta_s, alpha_pp, alpha_ps = _reflect_p(theta, vp, vs)
+            horizontal = (1 + alpha_pp) * np.sin(theta) + alpha_ps * np.cos(
+                theta_s
+            )
+            vertical = (1 - alpha_pp) * np.cos(theta) + alpha_ps * np.sin(
+                theta_s
+            )
+        return [
+            -horizontal * np.cos(phi),
+            -horizontal * np.sin(phi),
+            -vertical,
+        ]
+
+    def _translation_sv(self) -> list[np.ndarray]:
+        """Compute the translational components of SV-waves."""
+        theta, phi = self._get("theta", "phi")
+        horizontal, vertical = np.cos(theta), np.sin(theta)
+        if self.free_surface:
+            theta, phi, vp, vs = self._get_sv()
+            theta_p, alpha_sp, alpha_ss = _reflect_sv(theta, vp, vs)
+            horizontal = (1 - alpha_ss) * np.cos(theta) - alpha_sp * np.sin(
+                theta_p
+            )
+            vertical = (1 + alpha_ss) * np.sin(theta) - alpha_sp * np.cos(
+                theta_p
+            )
+        return [horizontal * np.cos(phi), horizontal * np.sin(phi), -vertical]
+
+
+def _normalize(components: list[np.ndarray]) -> np.ndarray:
+    """Stack the components of polarization vectors and normalize them."""
+    polarization = (
+        np.asarray(np.broadcast_arrays(*components))
+        .astype("complex")
+        .squeeze()
+    )
+    return polarization / np.linalg.norm(polarization, axis=0)
+
+
+class PolarizationModel6C(_PolarizationModel):
     r"""Six-component pure-state polarization model.
 
-    This class computes the six-component pure-state polarization vectors for the specified wave-type and
-    wave-parameters, according to Equations 40 in Sollberger et al. (2018) [1], corrected in [2]. Polarization models
-    can
-    either be computed for recordings at the free surface or inside the medium. If the wave parameters are provided
-    as an array, polarization vectors are generated for each entry.
+    This class computes the six-component pure-state polarization vectors for
+    the specified wave-type and wave-parameters, according to Equations 40 in
+    Sollberger et al. (2018) [1], corrected in [2]. Polarization models can
+    either be computed for recordings at the free surface or inside the medium.
+    If the wave parameters are provided as an array, polarization vectors are
+    generated for each entry.
 
     |  [1] https://doi.org/10.1093/gji/ggx542
     |  [2] https://doi.org/10.1093/gji/ggy205
 
+    The components are ordered as (traN, traE, traZ, rotN, rotE, rotZ), with
+    the vertical axis pointing upwards and right-handed rotations, see
+    :ref:`conventions`. The signs of traZ, rotN, and rotE are therefore
+    opposite to the ones in the references.
+
     Parameters
     ----------
     wave_type : :obj:`str`
-        Wave type for which the polarization model is computed. The following options are available:
+        Wave type for which the polarization model is computed. The following
+        options are available:
 
         |  'P':     P-wave
         |  'SV':    SV-wave
@@ -34,348 +257,118 @@ class PolarizationModel6C:
     vr : :obj:`numpy.ndarray`
         Rayleigh-wave velocity (m/s) at the receiver location
     theta : :obj:`numpy.ndarray`
-        Inclination angle (degree), only for body waves
+        Inclination angle (degree) from the vertical axis, only for body waves
+    phi : :obj:`numpy.ndarray`
+        Propagation azimuth (degree), clockwise from North. This is the
+        direction into which the wave propagates, i.e. the opposite of the
+        back-azimuth.
     xi : :obj:`numpy.ndarray`
-        Ellipticity angle (degree), for Rayleigh waves
+        Ellipticity angle (degree), for Rayleigh waves. The particle motion is
+        retrograde for negative and prograde for positive angles.
     scaling_velocity : :obj:`float`
         Scaling velocity (m/s) applied to the translational components
         to convert translations to dimensionless units, Default: 1 (m/s)
     free_surface : :obj:`bool`
-        True (default): the wave is recorded at the free surface, False: the wave is recorded inside
-        the medium
+        True (default): the wave is recorded at the free surface, False: the
+        wave is recorded inside the medium
     """
 
-    def __init__(
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         wave_type: str,
         scaling_velocity: float = 1,
-        free_surface: bool = True,
-        vp: np.ndarray = None,
-        vs: np.ndarray = None,
-        vl: np.ndarray = None,
-        vr: np.ndarray = None,
-        theta: np.ndarray = None,
-        phi: np.ndarray = None,
-        xi: np.ndarray = None,
+        free_surface: bool = True,  # noqa: FBT001, FBT002
+        vp: np.ndarray | None = None,
+        vs: np.ndarray | None = None,
+        vl: np.ndarray | None = None,
+        vr: np.ndarray | None = None,
+        theta: np.ndarray | None = None,
+        phi: np.ndarray | None = None,
+        xi: np.ndarray | None = None,
     ) -> None:
-        self.free_surface, self.wave_type = free_surface, wave_type
-        self.vp, self.vs, self.vl, self.vr, self.theta, self.phi, self.xi = (
-            vp,
-            vs,
-            vl,
-            vr,
-            theta,
-            phi,
-            xi,
+        super().__init__(
+            wave_type,
+            free_surface=free_surface,
+            vp=vp,
+            vs=vs,
+            vl=vl,
+            vr=vr,
+            theta=theta,
+            phi=phi,
+            xi=xi,
         )
         self.scaling_velocity = scaling_velocity
         self.polarization = self.polarization_vector
 
     @property
     def polarization_vector(self) -> np.ndarray:
-        """
-        Pure state six-component polarization vector
-        """
+        """Pure state six-component polarization vector."""
+        translation = [
+            component / self.scaling_velocity
+            for component in self._translation()
+        ]
+        return _normalize(translation + self._rotation())
 
-        if self.wave_type == "P":
-            if self.free_surface:
-                theta_rad = np.radians(self.theta)
-                phi_rad = np.radians(self.phi)
+    def _rotation(self) -> list[np.ndarray]:
+        """Compute the rotational components."""
+        if self.wave_type == "SH":
+            return self._rotation_sh()
+        if self.wave_type == "L":
+            (vl,) = self._get("vl")
+            zeros = np.zeros_like(vl)
+            return [zeros, zeros, -1 / (2 * vl)]
 
-                v = (self.vp**2 - 2.0 * self.vs**2) / (
-                    2.0 * (self.vp**2 - self.vs**2)
-                )  # Poisson's ratio
-                kappa = (2.0 * (1 - v) / (1 - 2 * v)) ** (1 / 2.0)
-                theta_s = np.arcsin(
-                    (1 / kappa) * np.sin(theta_rad)
-                )  # angle of reflected S-wave
-
-                # amplitude of reflected P-wave
-                alpha_pp = (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    - kappa**2 * (np.cos(2 * theta_s)) ** 2
-                ) / (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    + kappa**2 * (np.cos(2 * theta_s)) ** 2
-                )
-
-                # amplitude of reflected S-wave
-                alpha_ps = (2 * kappa * np.sin(2 * theta_rad) * np.cos(2 * theta_s)) / (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    + kappa**2 * (np.cos(2 * theta_s)) ** 2
-                )
-
-                v_x = (
-                    -(
-                        np.sin(theta_rad) * np.cos(phi_rad)
-                        + alpha_pp * np.sin(theta_rad) * np.cos(phi_rad)
-                        + alpha_ps * np.cos(theta_s) * np.cos(phi_rad)
-                    )
-                    / self.scaling_velocity
-                )
-                v_y = (
-                    -(
-                        np.sin(theta_rad) * np.sin(phi_rad)
-                        + alpha_pp * np.sin(theta_rad) * np.sin(phi_rad)
-                        + alpha_ps * np.cos(theta_s) * np.sin(phi_rad)
-                    )
-                    / self.scaling_velocity
-                )
-                v_z = (
-                    np.cos(theta_rad)
-                    - alpha_pp * np.cos(theta_rad)
-                    + alpha_ps * np.sin(theta_s)
-                ) / self.scaling_velocity
-                w_x = (1 / 2.0) * alpha_ps * np.sin(phi_rad) / self.vs
-                w_y = -(1 / 2.0) * alpha_ps * np.cos(phi_rad) / self.vs
-                w_z = 0.0 * w_x
-
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
-            elif not self.free_surface:
-                theta_rad = np.radians(self.theta)
-                phi_rad = np.radians(self.phi)
-                v_x = (
-                    -(1.0 / self.scaling_velocity) * np.sin(theta_rad) * np.cos(phi_rad)
-                )
-                v_y = (
-                    -(1.0 / self.scaling_velocity) * np.sin(theta_rad) * np.sin(phi_rad)
-                )
-                v_z = (1.0 / self.scaling_velocity) * np.cos(theta_rad)
-                w_x = 0.0 * v_x
-                w_y = 0.0 * v_x
-                w_z = 0.0 * v_x
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
-
-        elif self.wave_type == "SV":
-            if self.free_surface:
-                theta_rad = np.radians(self.theta)
-                if isinstance(theta_rad, float):
-                    theta_rad = np.asarray(theta_rad)[np.newaxis]
-                    self.vp = np.asarray(self.vp)[np.newaxis]
-                    self.vs = np.asarray(self.vs)[np.newaxis]
-                    self.phi = np.asarray(self.phi)[np.newaxis]
-                    self.theta = np.asarray(self.theta)[np.newaxis]
-                theta_rad[theta_rad == np.pi / 4] = np.nan
-                phi_rad = np.radians(self.phi)
-                v = (self.vp**2 - 2.0 * self.vs**2) / (
-                    2.0 * (self.vp**2 - self.vs**2)
-                )  # poisson's ratio
-                kappa = (2 * (1 - v) / (1 - 2 * v)) ** (1 / 2.0)
-                theta_crit = np.arcsin(1 / kappa)
-
-                # Check whether the current incidence angle is at or above the critical angle
-                theta_p = np.zeros_like(theta_rad, dtype="complex")
-                alpha_sp = np.zeros_like(theta_rad, dtype="complex")
-                alpha_ss = np.zeros_like(theta_rad, dtype="complex")
-
-                # Special case, critical angle
-                index = theta_rad == theta_crit
-                theta_p[index] = np.pi / 2.0
-                alpha_sp[index] = (4.0 * (kappa[index] ** 2 - 1)) / (
-                    kappa[index] * (2 - kappa[index] ** 2)
-                )
-                alpha_ss[index] = -1
-
-                # Above critical angle (complex polarizaton)
-                index = theta_crit < theta_rad
-                theta_p[index] = np.emath.arcsin(
-                    np.sin(theta_rad[index]) * self.vp[index] / self.vs[index]
-                ).astype("complex")
-                alpha_ss[index] = (
-                    4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** (-2))
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                    - np.cos(theta_rad[index]) ** 4
-                    + 4
-                    * 1j
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2) ** (1 / 2.0)
-                    * np.sin(2 * theta_rad[index])
-                    * np.sin(theta_rad[index])
-                    * (np.cos(2 * theta_rad[index])) ** 2
-                ) / (
-                    np.cos(2 * theta_rad[index]) ** 4
-                    + 4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2)
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                )
-                alpha_sp[index] = (
-                    2
-                    * kappa[index] ** -1
-                    * np.sin(2 * theta_rad[index])
-                    * np.cos(2 * theta_rad[index])
-                    * (
-                        np.cos(2 * theta_rad[index]) ** 2
-                        - 2
-                        * 1j
-                        * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** (-2))
-                        ** (1 / 2.0)
-                        * np.sin(2 * theta_rad[index])
-                        * np.sin(theta_rad[index])
-                    )
-                ) / (
-                    np.cos(2 * theta_rad[index]) ** 4
-                    + 4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2)
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                )
-                # Sub-critical
-                index = theta_rad < theta_crit
-                theta_p[index] = np.arcsin(
-                    np.sin(theta_rad[index]) * self.vp[index] / self.vs[index]
-                )
-                alpha_ss[index] = (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    - kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                ) / (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    + kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                )
-                alpha_sp[index] = -(kappa[index] * np.sin(4 * theta_rad[index])) / (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    + kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                )
-
-                v_x = (
-                    np.cos(theta_rad) * np.cos(phi_rad)
-                    - alpha_ss * np.cos(theta_rad) * np.cos(phi_rad)
-                    - alpha_sp * np.sin(theta_p) * np.cos(phi_rad)
-                ) / self.scaling_velocity
-                v_y = (
-                    np.cos(theta_rad) * np.sin(phi_rad)
-                    - alpha_ss * np.cos(theta_rad) * np.sin(phi_rad)
-                    - alpha_sp * np.sin(theta_p) * np.sin(phi_rad)
-                ) / self.scaling_velocity
-                v_z = (
-                    np.sin(theta_rad)
-                    + alpha_ss * np.sin(theta_rad)
-                    - alpha_sp * np.cos(theta_p)
-                ) / self.scaling_velocity
-
-                w_x = (1 / 2.0) * (1 + alpha_ss) * np.sin(phi_rad) / self.vs
-                w_y = -(1 / 2.0) * (1 + alpha_ss) * np.cos(phi_rad) / self.vs
-                w_z = 0.0 * w_x
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
-
-            elif not self.free_surface:
-                theta_rad = np.radians(self.theta)
-                if isinstance(theta_rad, float):
-                    theta_rad = np.asarray(theta_rad)[np.newaxis]
-                    self.vs = np.asarray(self.vs)[np.newaxis]
-                    self.phi = np.asarray(self.phi)[np.newaxis]
-                    self.theta = np.asarray(self.theta)[np.newaxis]
-                phi_rad = np.radians(self.phi)
-                v_x = (
-                    (1.0 / self.scaling_velocity) * np.cos(theta_rad) * np.cos(phi_rad)
-                )
-                v_y = (
-                    (1.0 / self.scaling_velocity) * np.cos(theta_rad) * np.sin(phi_rad)
-                )
-                v_z = (1.0 / self.scaling_velocity) * np.sin(theta_rad)
-                w_x = (2 * self.vs) ** -1 * np.sin(phi_rad)
-                w_y = -((2 * self.vs) ** -1) * np.cos(phi_rad)
-                w_z = 0.0 * w_x
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
-
-        elif self.wave_type == "SH":
-            if self.free_surface:
-                phi_rad = np.radians(self.phi)
-                theta_rad = np.radians(self.theta)
-                v_x = 1.0 / self.scaling_velocity * np.sin(phi_rad)
-                v_y = -1.0 / self.scaling_velocity * np.cos(phi_rad)
-                v_z = 0.0 * v_x
-                w_x = 0.0 * v_x
-                w_y = 0.0 * v_x
-                w_z = -(1.0 / 2.0) / self.vs * np.sin(theta_rad)
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
+        # For all other wave types, the rotation axis is horizontal
+        if self.wave_type == "R":
+            phi, xi, vr = self._get("phi", "xi", "vr")
+            amplitude = np.cos(xi) / vr
+        elif not self.free_surface:
+            if self.wave_type == "P":
+                (phi,) = self._get("phi")
+                amplitude = np.zeros_like(phi)
             else:
-                phi_rad = np.radians(self.phi)
-                theta_rad = np.radians(self.theta)
-                v_x = (1.0 / self.scaling_velocity) * np.sin(phi_rad)
-                v_y = -(1.0 / self.scaling_velocity) * np.cos(phi_rad)
-                v_z = 0.0 * v_x
-                w_x = -((2 * self.vs) ** -1) * np.cos(theta_rad) * np.cos(phi_rad)
-                w_y = -((2 * self.vs) ** -1) * np.cos(theta_rad) * np.sin(phi_rad)
-                w_z = (2 * self.vs) ** -1 * np.sin(theta_rad)
-                polarization = (
-                    np.asarray([v_x, v_y, v_z, w_x, w_y, w_z])
-                    .astype("complex")
-                    .squeeze()
-                )
+                phi, vs = self._get("phi", "vs")
+                amplitude = 1 / (2 * vs)
+        elif self.wave_type == "P":
+            theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
+            amplitude = _reflect_p(theta, vp, vs)[2] / (2 * vs)
+        else:
+            theta, phi, vp, vs = self._get_sv()
+            amplitude = (1 + _reflect_sv(theta, vp, vs)[2]) / (2 * vs)
+        return [
+            -amplitude * np.sin(phi),
+            amplitude * np.cos(phi),
+            np.zeros_like(phi),
+        ]
 
-        elif self.wave_type == "R":
-            if isinstance(self.phi, float) or isinstance(self.phi, int):
-                self.vr = np.asarray(self.vr)[np.newaxis]
-                self.phi = np.asarray(self.phi)[np.newaxis]
-                self.xi = np.asarray(self.xi)[np.newaxis]
-            phi_rad = np.radians(self.phi)
-            xi_rad = np.radians(self.xi)
-            v_x = -1j * 1.0 / self.scaling_velocity * np.sin(xi_rad) * np.cos(phi_rad)
-            v_y = -1j * 1.0 / self.scaling_velocity * np.sin(xi_rad) * np.sin(phi_rad)
-            v_z = 1.0 / self.scaling_velocity * np.cos(xi_rad)
-
-            w_x = 1.0 / self.vr * np.sin(phi_rad) * np.cos(xi_rad)
-            w_y = -1.0 / self.vr * np.cos(phi_rad) * np.cos(xi_rad)
-            w_z = 0.0 * v_x
-            polarization = (
-                np.asarray([v_x, v_y, v_z, w_x, w_y, w_z]).astype("complex").squeeze()
-            )
-        elif self.wave_type == "L":
-            if isinstance(self.phi, float) or isinstance(self.phi, int):
-                self.vl = np.asarray(self.vl)[np.newaxis]
-                self.phi = np.asarray(self.phi)[np.newaxis]
-            phi_rad = np.radians(self.phi)
-            v_x = 1 / self.scaling_velocity * np.sin(phi_rad)
-            v_y = -1 / self.scaling_velocity * np.cos(phi_rad)
-            v_z = 0.0 * v_x
-
-            w_x = 0.0 * v_x
-            w_y = 0.0 * v_x
-            w_z = -1.0 / (2 * self.vl)
-            polarization = (
-                np.asarray([v_x, v_y, v_z, w_x, w_y, w_z]).astype("complex").squeeze()
-            )
-
-        elif self.wave_type not in ["L", "R", "P", "SV", "SH"]:
-            sys.exit(f"Invalid wave type '{self.wave_type}' specified!")
-
-        polarization = np.divide(polarization, np.linalg.norm(polarization, axis=0))
-        return polarization
+    def _rotation_sh(self) -> list[np.ndarray]:
+        """Compute the rotational components of SH-waves."""
+        theta, phi, vs = self._get("theta", "phi", "vs")
+        if self.free_surface:
+            zeros = np.zeros_like(phi)
+            return [zeros, zeros, -np.sin(theta) / (2 * vs)]
+        return [
+            np.cos(theta) * np.cos(phi) / (2 * vs),
+            np.cos(theta) * np.sin(phi) / (2 * vs),
+            -np.sin(theta) / (2 * vs),
+        ]
 
 
-class PolarizationModel3C:
+class PolarizationModel3C(_PolarizationModel):
     r"""Three-component pure-state polarization model.
 
-    This class computes the three-component pure-state polarization vectors for the specified wave-type and
-    wave-parameters. Polarization models can either be computed for recordings at the free surface or inside the medium.
-    If the wave parameters are provided as an array, polarization vectors are generated for each entry.
+    This class computes the three-component pure-state polarization vectors for
+    the specified wave-type and wave-parameters. Polarization models can either
+    be computed for recordings at the free surface or inside the medium. If the
+    wave parameters are provided as an array, polarization vectors are
+    generated for each entry. The components are ordered as (N, E, Z), with the
+    vertical axis pointing upwards, see :ref:`conventions`.
 
     Parameters
     ----------
     wave_type : :obj:`str`
-        Wave type for which the polarization model is computed. The following options are available:
+        Wave type for which the polarization model is computed. The following
+        options are available:
 
         |  'P':     P-wave
         |  'SV':    SV-wave
@@ -383,252 +376,50 @@ class PolarizationModel3C:
         |  'L':     Love-wave
         |  'R':     Rayleigh-wave
     vp : :obj:`numpy.ndarray`
-        P-wave velocity (m/s) at the receiver location (only relevant for free-surface models)
+        P-wave velocity (m/s) at the receiver location (only relevant for
+        free-surface models)
     vs : :obj:`numpy.ndarray`
-        S-wave velocity (m/s) at the receiver location (only relevant for free-surface models)
+        S-wave velocity (m/s) at the receiver location (only relevant for
+        free-surface models)
     theta : :obj:`numpy.ndarray`
-        Inclination angle (degree), only for body waves
+        Inclination angle (degree) from the vertical axis, only for body waves
+    phi : :obj:`numpy.ndarray`
+        Propagation azimuth (degree), clockwise from North. This is the
+        direction into which the wave propagates, i.e. the opposite of the
+        back-azimuth.
     xi : :obj:`numpy.ndarray`
-        Ellipticity angle (degree), for Rayleigh waves
+        Ellipticity angle (degree), for Rayleigh waves. The particle motion is
+        retrograde for negative and prograde for positive angles.
     free_surface : :obj:`bool`
-        True (default): the wave is recorded at the free surface, False: the wave is recorded inside
-        the medium
+        True (default): the wave is recorded at the free surface, False: the
+        wave is recorded inside the medium
     """
 
-    def __init__(
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         wave_type: str,
-        scaling_velocity: float = 1,
-        free_surface: bool = True,
-        vp: np.ndarray = None,
-        vs: np.ndarray = None,
-        vl: np.ndarray = None,
-        vr: np.ndarray = None,
-        theta: np.ndarray = None,
-        phi: np.ndarray = None,
-        xi: np.ndarray = None,
+        scaling_velocity: float = 1,  # noqa: ARG002
+        free_surface: bool = True,  # noqa: FBT001, FBT002
+        vp: np.ndarray | None = None,
+        vs: np.ndarray | None = None,
+        vl: np.ndarray | None = None,  # noqa: ARG002
+        vr: np.ndarray | None = None,  # noqa: ARG002
+        theta: np.ndarray | None = None,
+        phi: np.ndarray | None = None,
+        xi: np.ndarray | None = None,
     ) -> None:
-        self.free_surface, self.wave_type = free_surface, wave_type
-        self.vp, self.vs, self.theta, self.phi, self.xi = vp, vs, theta, phi, xi
+        super().__init__(
+            wave_type,
+            free_surface=free_surface,
+            vp=vp,
+            vs=vs,
+            theta=theta,
+            phi=phi,
+            xi=xi,
+        )
         self.polarization = self.polarization_vector
 
     @property
     def polarization_vector(self) -> np.ndarray:
-        """
-        Pure state three-component polarization vector
-        """
-
-        if self.wave_type == "P":
-            if self.free_surface:
-                theta_rad = np.radians(self.theta)
-                phi_rad = np.radians(self.phi)
-
-                v = (self.vp**2 - 2.0 * self.vs**2) / (
-                    2.0 * (self.vp**2 - self.vs**2)
-                )  # Poisson's ratio
-                kappa = (2.0 * (1 - v) / (1 - 2 * v)) ** (1 / 2.0)
-                theta_s = np.arcsin(
-                    (1 / kappa) * np.sin(theta_rad)
-                )  # angle of reflected S-wave
-
-                # amplitude of reflected P-wave
-                alpha_pp = (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    - kappa**2 * (np.cos(2 * theta_s)) ** 2
-                ) / (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    + kappa**2 * (np.cos(2 * theta_s)) ** 2
-                )
-
-                # amplitude of reflected S-wave
-                alpha_ps = (2 * kappa * np.sin(2 * theta_rad) * np.cos(2 * theta_s)) / (
-                    np.sin(2 * theta_rad) * np.sin(2 * theta_s)
-                    + kappa**2 * (np.cos(2 * theta_s)) ** 2
-                )
-
-                v_x = -(
-                    np.sin(theta_rad) * np.cos(phi_rad)
-                    + alpha_pp * np.sin(theta_rad) * np.cos(phi_rad)
-                    + alpha_ps * np.cos(theta_s) * np.cos(phi_rad)
-                )
-                v_y = -(
-                    np.sin(theta_rad) * np.sin(phi_rad)
-                    + alpha_pp * np.sin(theta_rad) * np.sin(phi_rad)
-                    + alpha_ps * np.cos(theta_s) * np.sin(phi_rad)
-                )
-                v_z = (
-                    np.cos(theta_rad)
-                    - alpha_pp * np.cos(theta_rad)
-                    + alpha_ps * np.sin(theta_s)
-                )
-
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-            elif not self.free_surface:
-                theta_rad = np.radians(self.theta)
-                phi_rad = np.radians(self.phi)
-                v_x = -np.sin(theta_rad) * np.cos(phi_rad)
-                v_y = -np.sin(theta_rad) * np.sin(phi_rad)
-                v_z = np.cos(theta_rad)
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-
-        elif self.wave_type == "SV":
-            if self.free_surface:
-                theta_rad = np.radians(self.theta)
-                if isinstance(theta_rad, float):
-                    theta_rad = np.asarray(theta_rad)[np.newaxis]
-                    self.vp = np.asarray(self.vp)[np.newaxis]
-                    self.vs = np.asarray(self.vs)[np.newaxis]
-                    self.phi = np.asarray(self.phi)[np.newaxis]
-                    self.theta = np.asarray(self.theta)[np.newaxis]
-                theta_rad[theta_rad == np.pi / 4] = np.nan
-                phi_rad = np.radians(self.phi)
-                v = (self.vp**2 - 2.0 * self.vs**2) / (
-                    2.0 * (self.vp**2 - self.vs**2)
-                )  # poisson's ratio
-                kappa = (2 * (1 - v) / (1 - 2 * v)) ** (1 / 2.0)
-                theta_crit = np.arcsin(1 / kappa)
-
-                # Check whether the current incidence angle is at or above the critical angle
-                theta_p = np.zeros_like(theta_rad, dtype="complex")
-                alpha_sp = np.zeros_like(theta_rad, dtype="complex")
-                alpha_ss = np.zeros_like(theta_rad, dtype="complex")
-
-                # Special case, critical angle
-                index = theta_rad == theta_crit
-                theta_p[index] = np.pi / 2.0
-                alpha_sp[index] = (4.0 * (kappa[index] ** 2 - 1)) / (
-                    kappa[index] * (2 - kappa[index] ** 2)
-                )
-                alpha_ss[index] = -1
-
-                # Above critical angle (complex polarizaton)
-                index = theta_crit < theta_rad
-                theta_p[index] = np.arcsin(
-                    np.sin(theta_rad[index]) * self.vp[index] / self.vs[index]
-                ).astype("complex")
-                alpha_ss[index] = (
-                    4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** (-2))
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                    - np.cos(theta_rad[index]) ** 4
-                    + 4
-                    * 1j
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2) ** (1 / 2.0)
-                    * np.sin(2 * theta_rad[index])
-                    * np.sin(theta_rad[index])
-                    * (np.cos(2 * theta_rad[index])) ** 2
-                ) / (
-                    np.cos(2 * theta_rad[index]) ** 4
-                    + 4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2)
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                )
-                alpha_sp[index] = (
-                    2
-                    * kappa[index] ** -1
-                    * np.sin(2 * theta_rad[index])
-                    * np.cos(2 * theta_rad[index])
-                    * (
-                        np.cos(2 * theta_rad[index]) ** 2
-                        - 2
-                        * 1j
-                        * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** (-2))
-                        ** (1 / 2.0)
-                        * np.sin(2 * theta_rad[index])
-                        * np.sin(theta_rad[index])
-                    )
-                ) / (
-                    np.cos(2 * theta_rad[index]) ** 4
-                    + 4
-                    * (np.sin(theta_rad[index]) ** 2 - kappa[index] ** -2)
-                    * np.sin(2 * theta_rad[index]) ** 2
-                    * np.sin(theta_rad[index]) ** 2
-                )
-                # Sub-critical
-                index = theta_rad < theta_crit
-                theta_p[index] = np.arcsin(
-                    np.sin(theta_rad[index]) * self.vp[index] / self.vs[index]
-                )
-                alpha_ss[index] = (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    - kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                ) / (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    + kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                )
-                alpha_sp[index] = -(kappa[index] * np.sin(4 * theta_rad[index])) / (
-                    np.sin(2 * theta_rad[index]) * np.sin(2 * theta_p[index])
-                    + kappa[index] ** 2 * (np.cos(2 * theta_rad[index])) ** 2
-                )
-
-                v_x = (
-                    np.cos(theta_rad) * np.cos(phi_rad)
-                    - alpha_ss * np.cos(theta_rad) * np.cos(phi_rad)
-                    - alpha_sp * np.sin(theta_p) * np.cos(phi_rad)
-                )
-                v_y = (
-                    np.cos(theta_rad) * np.sin(phi_rad)
-                    - alpha_ss * np.cos(theta_rad) * np.sin(phi_rad)
-                    - alpha_sp * np.sin(theta_p) * np.sin(phi_rad)
-                )
-                v_z = (
-                    np.sin(theta_rad)
-                    + alpha_ss * np.sin(theta_rad)
-                    - alpha_sp * np.cos(theta_p)
-                )
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-
-            elif not self.free_surface:
-                theta_rad = np.radians(self.theta)
-                if isinstance(theta_rad, float):
-                    theta_rad = np.asarray(theta_rad)[np.newaxis]
-                    self.vs = np.asarray(self.vs)[np.newaxis]
-                    self.phi = np.asarray(self.phi)[np.newaxis]
-                    self.theta = np.asarray(self.theta)[np.newaxis]
-                phi_rad = np.radians(self.phi)
-                v_x = np.cos(theta_rad) * np.cos(phi_rad)
-                v_y = np.cos(theta_rad) * np.sin(phi_rad)
-                v_z = np.sin(theta_rad)
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-
-        elif self.wave_type == "SH":
-            if self.free_surface:
-                phi_rad = np.radians(self.phi)
-                v_x = np.sin(phi_rad)
-                v_y = -np.cos(phi_rad)
-                v_z = 0.0 * v_x
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-            else:
-                phi_rad = np.radians(self.phi)
-                v_x = np.sin(phi_rad)
-                v_y = -np.cos(phi_rad)
-                v_z = 0.0 * v_x
-                polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-
-        elif self.wave_type == "R":
-            if isinstance(self.phi, float) or isinstance(self.phi, int):
-                self.phi = np.asarray(self.phi)[np.newaxis]
-                self.xi = np.asarray(self.xi)[np.newaxis]
-            phi_rad = np.radians(self.phi)
-            xi_rad = np.radians(self.xi)
-            v_x = -1j * np.sin(xi_rad) * np.cos(phi_rad)
-            v_y = -1j * np.sin(xi_rad) * np.sin(phi_rad)
-            v_z = 1.0 * np.cos(xi_rad)
-
-            polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-        elif self.wave_type == "L":
-            if isinstance(self.phi, float) or isinstance(self.phi, int):
-                self.phi = np.asarray(self.phi)[np.newaxis]
-            phi_rad = np.radians(self.phi)
-            v_x = np.sin(phi_rad)
-            v_y = -np.cos(phi_rad)
-            v_z = 0.0 * v_x
-            polarization = np.asarray([v_x, v_y, v_z]).astype("complex").squeeze()
-
-        elif self.wave_type not in ["L", "R", "P", "SV", "SH"]:
-            sys.exit(f"Invalid wave type '{self.wave_type}' specified!")
-
-        polarization = np.divide(polarization, np.linalg.norm(polarization, axis=0))
-        return polarization
+        """Pure state three-component polarization vector."""
+        return _normalize(self._translation())

@@ -32,13 +32,13 @@ Adding new features: Step-by-step instructions for developers
 
 1. Fork the repository.
 
-2. If you have not done so already, install ``pre-commit``, ``black`` and ``flake8``:
+2. If you have not done so already, install TwistPy and the development tools (``pre-commit``, ``pytest`` and ``ruff``):
 
 .. code-block:: bash
 
-   >> pip install pre-commit black flake8
+   >> pip install -e . --group dev
 
-3. Install pre-commit hooks. The repository comes with a pre-commit configuration to reformat the code with ``black`` and check the code with ``flake8`` before each commit.
+3. Install pre-commit hooks. The repository comes with a pre-commit configuration to check and reformat the code with ``ruff`` before each commit.
 
 .. code-block:: bash
 
@@ -54,7 +54,13 @@ Adding new features: Step-by-step instructions for developers
 
 6. Add a test for your changes.
 
-7. Make sure that all tests pass using pytest.
+7. Make sure that all tests and checks pass:
+
+.. code-block:: bash
+
+   >> pytest
+   >> ruff check .
+   >> ruff format --check .
 
 8. Add your name to the list of contributors in ``/docs/source/contributors.rst``.
 
@@ -73,12 +79,12 @@ Remember to add ``-u`` when pushing the branch for the first time.
 Continuous Integration
 ======================
 
-CI is implemented with GitHub Actions with workflows that are run upon each commit to the repository for testing, linting, and documentation building.
+CI is implemented with GitHub Actions with workflows that are run upon each commit to the repository for testing and linting. The documentation is built by Read the Docs.
 
 Style Guide
 ===========
 
-1. We use a default line length of 88 characters, which is the default of the ``black`` formatter. Note that this line length is not enforced for docstrings.
-2. Source code must follow the PEP8 coding standards.
+1. We use a line length of 79 characters, including comments and docstrings.
+2. All rules of ``ruff`` are enabled, see ``pyproject.toml`` for the few exceptions. If a rule cannot be followed, disable it for that line only (``# noqa: RULE``).
 3. For better readability, docstrings need to be in `numpydoc <https://numpydoc.readthedocs.io/en/latest/format.html>`_ format. Please refer to the numpydoc style guide!
 4. Use type hints whenever possible!

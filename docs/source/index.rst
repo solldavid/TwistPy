@@ -2,8 +2,10 @@
 
 .. TwistPy documentation master file, created by David Sollberger
 
-Toolbox for Wavefield Inertial Sensing Techniques
-=================================================
+.. role:: tp-initial
+
+:tp-initial:`T`\ oolbox for :tp-initial:`W`\ avefield :tp-initial:`I`\ nertial :tp-initial:`S`\ ensing :tp-initial:`T`\ echniques
+=================================================================================================================================
 
 .. container:: tp-hero
 

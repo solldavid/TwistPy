@@ -88,6 +88,11 @@ section:has(> .tp-hero) > h1 {
   padding: 3.25rem 1rem 0 3rem;
 }
 
+/* Initials that form the name of the package */
+.tp-initial {
+  color: var(--pst-color-primary);
+}
+
 section > div.docutils.container.tp-hero {
   font-size: 1.15rem;
   grid-column: 1;

@@ -712,6 +712,10 @@ Additionally, we make use of a
 Noise class, for analysis windows with a random polarization. We allow waves
 to arrive from all directions (azimuth range [0 360] degrees and inclination
 range [0 90] degrees).</p>
+<p>The parameter ‘C’ controls how closely the support vector machine follows the
+training data. SV-waves that arrive beyond the critical angle are
+elliptically polarized and can look similar to Rayleigh waves. If ‘C’ is too
+small, the two wave types are not properly separated.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">svm</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="w">
 </span>    <span class="n">wave_types</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">R</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">P</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">SV</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">L</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Noise</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>    <span class="n">N</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span><span class="w">
@@ -724,14 +728,14 @@ range [0 90] degrees).</p>
 </span>    <span class="n">theta</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">xi</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">free_surface</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>    <span class="n">C</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span>    <span class="n">C</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="w">
 </span>    <span class="n">kernel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">rbf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../_images/sphx_glr_six_component_wave_parameter_estimation_003.png" srcset="../_images/sphx_glr_six_component_wave_parameter_estimation_003.png" alt="six component wave parameter estimation" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Generating random polarization models for training!
 
 Training Support Vector Machine!
-Training successfully completed. Model score on independent test data is '0.8502'!
+Training successfully completed. Model score on independent test data is '0.9058'!
 Model has been saved as 'twistpy/SVC_models/love_wave.pkl'!
 </pre></div>
 </div>
@@ -786,7 +790,7 @@ Wave types have been classified!
 Computing wave parameters...
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.426 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.780 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-six-component-wave-parameter-estimation-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/6e4247bcc377be113a3f57b127257da3/six_component_wave_parameter_estimation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">six_component_wave_parameter_estimation.ipynb</span></code></a></p>

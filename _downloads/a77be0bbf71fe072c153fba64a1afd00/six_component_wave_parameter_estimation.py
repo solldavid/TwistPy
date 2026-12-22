@@ -207,6 +207,11 @@ svm = SupportVectorMachine(name="love_wave")
 # Noise class, for analysis windows with a random polarization. We allow waves
 # to arrive from all directions (azimuth range [0 360] degrees and inclination
 # range [0 90] degrees).
+#
+# The parameter 'C' controls how closely the support vector machine follows the
+# training data. SV-waves that arrive beyond the critical angle are
+# elliptically polarized and can look similar to Rayleigh waves. If 'C' is too
+# small, the two wave types are not properly separated.
 
 svm.train(
     wave_types=["R", "P", "SV", "L", "Noise"],
@@ -220,7 +225,7 @@ svm.train(
     theta=(0, 90),
     xi=(-90, 90),
     free_surface=True,
-    C=1,
+    C=100,
     kernel="rbf",
 )
 

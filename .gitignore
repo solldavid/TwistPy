@@ -3,7 +3,9 @@
 /docs/source/api/generated/twistpy*
 /docs/source/examples/
 /docs/source/tutorials/
-/docs/source/_static/
+/docs/source/_static/*
+!/docs/source/_static/style.css
+!/docs/source/_static/logo_mark*.svg
 /example_data/
 
 # OS generated files #

@@ -38,7 +38,9 @@ rng = np.random.default_rng(1)
 # purely meant to illustrate the usage of TwistPy's wave type classification
 # tools, by using the same model to generate the synthetics as we use for
 # training and classification, we are practically committing an inverse crime,
-# so that the classification will always yield perfect results.
+# so that the classification works better than it would for real data. Note
+# that SH- and Love waves have very similar polarizations at the free surface,
+# so that they are easily confused with each other.
 
 # Generate an empty time series for each wave
 N = 1000  # Number of samples in the time series
@@ -205,6 +207,11 @@ svm = SupportVectorMachine(name="nearsurface")
 # Noise class, for analysis windows with a random polarization. We allow waves
 # to arrive from all directions (azimuth range [0 360] degrees and inclination
 # range [0 90] degrees).
+#
+# The parameter 'C' controls how closely the support vector machine follows the
+# training data. SV-waves that arrive beyond the critical angle are
+# elliptically polarized and can look similar to Rayleigh waves. If 'C' is too
+# small, the two wave types are not properly separated.
 
 svm.train(
     wave_types=["R", "L", "P", "SV", "SH", "Noise"],
@@ -218,7 +225,7 @@ svm.train(
     theta=(0, 90),
     xi=(-90, 90),
     free_surface=True,
-    C=1,
+    C=100,
     kernel="rbf",
     plot_confusion_matrix=True,
 )

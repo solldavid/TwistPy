@@ -65,52 +65,14 @@ def _reflect_sv(
         Amplitude of the reflected S-wave
     """
     kappa = vp / vs
-    theta_crit = np.arcsin(1 / kappa)
-    theta_p = np.zeros_like(theta, dtype="complex")
-    alpha_sp = np.zeros_like(theta, dtype="complex")
-    alpha_ss = np.zeros_like(theta, dtype="complex")
-
-    # Special case, critical angle
-    index = theta == theta_crit
-    theta_p[index] = np.pi / 2.0
-    alpha_sp[index] = (4.0 * (kappa[index] ** 2 - 1)) / (
-        kappa[index] * (2 - kappa[index] ** 2)
-    )
-    alpha_ss[index] = -1
-
-    # Above critical angle (complex polarization)
-    index = theta > theta_crit
-    angle, ratio = theta[index], kappa[index]
-    theta_p[index] = np.emath.arcsin(np.sin(angle) * ratio)
-    real = np.cos(2 * angle) ** 2
-    imag = (
-        2
-        * np.sqrt(np.sin(angle) ** 2 - ratio**-2)
-        * np.sin(2 * angle)
-        * np.sin(angle)
-    )
-    # The reflection is total, i.e. the amplitude of alpha_ss is 1
-    alpha_ss[index] = (imag**2 - real**2 + 2j * real * imag) / (
-        real**2 + imag**2
-    )
-    alpha_sp[index] = (
-        2
-        / ratio
-        * np.sin(2 * angle)
-        * np.cos(2 * angle)
-        * (real - 1j * imag)
-        / (real**2 + imag**2)
-    )
-
-    # Below critical angle
-    index = theta < theta_crit
-    angle, ratio = theta[index], kappa[index]
-    angle_p = np.arcsin(np.sin(angle) * ratio)
-    theta_p[index] = angle_p
-    sines = np.sin(2 * angle) * np.sin(2 * angle_p)
-    cosines = ratio**2 * np.cos(2 * angle) ** 2
-    alpha_ss[index] = (sines - cosines) / (sines + cosines)
-    alpha_sp[index] = -(ratio * np.sin(4 * angle)) / (sines + cosines)
+    # Above the critical angle, the reflected P-wave is evanescent. This sign
+    # of the complex angle makes it decay with depth for the time dependency
+    # exp(-i * omega * t), which is also used for Rayleigh waves.
+    theta_p = np.emath.arcsin(np.sin(theta) * kappa).conj().astype("complex")
+    sines = np.sin(2 * theta) * np.sin(2 * theta_p)
+    cosines = kappa**2 * np.cos(2 * theta) ** 2
+    alpha_ss = (sines - cosines) / (sines + cosines)
+    alpha_sp = -(kappa * np.sin(4 * theta)) / (sines + cosines)
     return theta_p, alpha_sp, alpha_ss
 
 
@@ -150,12 +112,6 @@ class _PolarizationModel:
                 value = np.radians(value)
             values.append(value)
         return [array.copy() for array in np.broadcast_arrays(*values)]
-
-    def _get_sv(self) -> list[np.ndarray]:
-        """Get the parameters of an SV-wave at the free surface."""
-        theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
-        theta[theta == np.pi / 4] = np.nan
-        return [theta, phi, vp, vs]
 
     def _translation(self) -> list[np.ndarray]:
         """Compute the translational components."""
@@ -198,7 +154,7 @@ class _PolarizationModel:
         theta, phi = self._get("theta", "phi")
         horizontal, vertical = np.cos(theta), np.sin(theta)
         if self.free_surface:
-            theta, phi, vp, vs = self._get_sv()
+            theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
             theta_p, alpha_sp, alpha_ss = _reflect_sv(theta, vp, vs)
             horizontal = (1 - alpha_ss) * np.cos(theta) - alpha_sp * np.sin(
                 theta_p
@@ -333,7 +289,7 @@ class PolarizationModel6C(_PolarizationModel):
             theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
             amplitude = _reflect_p(theta, vp, vs)[2] / (2 * vs)
         else:
-            theta, phi, vp, vs = self._get_sv()
+            theta, phi, vp, vs = self._get("theta", "phi", "vp", "vs")
             amplitude = (1 + _reflect_sv(theta, vp, vs)[2]) / (2 * vs)
         return [
             -amplitude * np.sin(phi),

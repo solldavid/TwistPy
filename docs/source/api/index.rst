@@ -76,6 +76,8 @@ Tools for array processing.
     :nosignatures:
 
     BeamformingArray
+    MultiComponentBeamformingArray
+    BeamPower
 
 Utility functions
 -----------------

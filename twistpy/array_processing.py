@@ -1,6 +1,7 @@
 # Copyright (C) 2022 The TwistPy Developers
 """Beamforming for seismic arrays."""
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -11,13 +12,35 @@ from spectrum import dpss
 
 from twistpy._grid import grid_axis
 from twistpy._log import report
+from twistpy.polarization.model import PolarizationModel6C
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from matplotlib.axes import Axes
-    from obspy.core import UTCDateTime
+    from obspy.core import Trace, UTCDateTime
 
 # Number of grid points for which the beam power is computed at once
 CHUNK_SIZE = 2**16
+
+# Components of a station in the order of the polarization models
+COMPONENTS = ("traN", "traE", "traZ", "rotN", "rotE", "rotZ")
+CHANNEL_CODE_LENGTH = 3
+
+# Parameters that span the search space of each wave type
+SEARCH_PARAMETERS = {
+    "P": ("velocity", "azimuth", "inclination", "vp_to_vs"),
+    "SV": ("velocity", "azimuth", "inclination", "vp_to_vs"),
+    "SH": ("velocity", "azimuth", "inclination"),
+    "L": ("velocity", "azimuth"),
+    "R": ("velocity", "azimuth", "ellipticity"),
+}
+
+# Largest difference of the sampling times between traces in samples
+MAXIMUM_TIME_SHIFT = 0.1
+
+# Waves are not observable if their relative amplitude is below this value
+MINIMUM_AMPLITUDE = 1e-10
 
 
 def _search_axis(limits: float | tuple) -> np.ndarray:
@@ -31,7 +54,9 @@ class BeamformingArray:
     r"""Beamforming for arbitrarily-shaped arrays.
 
     This class serves as an interface to apply various beamforming techniques
-    to single-component data recorded on arbitrarily-shaped arrays. It makes
+    to single-component data recorded on arbitrarily-shaped arrays. See
+    :class:`MultiComponentBeamformingArray` for data with several components
+    per station. It makes
     use of the multi-taper method for spectral estimation [1],[2]. Currently,
     the available beamforming methods are: BARTLETT beamforming, MVDR (Capon)
     beamforming, and the MUSIC algorithm.
@@ -406,28 +431,13 @@ class BeamformingArray:
             N_azimuth_grid, N_velocity_grid) for plane waves or (N_x_grid,
             N_y_grid, N_z_grid, N_velocity_grid) for spherical waves
         """
-        if method == "MUSIC":
-            _, eigenvectors = np.linalg.eigh(covariance)
-            noise = eigenvectors[:, : self.N - number_of_sources]
-            matrix = noise @ noise.conj().T
-        elif method == "MVDR":
-            mean_eigenvalue = np.trace(covariance).real / self.N
-            matrix = pinvh(
-                covariance
-                + diagonal_loading * mean_eigenvalue * np.eye(self.N)
-            )
-        elif method == "BARTLETT":
-            matrix = covariance
-        else:
-            msg = (
-                f"Unknown beam-forming method: '{method}'! Available methods "
-                "are: 'MUSIC', 'BARTLETT', 'MVDR'!"
-            )
-            raise ValueError(msg)
+        matrix = _power_matrix(
+            covariance, method, number_of_sources, diagonal_loading
+        )
         # Limit the memory that is needed for large search grids
         power = np.concatenate(
             [
-                np.sum(chunk.conj() @ matrix * chunk, axis=-1)
+                _quadratic_form(chunk, matrix)
                 for chunk in np.array_split(
                     self.steering_vectors,
                     len(self.steering_vectors) // CHUNK_SIZE + 1,
@@ -437,6 +447,580 @@ class BeamformingArray:
         if method != "BARTLETT":
             power = 1 / power
         return np.reshape(power, self._grid_shape)
+
+
+@dataclass(frozen=True)
+class BeamPower:
+    """Beam power of one wave type on a grid of wave parameters.
+
+    Attributes
+    ----------
+    wave_type : :obj:`str`
+        Wave type, either 'P', 'SV', 'SH', 'L', or 'R'
+    power : :obj:`~numpy.ndarray`
+        Beam power with one dimension for each of the wave parameters. It is
+        NaN where the polarization is not defined.
+    axes : :obj:`dict` of :obj:`~numpy.ndarray`
+        Name and values of the wave parameter along each dimension of power
+    """
+
+    wave_type: str
+    power: np.ndarray
+    axes: dict[str, np.ndarray]
+
+    def best(self) -> dict[str, float]:
+        """Get the wave parameters with the largest beam power.
+
+        Returns
+        -------
+        parameters : :obj:`dict` of :obj:`float`
+            Value of each wave parameter, and the beam power as 'power'
+        """
+        if np.isnan(self.power).all():
+            msg = (
+                f"Waves of type '{self.wave_type}' cannot be observed with "
+                "the components of the array!"
+            )
+            raise ValueError(msg)
+        index = np.unravel_index(np.nanargmax(self.power), self.power.shape)
+        parameters = {
+            name: float(values[i])
+            for i, (name, values) in zip(index, self.axes.items(), strict=True)
+        }
+        return parameters | {"power": float(self.power[index])}
+
+    def maximum(self, *names: str) -> np.ndarray:
+        """Get the largest beam power as a function of some parameters.
+
+        Parameters
+        ----------
+        *names : :obj:`str`
+            Wave parameters to keep, for example 'azimuth' and 'velocity'. The
+            maximum over all other parameters is computed.
+
+        Returns
+        -------
+        power : :obj:`~numpy.ndarray`
+            Beam power with the given parameters as dimensions
+        """
+        order = [list(self.axes).index(name) for name in names]
+        others = tuple(set(range(self.power.ndim)) - set(order))
+        # Undefined values are only returned if there are no other ones
+        power = np.max(
+            np.where(np.isnan(self.power), -np.inf, self.power), axis=others
+        )
+        power[np.isneginf(power)] = np.nan
+        # The remaining dimensions are still in their original order
+        return np.transpose(power, [sorted(order).index(i) for i in order])
+
+
+class MultiComponentBeamformingArray:
+    r"""Beamforming for arrays with several components per station.
+
+    In contrast to :class:`BeamformingArray`, which only uses the time delays
+    between the stations, the polarization of the waves is used as well. This
+    makes it possible to distinguish between different wave types and to
+    estimate parameters such as the ellipticity of Rayleigh waves.
+
+    Each station can have any of the components traN, traE, traZ, rotN, rotE,
+    and rotZ. Arrays of three-component (3C) stations, arrays of six-component
+    (6C) stations, and hybrid arrays, for example of several 3C stations and a
+    single 6C station, are therefore treated in the same way. See
+    :ref:`conventions` for the units and signs of the components.
+
+    Example usage::
+
+        array = MultiComponentBeamformingArray(
+            name="My Array", coordinates=coordinates, scaling_velocity=1000.0
+        )
+
+        # Provide one ObsPy stream for each station
+        array.add_data([stream_1, stream_2, stream_3])
+
+        # Define the search space of each wave type
+        array.set_search_space(
+            "L", velocity=(200, 1000, 20), azimuth=(0, 360, 2)
+        )
+        array.set_search_space(
+            "R",
+            velocity=(200, 1000, 20),
+            azimuth=(0, 360, 2),
+            ellipticity=(-90, 90, 10),
+        )
+
+        # Beamforming yields the beam power for each wave type
+        beams = array.beamforming(
+            method="MUSIC",
+            event_time=UTCDateTime,
+            frequency_band=(4, 6),
+            window=20,
+            number_of_sources=2,
+        )
+        print(beams["R"].best())
+
+    Parameters
+    ----------
+    name : :obj:`str`
+        Array name
+    coordinates : :obj:`~numpy.ndarray`
+        Coordinates (North, East, Up) of each station in meters as an array of
+        dimensions (Nx3), with N being the number of stations
+    scaling_velocity : :obj:`float`, default=1.
+        Scaling velocity (in m/s) that was applied to the translational data.
+        The input data is not modified, i.e. the translational components need
+        to be divided by the scaling velocity beforehand. Only relevant if
+        there are rotational components.
+    free_surface : :obj:`bool`, default=True
+        Specify whether the stations are located at the free surface in order
+        to use the corresponding polarization models.
+
+    Attributes
+    ----------
+    N : :obj:`int`
+        Number of stations in the array.
+    channels : :obj:`list` of :obj:`tuple`
+        Index of the station and name of the component of each channel
+    """
+
+    def __init__(
+        self,
+        name: str = "",
+        coordinates: np.ndarray | None = None,
+        scaling_velocity: float = 1.0,
+        *,
+        free_surface: bool = True,
+    ) -> None:
+        if coordinates is None:
+            msg = (
+                "Array coordinates need to be specified when instantiating "
+                "an object of this class!"
+            )
+            raise ValueError(msg)
+        self.name = name
+        self.coordinates = np.asarray(coordinates, dtype=float)
+        self.scaling_velocity = scaling_velocity
+        self.free_surface = free_surface
+        self.N: int = len(self.coordinates)
+        self.data = Stream()
+        self.channels: list[tuple[int, str]] = []
+        self._search_spaces: dict[str, dict[str, np.ndarray]] = {}
+
+    def add_data(
+        self,
+        data: Sequence[Stream],
+        components: Sequence[Sequence[str]] | None = None,
+    ) -> None:
+        """Add the data of all stations to the array.
+
+        Parameters
+        ----------
+        data : :obj:`list` of :obj:`~obspy.core.stream.Stream`
+            One stream for each station, in the order of the coordinates
+        components : :obj:`list` of :obj:`list` of :obj:`str`, optional
+            Names of the components (traN, traE, traZ, rotN, rotE, or rotZ) of
+            each trace in data. By default, they are obtained from the channel
+            codes, which need to end with N, E, or Z. The code J stands for
+            rotational sensors (e.g., HHZ is traZ and HJZ is rotZ).
+        """
+        if isinstance(data, Stream) or not all(
+            isinstance(stream, Stream) for stream in data
+        ):
+            msg = "Data must be a list with one Stream for each station!"
+            raise TypeError(msg)
+        if len(data) != self.N:
+            msg = (
+                f"Number of streams in data ({len(data)}) does not agree with "
+                f"number of stations in array ({self.N})!"
+            )
+            raise ValueError(msg)
+        if components is None:
+            components = [
+                [_component(trace) for trace in stream] for stream in data
+            ]
+        channels = []
+        for station, (stream, names) in enumerate(
+            zip(data, components, strict=True)
+        ):
+            if (
+                len(names) != len(stream)
+                or len(set(names)) != len(names)
+                or not set(names) <= set(COMPONENTS)
+            ):
+                msg = (
+                    f"Invalid components {list(names)} for the {len(stream)} "
+                    f"traces of station {station}! Each component can only be "
+                    f"used once and must be one of {list(COMPONENTS)}."
+                )
+                raise ValueError(msg)
+            channels.extend((station, name) for name in names)
+        if not self._common_translations(channels):
+            msg = (
+                "All stations need to have at least one translational "
+                "component in common!"
+            )
+            raise ValueError(msg)
+        self.channels = channels
+        self.data = Stream([trace for stream in data for trace in stream])
+        report("Data successfully added to the array!")
+
+    def _common_translations(
+        self, channels: list[tuple[int, str]]
+    ) -> list[str]:
+        """Get the translational components that exist at all stations."""
+        return [
+            name
+            for name in COMPONENTS[:3]
+            if all((station, name) in channels for station in range(self.N))
+        ]
+
+    def set_search_space(  # noqa: PLR0913
+        self,
+        wave_type: str,
+        *,
+        velocity: float | tuple,
+        azimuth: float | tuple = (0, 359, 1),
+        inclination: float | tuple = (0, 90, 5),
+        vp_to_vs: float | tuple = 1.73,
+        ellipticity: float | tuple = (-90, 90, 10),
+    ) -> None:
+        """Set the wave parameters that are tested for a wave type.
+
+        Parameters are either known (:obj:`float`) or searched within a range
+        that is specified as (min_value, max_value, increment). Call this
+        method once for each wave type of interest.
+
+        Parameters
+        ----------
+        wave_type : :obj:`str`
+            Wave type, either 'P', 'SV', 'SH', 'L' (Love), or 'R' (Rayleigh)
+        velocity : :obj:`float` or :obj:`tuple`
+            Propagation velocity of the wave type in m/s, i.e. the P-wave
+            velocity for 'P', the S-wave velocity for 'SV' and 'SH', and the
+            phase velocity for surface waves
+        azimuth : :obj:`float` or :obj:`tuple`
+            Propagation azimuth in degrees, clockwise from North
+        inclination : :obj:`float` or :obj:`tuple`
+            Inclination of upgoing body waves in degrees, only used for 'P',
+            'SV', and 'SH'
+        vp_to_vs : :obj:`float` or :obj:`tuple`
+            Ratio of the P-wave to the S-wave velocity, only used for 'P' and
+            'SV' at the free surface
+        ellipticity : :obj:`float` or :obj:`tuple`
+            Ellipticity angle of Rayleigh waves in degrees, only used for 'R'
+        """
+        if wave_type not in SEARCH_PARAMETERS:
+            msg = (
+                f"Invalid wave type specified: {wave_type}! Must be one of "
+                f"{list(SEARCH_PARAMETERS)}"
+            )
+            raise ValueError(msg)
+        limits = {
+            "velocity": velocity,
+            "azimuth": azimuth,
+            "inclination": inclination,
+            "vp_to_vs": vp_to_vs,
+            "ellipticity": ellipticity,
+        }
+        self._search_spaces[wave_type] = {
+            name: _search_axis(limits[name])
+            for name in SEARCH_PARAMETERS[wave_type]
+        }
+
+    def compute_steering_vectors(
+        self,
+        wave_type: str,
+        frequency: float,
+        **parameters: float | np.ndarray,
+    ) -> np.ndarray:
+        """Compute the steering vectors for given wave parameters.
+
+        They describe the relative amplitude and phase of all channels.
+
+        Parameters
+        ----------
+        wave_type : :obj:`str`
+            Wave type, either 'P', 'SV', 'SH', 'L', or 'R'
+        frequency : :obj:`float`
+            Frequency in Hz
+        **parameters : :obj:`float` or :obj:`~numpy.ndarray`
+            Wave parameters of the wave type, see :meth:`set_search_space`
+
+        Returns
+        -------
+        steering_vectors : :obj:`~numpy.ndarray` of :obj:`numpy.complex128`
+            Steering vectors of shape (N_parameters, N_channels). The
+            six-component polarization at a single station has unit length.
+        """
+        values = {
+            name: np.atleast_1d(np.asarray(value, dtype=float))
+            for name, value in parameters.items()
+        }
+        velocity, azimuth = values["velocity"], values["azimuth"]
+        models = {"phi": azimuth}
+        if wave_type in {"L", "R"}:
+            models["v" + wave_type.lower()] = velocity
+            inclination = np.full_like(velocity, 90.0)
+        else:
+            inclination = models["theta"] = values["inclination"]
+            ratio = values.get("vp_to_vs", 1.0)
+            models["vp"] = velocity * (1.0 if wave_type == "P" else ratio)
+            models["vs"] = velocity / (ratio if wave_type == "P" else 1.0)
+        if wave_type == "R":
+            models["xi"] = values["ellipticity"]
+        # The phase of the models has the opposite sign compared to the Fourier
+        # transform that is used to estimate the spectra
+        polarization = (
+            PolarizationModel6C(
+                wave_type,
+                scaling_velocity=self.scaling_velocity,
+                free_surface=self.free_surface,
+                **models,
+            )
+            .polarization.reshape(len(COMPONENTS), -1)
+            .conj()
+        )
+        horizontal = np.sin(np.radians(inclination))
+        slowness = np.stack(
+            np.broadcast_arrays(
+                horizontal * np.cos(np.radians(azimuth)) / velocity,
+                horizontal * np.sin(np.radians(azimuth)) / velocity,
+                np.cos(np.radians(inclination)) / velocity,
+            ),
+            axis=-1,
+        )
+        if wave_type in {"L", "R"}:
+            slowness[:, 2] = 0.0
+        delays = slowness @ (self.coordinates - self.coordinates[0]).T
+        phases = np.exp(-2j * np.pi * frequency * delays)
+        stations = [station for station, _ in self.channels]
+        indices = [COMPONENTS.index(name) for _, name in self.channels]
+        return phases[:, stations] * polarization[indices].T
+
+    def beamforming(  # noqa: PLR0913
+        self,
+        method: str = "MUSIC",
+        *,
+        event_time: UTCDateTime,
+        frequency_band: tuple[float, float],
+        window: float = 5,
+        number_of_sources: int = 1,
+        diagonal_loading: float = 0.1,
+        time_bandwidth_product: float = 2.0,
+        noise_window: tuple[UTCDateTime, UTCDateTime] | None = None,
+    ) -> dict[str, BeamPower]:
+        r"""Compute the beam power for all wave types with a search space.
+
+        The amplitudes of each station are normalized by the translational
+        components that exist at all stations, which accounts for different
+        site amplifications. The amplitude ratios between the components of a
+        station, which contain the polarization, are not changed.
+
+        Parameters
+        ----------
+        method : :obj:`str`, default='MUSIC'
+            Beamforming method to use, either 'BARTLETT', 'MVDR', or 'MUSIC',
+            see :meth:`BeamformingArray.beamforming`
+        event_time : :obj:`~obspy.core.datetime.UTCDateTime`
+            Start time of the analysis window
+        frequency_band : :obj:`tuple`
+            Frequency band (minimum_frequency, maximum_frequency) over which
+            the covariance matrices are averaged
+        window : :obj:`float`
+            Length of the time window as the number of dominant periods, see
+            :meth:`BeamformingArray.beamforming`
+        number_of_sources : :obj:`int`
+            Number of waves that arrive at the same time, including all wave
+            types (only relevant for MUSIC)
+        diagonal_loading : :obj:`float`, default=0.1
+            Stabilization of the covariance matrix as a fraction of its mean
+            eigenvalue (only relevant for MVDR)
+        time_bandwidth_product : :obj:`float`, default=2.0
+            Time-half-bandwidth product of the tapers that are used to estimate
+            the spectra (at least 1)
+        noise_window : :obj:`tuple` of :obj:`~obspy.core.UTCDateTime`
+            Start and end time of a window that only contains noise. If
+            specified, noisy channels get a smaller weight. This is recommended
+            if there are rotational components, since their noise level is
+            usually different from the one of the translational components. By
+            default, the noise level of all channels is assumed to be equal
+            after the scaling velocity has been applied.
+
+        Returns
+        -------
+        beams : :obj:`dict` of :obj:`BeamPower`
+            Beam power for each wave type. For MUSIC, the values of different
+            wave types can be compared to each other: the largest one belongs
+            to the wave that explains the data best.
+        """
+        if not self.channels:
+            msg = f"There is no data attached to the array '{self.name}' yet!"
+            raise ValueError(msg)
+        if not self._search_spaces:
+            msg = "Please specify a wave type with set_search_space() first!"
+            raise ValueError(msg)
+        if method == "MUSIC" and not (
+            0 < number_of_sources < len(self.channels)
+        ):
+            msg = (
+                "The number of sources must be larger than 0 and smaller than "
+                f"the number of channels ({len(self.channels)})!"
+            )
+            raise ValueError(msg)
+        stats = self.data[0].stats
+        npts = int(window * stats.sampling_rate / np.mean(frequency_band))
+        spectra = _multitaper_spectra(
+            self._window(event_time, npts),
+            time_bandwidth_product,
+            frequency_band,
+            stats.sampling_rate,
+        )
+        # Normalize each station with the same factor for all of its channels
+        power = spectra.power()
+        common = self._common_translations(self.channels)
+        station_power = np.stack(
+            [
+                sum(power[self.channels.index((i, name))] for name in common)
+                for i in range(self.N)
+            ]
+        )
+        scales = _inverse_amplitude(station_power)[
+            [station for station, _ in self.channels]
+        ]
+        weights = np.ones(len(self.channels))
+        if noise_window is not None:
+            start, end = noise_window
+            noise = _multitaper_spectra(
+                self._window(start, int((end - start) * stats.sampling_rate)),
+                time_bandwidth_product,
+                frequency_band,
+                stats.sampling_rate,
+            ).power()
+            level = np.mean(noise, axis=1) * np.nanmean(scales**2, axis=1)
+            if not (level > 0).all():
+                msg = "The noise window must contain a signal at all channels!"
+                raise ValueError(msg)
+            weights = np.sqrt(np.mean(level) / level)
+
+        covariance, frequency = spectra.covariance(
+            scales * weights[:, np.newaxis]
+        )
+        matrix = _power_matrix(
+            covariance, method, number_of_sources, diagonal_loading
+        )
+        return {
+            wave_type: BeamPower(
+                wave_type,
+                self._power(
+                    wave_type, axes, matrix, frequency, weights, method=method
+                ),
+                axes,
+            )
+            for wave_type, axes in self._search_spaces.items()
+        }
+
+    def _window(self, start: UTCDateTime, npts: int) -> np.ndarray:
+        """Get a time window of all channels."""
+        rate = self.data[0].stats.sampling_rate
+        traces = [
+            trace.slice(start, start + (npts - 1) / rate)
+            for trace in self.data
+        ]
+        if (
+            any(
+                trace.stats.npts != traces[0].stats.npts
+                or not np.isclose(trace.stats.sampling_rate, rate)
+                or abs(trace.stats.starttime - traces[0].stats.starttime)
+                > MAXIMUM_TIME_SHIFT / rate
+                for trace in traces
+            )
+            or traces[0].stats.npts < npts - 1
+        ):
+            msg = (
+                "All traces need to have the same sampling times and to cover "
+                "the entire time window!"
+            )
+            raise ValueError(msg)
+        return np.asarray([trace.data for trace in traces], dtype=float)
+
+    def _power(  # noqa: PLR0913
+        self,
+        wave_type: str,
+        axes: dict[str, np.ndarray],
+        matrix: np.ndarray,
+        frequency: float,
+        weights: np.ndarray,
+        *,
+        method: str,
+    ) -> np.ndarray:
+        """Compute the beam power of one wave type on its search grid."""
+        shape = tuple(len(axis) for axis in axes.values())
+        size = int(np.prod(shape))
+        power = np.empty(size)
+        step = max(1, CHUNK_SIZE // len(self.channels))
+        for start in range(0, size, step):
+            chunk = np.arange(start, min(start + step, size))
+            indices = np.unravel_index(chunk, shape)
+            vectors = weights * self.compute_steering_vectors(
+                wave_type,
+                frequency,
+                **{
+                    name: values[index]
+                    for index, (name, values) in zip(
+                        indices, axes.items(), strict=True
+                    )
+                },
+            )
+            norm = np.linalg.norm(vectors, axis=1, keepdims=True)
+            # Waves without any motion on the components are not defined
+            norm[norm < MINIMUM_AMPLITUDE * np.max(weights)] = np.nan
+            with np.errstate(invalid="ignore"):
+                power[chunk] = _quadratic_form(vectors / norm, matrix)
+        if method != "BARTLETT":
+            power = 1 / power
+        return power.reshape(shape)
+
+
+def _component(trace: Trace) -> str:
+    """Get the name of the component from the channel code of a trace."""
+    code = trace.stats.channel
+    if len(code) != CHANNEL_CODE_LENGTH or code[-1] not in "NEZ":
+        msg = (
+            f"The component of the channel '{code}' is unknown! Please "
+            "specify the argument 'components'."
+        )
+        raise ValueError(msg)
+    return ("rot" if code[1] == "J" else "tra") + code[-1]
+
+
+def _power_matrix(
+    covariance: np.ndarray,
+    method: str,
+    number_of_sources: int,
+    diagonal_loading: float,
+) -> np.ndarray:
+    """Get the matrix that yields the (inverse) power of steering vectors."""
+    size = len(covariance)
+    if method == "MUSIC":
+        _, eigenvectors = np.linalg.eigh(covariance)
+        noise = eigenvectors[:, : size - number_of_sources]
+        return noise @ noise.conj().T
+    if method == "MVDR":
+        mean_eigenvalue = np.trace(covariance).real / size
+        return pinvh(
+            covariance + diagonal_loading * mean_eigenvalue * np.eye(size)
+        )
+    if method == "BARTLETT":
+        return covariance
+    msg = (
+        f"Unknown beam-forming method: '{method}'! Available methods "
+        "are: 'MUSIC', 'BARTLETT', 'MVDR'!"
+    )
+    raise ValueError(msg)
+
+
+def _quadratic_form(vectors: np.ndarray, matrix: np.ndarray) -> np.ndarray:
+    """Compute the quadratic form of a matrix for vectors along the rows."""
+    return np.sum(vectors.conj() @ matrix * vectors, axis=-1).real
 
 
 class GradiometryArray:
@@ -474,18 +1058,56 @@ def cmmt(
     return _band_covariance(data, Nw, freq_band, fsamp)[0]
 
 
-def _band_covariance(
+@dataclass(frozen=True)
+class _Spectra:
+    """Multitaper spectra within a frequency band."""
+
+    # Weights of the tapers
+    weights: np.ndarray
+    # Spectra of shape (N_tapers, N_traces, N_frequencies)
+    values: np.ndarray
+    frequencies: np.ndarray
+    frequency_band: tuple
+
+    def power(self) -> np.ndarray:
+        """Compute the power of each trace and frequency."""
+        return np.einsum("t,tnf->nf", self.weights, np.abs(self.values) ** 2)
+
+    def covariance(self, scales: np.ndarray) -> tuple[np.ndarray, float]:
+        """Average the scaled covariance matrices over the frequency band.
+
+        The mean of all frequencies that were used is returned as well.
+        """
+        scaled = self.values * scales
+        covariances = np.einsum(
+            "t,tif,tjf->fij",
+            self.weights,
+            scaled,
+            scaled.conj(),
+            optimize=True,
+        )
+        # Frequencies without any signal at one of the stations are not defined
+        finite = np.isfinite(covariances).all(axis=(1, 2))
+        if not finite.any():
+            msg = (
+                "No signal at all stations within the frequency band "
+                f"{self.frequency_band}!"
+            )
+            raise ValueError(msg)
+        return (
+            np.mean(covariances[finite], axis=0),
+            np.mean(self.frequencies[finite]),
+        )
+
+
+def _multitaper_spectra(
     data: np.ndarray,
     time_bandwidth_product: float,
     freq_band: tuple,
     fsamp: float,
-) -> tuple[np.ndarray, float]:
-    """Compute the averaged covariance matrix and its mean frequency.
-
-    See :func:`cmmt` for a description of the parameters.
-    """
-    # Number of stations and time sampling points
-    n_stations, npts = data.shape
+) -> _Spectra:
+    """Compute the multitaper spectra of all traces, see :func:`cmmt`."""
+    npts = data.shape[1]
     # Next power of 2 (for FFT). For very short windows, the frequency
     # resolution might suffer
     nfft = max(257, 2 ** int(np.log2(npts) + 1) + 1)
@@ -503,33 +1125,31 @@ def _band_covariance(
 
     # Mutitaper spectral estimation (tapers, stations, frequencies)
     spectra = rfft(tapers.T[:, np.newaxis] * data, 2 * nfft, axis=-1)
-
-    # Inverse of weighted Power spectrum for scaling
-    # (not defined for stations without any signal)
-    power = np.einsum("t,tnf->nf", weights, np.abs(spectra) ** 2)
-    power[power == 0] = np.nan
-    scales = 1 / np.sqrt(power)
-
-    # Only compute covariance matrices within the specified frequency band
     f = np.arange(nfft + 1) * fsamp / (2 * nfft)
     band = (f >= freq_band[0]) & (f < freq_band[1])
-    spectra = spectra[:, :, band] * scales[:, band]
+    return _Spectra(weights, spectra[:, :, band], f[band], freq_band)
 
-    # Compute covariance matrices and sum over tapers
-    covariances = np.einsum(
-        "t,tif,tjf->fij", weights, spectra, spectra.conj(), optimize=True
-    ).reshape(-1, n_stations, n_stations)
 
-    # Frequencies without any signal at one of the stations are not defined
-    finite = np.isfinite(covariances).all(axis=(1, 2))
-    if not finite.any():
-        msg = (
-            f"No signal at all stations within the frequency band {freq_band}!"
-        )
-        raise ValueError(msg)
+def _inverse_amplitude(power: np.ndarray) -> np.ndarray:
+    """Get normalization factors, which are NaN if there is no signal."""
+    return 1 / np.sqrt(np.where(power == 0, np.nan, power))
 
-    # Average over frequency range
-    return np.mean(covariances[finite], axis=0), np.mean(f[band][finite])
+
+def _band_covariance(
+    data: np.ndarray,
+    time_bandwidth_product: float,
+    freq_band: tuple,
+    fsamp: float,
+) -> tuple[np.ndarray, float]:
+    """Compute the averaged covariance matrix and its mean frequency.
+
+    Each trace is normalized by its power spectrum. See :func:`cmmt` for a
+    description of the parameters.
+    """
+    spectra = _multitaper_spectra(
+        data, time_bandwidth_product, freq_band, fsamp
+    )
+    return spectra.covariance(_inverse_amplitude(spectra.power()))
 
 
 def _grid_index(

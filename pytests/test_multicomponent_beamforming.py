@@ -459,3 +459,93 @@ def test_invalid_input() -> None:
         array.add_data(array.data)
     with pytest.raises(ValueError, match="no data attached"):
         beamform(MultiComponentBeamformingArray(coordinates=COORDINATES))
+
+
+@pytest.mark.parametrize("method", ["MUSIC", "BARTLETT"])
+def test_whitening(method: str) -> None:
+    """Whitening reduces the bias in case of a steep spectrum."""
+    data = rayleigh(60, 600, -35)
+    f = np.fft.rfftfreq(NPTS, 1 / RATE)
+    slope = (np.maximum(f, 0.5) / np.mean(BAND)) ** 4 * (f < 15)
+    data = np.fft.irfft(np.fft.rfft(data) * slope, NPTS)
+    array = set_up(data, "3C", noise=1e-3)
+    array.set_search_space(
+        "R", velocity=(300, 1200, 10), azimuth=60, ellipticity=-35
+    )
+    original = [trace.data.copy() for trace in array.data]
+    velocity = {
+        whiten: np.array(
+            [
+                beamform(
+                    array,
+                    method=method,
+                    event_time=START + start,
+                    window=8,
+                    whiten=whiten,
+                )["R"].best()["velocity"]
+                for start in np.arange(0, 28, 2)
+            ]
+        )
+        for whiten in (True, False)
+    }
+    error = {key: abs(v.mean() / 600 - 1) for key, v in velocity.items()}
+    assert error[True] < 0.04
+    assert error[False] > 0.08
+    # The data of the array is not modified
+    for trace, expected in zip(array.data, original, strict=True):
+        np.testing.assert_array_equal(trace.data, expected)
+
+
+def test_whitening_with_noise_window() -> None:
+    """Whitening can be combined with a noise window."""
+    array = set_up(rayleigh(60, 600, -35), "hybrid")
+    array.set_search_space(
+        "R", velocity=(300, 1200, 20), azimuth=(0, 355, 5), ellipticity=-35
+    )
+    best = beamform(array, noise_window=(START, START + 20), whiten=True)[
+        "R"
+    ].best()
+    assert best["velocity"] == pytest.approx(600, abs=20)
+    assert best["azimuth"] == pytest.approx(60, abs=5)
+
+
+def test_whitening_single_component() -> None:
+    """Whitening also reduces the bias of single-component beamforming."""
+    data = rayleigh(60, 600, -35)[:, 2]
+    f = np.fft.rfftfreq(NPTS, 1 / RATE)
+    slope = (np.maximum(f, 0.5) / np.mean(BAND)) ** 4 * (f < 15)
+    data = np.fft.irfft(np.fft.rfft(data) * slope, NPTS)
+    array = BeamformingArray(coordinates=COORDINATES)
+    array.add_data(
+        Stream(
+            [
+                Trace(row, {"starttime": START, "sampling_rate": RATE})
+                for row in data
+            ]
+        )
+    )
+    velocities = np.arange(300, 1210, 10)
+    array.compute_steering_vectors(
+        inclination=(90, 90, 1),
+        azimuth=(60, 60, 1),
+        intra_array_velocity=(300, 1200, 10),
+    )
+    error = {}
+    for whiten in (True, False):
+        best = [
+            velocities[
+                np.argmax(
+                    array.beamforming(
+                        method="BARTLETT",
+                        event_time=START + start,
+                        frequency_band=BAND,
+                        window=8,
+                        whiten=whiten,
+                    ).ravel()
+                )
+            ]
+            for start in np.arange(0, 28, 2)
+        ]
+        error[whiten] = abs(np.mean(best) / 600 - 1)
+    assert error[True] < 0.04
+    assert error[False] > 0.08

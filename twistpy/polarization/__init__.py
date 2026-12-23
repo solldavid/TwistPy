@@ -5,6 +5,7 @@ from twistpy.polarization.dispersion import DispersionAnalysis
 from twistpy.polarization.estimator import EstimatorConfiguration
 from twistpy.polarization.machinelearning import SupportVectorMachine
 from twistpy.polarization.model import PolarizationModel3C, PolarizationModel6C
+from twistpy.polarization.statistics import ParameterStatistics
 from twistpy.polarization.time import (
     TimeDomainAnalysis3C,
     TimeDomainAnalysis6C,
@@ -17,6 +18,7 @@ from twistpy.polarization.timefrequency import (
 __all__ = [
     "DispersionAnalysis",
     "EstimatorConfiguration",
+    "ParameterStatistics",
     "PolarizationModel3C",
     "PolarizationModel6C",
     "SupportVectorMachine",

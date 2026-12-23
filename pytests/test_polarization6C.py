@@ -436,3 +436,56 @@ def test_rayleigh_wave_is_not_classified_as_sv(
     )
     labels = model.load_model().predict(features)
     assert np.mean(labels == "R") > 0.9
+
+
+@pytest.mark.parametrize("exponent", [4, -4])
+@pytest.mark.usefixtures("_model_directory")
+def test_whitening(exponent: int) -> None:
+    """Whitening reduces the bias of dispersive waves with steep spectra."""
+    rate, npts, scaling_velocity = 100.0, 20000, 800.0
+    svm = SupportVectorMachine(name="whitening")
+    svm.train(
+        wave_types=["L", "R", "Noise"],
+        N=300,
+        scaling_velocity=scaling_velocity,
+        vl=(100, 3000),
+        vr=(100, 3000),
+        plot_confusion_matrix=False,
+    )
+    f = np.maximum(np.fft.rfftfreq(npts, 1 / rate), 0.3)
+
+    def velocity(frequency: np.ndarray) -> np.ndarray:
+        return 300 + 700 * np.exp(-frequency / 4)
+
+    rng = np.random.default_rng(3)
+    amplitude = (f / 5) ** exponent * (f < 30) * (f > 0.3)
+    spectrum = np.fft.rfft(rng.normal(size=npts)) * amplitude
+    # Love wave that propagates towards the North
+    data = np.zeros((6, npts))
+    data[1] = np.fft.irfft(spectrum / scaling_velocity, npts)
+    data[5] = np.fft.irfft(spectrum / (2 * velocity(f)), npts)
+    noise = np.fft.rfft(rng.normal(size=data.shape)) * amplitude
+    data += 0.03 / scaling_velocity * np.fft.irfft(noise, npts)
+    traces = [Trace(row, {"sampling_rate": rate}) for row in data]
+
+    error = {}
+    for whiten in (True, False):
+        analysis = DispersionAnalysis(
+            *traces,
+            fmin=2.0,
+            fmax=8.0,
+            octaves=0.5,
+            window={"number_of_periods": 3, "overlap": 0.5},
+            scaling_velocity=scaling_velocity,
+            svm=svm,
+            verbose=False,
+            whiten=whiten,
+        )
+        love = analysis.statistics("c_l", dop_min=0.7)
+        assert (love.number > 50).all()
+        error[whiten] = np.abs(love.median / velocity(love.f) - 1)
+    assert (error[True] < 0.05).all()
+    assert (error[False] > 0.05).all()
+    # The input is not modified
+    for trace, row in zip(traces, data, strict=True):
+        np.testing.assert_array_equal(trace.data, row)

@@ -579,7 +579,14 @@ class TimeFrequencyAnalysis6C(_TimeFrequencyAnalysis):
             styles[name] = (velocity_name, "inferno", limits, "m/s")
 
         names = [name for name in parameters if name != "lh"]
-        _, ax = plt.subplots(len(names) + 1, 1, sharex=True)
+        rows = len(names) + 1
+        _, ax = plt.subplots(
+            rows,
+            1,
+            sharex=True,
+            figsize=(10, 2.2 * rows),
+            layout="constrained",
+        )
         self._plot_panel(
             ax[0],
             likelihood,
@@ -626,6 +633,9 @@ class TimeFrequencyAnalysis6C(_TimeFrequencyAnalysis):
             extend="max",
         )
         colorbar.set_label(label)
+        if label == "Degrees" and (vmax - vmin) % 180 == 0:
+            # Show the full range of angles, e.g. -90, -45, 0, 45, 90
+            colorbar.set_ticks(np.linspace(vmin, vmax, 5))
 
     def filter(
         self,

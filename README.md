@@ -20,6 +20,7 @@ Some of the tools available in TwistPy are:
 - Six-component wave type fingerprinting.
 - Single-station six-component Love- and Rayleigh-wave dispersion and Rayleigh wave ellipticity angle estimation.
 - Love- and Rayleigh-wave dispersion analysis with 3C, 6C, and hybrid arrays, including confidence intervals.
+- Design of 3C, 6C, and hybrid arrays: array response, side lobes, and expected precision for surface waves.
 - Dynamic tilt corrections for seismometers using direct rotation measurements.
 - Beamforming (Bartlett, MVDR, and MUSIC algorithm) with plane waves or
   spherical waves, e.g., for source localization.

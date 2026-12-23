@@ -56,6 +56,17 @@ NOT_RECORDED = 1e6
 MINIMUM_GRID_SIZE = 3
 
 
+def _wavelength_limits(coordinates: np.ndarray) -> tuple[float, float] | None:
+    """Get the wavelengths that can be resolved from the time delays."""
+    distances = pdist(coordinates)
+    if distances.size == 0:
+        return None
+    return (
+        float(2 * distances.min()),
+        float(MAXIMUM_WAVELENGTH * distances.max()),
+    )
+
+
 def _peak(power: np.ndarray, *, periodic: bool) -> tuple[int, int, np.ndarray]:
     """Find the maximum of the beam power between the grid points.
 
@@ -229,15 +240,7 @@ class ArrayDispersionAnalysis(SurfaceWaveAnalysis):
         self._periodic = np.isclose(len(self._azimuth) * azimuth[2], 360.0)
         self._set_frequency_bands(fmin, fmax, octaves)
         self._check(array)
-        distances = pdist(array.coordinates)
-        self.wavelength_limits = (
-            (
-                float(2 * distances.min()),
-                float(MAXIMUM_WAVELENGTH * distances.max()),
-            )
-            if distances.size > 0
-            else None
-        )
+        self.wavelength_limits = _wavelength_limits(array.coordinates)
 
         rate = array.data[0].stats.sampling_rate
         start = max(trace.stats.starttime for trace in array.data)

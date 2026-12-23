@@ -91,6 +91,18 @@ Tools for array processing.
 
     ArrayDispersionAnalysis
 
+.. currentmodule:: twistpy.array_design
+
+.. automodule:: twistpy.array_design
+    :no-inherited-members:
+
+.. autosummary::
+    :toctree: generated/
+    :nosignatures:
+
+    ArrayDesign
+    ArrayResponse
+
 Utility functions
 -----------------
 

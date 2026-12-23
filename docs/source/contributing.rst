@@ -81,6 +81,16 @@ Continuous Integration
 
 CI is implemented with GitHub Actions with workflows that are run upon each commit to the repository for testing and linting. The documentation is built by Read the Docs.
 
+Releases
+========
+
+Releases are published on PyPI by a GitHub Actions workflow (``.github/workflows/release.yaml``). To publish a new version:
+
+1. Increase the version number in ``pyproject.toml`` and merge the change into the main branch. A version number can only be used once on PyPI.
+2. Optionally, start the workflow *TwistPy-release* by hand in the *Actions* tab. This builds and checks the package without publishing it.
+3. Create a release on GitHub with a tag that consists of ``v`` and the version number, for example ``v0.1.0``. Describe the changes, especially the ones that require users to change their code.
+4. Approve the workflow if this is required for the environment ``pypi``.
+
 Style Guide
 ===========
 

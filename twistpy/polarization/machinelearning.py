@@ -1,13 +1,16 @@
 # Copyright (C) 2022 The TwistPy Developers
 """Wave type classification with support vector machines."""
 
+import os
 import pickle
+import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
@@ -20,7 +23,18 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 WAVE_TYPES = ("R", "L", "P", "SV", "SH", "Noise")
-MODEL_DIRECTORY = Path(__file__).resolve().parents[1] / "SVC_models"
+
+# Increase this number if the training data changes, such that models that were
+# trained with an older version of TwistPy are not used anymore
+MODEL_VERSION = 1
+
+
+def _model_directory() -> Path:
+    """Get the directory of the trained models."""
+    directory = os.environ.get("TWISTPY_MODEL_DIRECTORY")
+    if directory:
+        return Path(directory).expanduser()
+    return Path.home() / ".twistpy" / "models"
 
 
 class SupportVectorMachine:
@@ -30,10 +44,18 @@ class SupportVectorMachine:
     class merely exists for convenience. The core functionality of this class
     inherits from :obj:`sklearn.svm.SVC`.
 
+    Trained models are saved in the folder ``.twistpy/models`` in your home
+    directory. To use a different folder, set the environment variable
+    ``TWISTPY_MODEL_DIRECTORY``.
+
+    .. warning:: Models are loaded with :mod:`pickle`, which can execute
+        arbitrary code. Only use models from sources that you trust.
+
     Parameters
     ----------
     name : :obj:`str`
-        Name of the support vector machine
+        Name of the support vector machine, which is also used as the name of
+        the file
     """
 
     def __init__(self, name: str) -> None:
@@ -58,7 +80,7 @@ class SupportVectorMachine:
     @property
     def _file(self) -> Path:
         """File that contains the trained model."""
-        return MODEL_DIRECTORY / f"{self.name}.pkl"
+        return _model_directory() / f"{self.name}.pkl"
 
     def train(  # noqa: PLR0913, PLR0917
         self,
@@ -79,6 +101,10 @@ class SupportVectorMachine:
         plot_confusion_matrix: bool = True,  # noqa: FBT001, FBT002
     ) -> None:
         """Train the model with random polarization models.
+
+        The trained model is saved. If there is already a saved model with the
+        same name and the same settings, it is used instead of training a new
+        one. If the settings are different, it is trained again and replaced.
 
         Parameters
         ----------
@@ -145,16 +171,37 @@ class SupportVectorMachine:
         self.phi, self.theta, self.xi = phi, theta, xi
         self.plot_confusion_matrix = plot_confusion_matrix
 
+        settings = {
+            "version": MODEL_VERSION,
+            # Models cannot be exchanged between versions of scikit-learn
+            "sklearn": sklearn.__version__,
+            "wave_types": tuple(wave_types),
+            "N": N,
+            "scaling_velocity": scaling_velocity,
+            "vp": tuple(vp),
+            "vp_to_vs": tuple(vp_to_vs),
+            "vl": tuple(vl),
+            "vr": tuple(vr),
+            "phi": tuple(phi),
+            "theta": tuple(theta),
+            "xi": tuple(xi),
+            "free_surface": free_surface,
+            "C": C,
+            "kernel": kernel,
+            "gamma": gamma,
+        }
         if self._file.exists():
+            if self._saved_settings() == settings:
+                report(
+                    "A model with the same name and settings has already been "
+                    f"trained and is used: '{self._file}'. Delete this file "
+                    "if you want to train the model again."
+                )
+                return
             report(
-                "A trained model already exists with this name and is saved "
-                f"at '{self._file}'"
+                f"The saved model '{self._file}' was trained with different "
+                "settings or versions and is replaced!"
             )
-            report(
-                "Nothing will be done! Please delete the file above if you "
-                "want to re-train this model."
-            )
-            return
 
         report("Generating random polarization models for training! \n")
         features, labels = self._training_data(wave_types)
@@ -165,9 +212,7 @@ class SupportVectorMachine:
         )
         model = SVC(kernel=kernel, C=C, gamma=gamma)
         model.fit(x_train, y_train)
-        self._file.parent.mkdir(parents=True, exist_ok=True)
-        with self._file.open("wb") as file:
-            pickle.dump(model, file)
+        self._save(settings, model)
 
         report(
             "Training successfully completed. Model score on independent test "
@@ -184,6 +229,31 @@ class SupportVectorMachine:
                 normalize="true",
             )
             plt.show()
+
+    def _save(self, settings: dict, model: SVC) -> None:
+        """Save the settings, followed by the trained model."""
+        directory = self._file.parent
+        directory.mkdir(parents=True, exist_ok=True)
+        # Other processes never see an incomplete file
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as file:
+            temporary = Path(file.name)
+            try:
+                pickle.dump(settings, file)
+                pickle.dump(model, file)
+            except BaseException:
+                file.close()
+                temporary.unlink()
+                raise
+        temporary.replace(self._file)
+
+    def _saved_settings(self) -> dict | None:
+        """Get the settings of the saved model, or None if it is unusable."""
+        try:
+            with self._file.open("rb") as file:
+                settings = pickle.load(file)  # noqa: S301
+        except pickle.UnpicklingError, EOFError, ImportError, AttributeError:
+            return None
+        return settings if isinstance(settings, dict) else None
 
     def _training_data(
         self, wave_types: Sequence[str]
@@ -239,4 +309,5 @@ class SupportVectorMachine:
             msg = f"The model '{self.name}' has not been trained yet"
             raise FileNotFoundError(msg)
         with self._file.open("rb") as file:
+            pickle.load(file)  # noqa: S301
             return pickle.load(file)  # noqa: S301

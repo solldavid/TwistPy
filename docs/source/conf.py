@@ -8,6 +8,7 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 import datetime as dt
 import sys
+import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -149,7 +150,8 @@ author = "The TwistPy Developers"
 copyright = f"{year}, {author}"  # noqa: A001
 
 # The full version, including alpha/beta/rc tags
-release = "0.1.0"
+with (Path(__file__).resolve().parents[2] / "pyproject.toml").open("rb") as f:
+    release = tomllib.load(f)["project"]["version"]
 
 html_last_updated_fmt = "%b %d, %Y"
 html_title = "TwistPy"

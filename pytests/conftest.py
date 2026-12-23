@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from obspy.core import Trace, UTCDateTime
 
-from twistpy.polarization import SupportVectorMachine, machinelearning
+from twistpy.polarization import SupportVectorMachine
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -46,12 +46,10 @@ def traces() -> list[Trace]:
 def _model_directory(
     tmp_path_factory: pytest.TempPathFactory,
 ) -> Iterator[None]:
-    """Keep trained models out of the package directory."""
+    """Keep trained models out of the home directory."""
     with pytest.MonkeyPatch.context() as monkeypatch:
-        monkeypatch.setattr(
-            machinelearning,
-            "MODEL_DIRECTORY",
-            tmp_path_factory.mktemp("models"),
+        monkeypatch.setenv(
+            "TWISTPY_MODEL_DIRECTORY", str(tmp_path_factory.mktemp("models"))
         )
         yield
 

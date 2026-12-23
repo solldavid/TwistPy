@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 from obspy.core import Stream, UTCDateTime
 
+from twistpy import array_processing
 from twistpy.array_processing import BeamformingArray, beam, plot_beam
 from twistpy.convenience import generate_synthetics, to_obspy_stream
 
@@ -368,3 +369,20 @@ def test_spherical_waves_become_plane_waves() -> None:
         *source, intra_array_velocity=2000, frequency=20
     )
     np.testing.assert_allclose(array.steering_vectors, plane, atol=1e-3)
+
+
+@pytest.mark.parametrize("npts", [50, 501])
+@pytest.mark.parametrize("time_bandwidth_product", [1.0, 2.0, 2.5])
+def test_tapers(npts: int, time_bandwidth_product: float) -> None:
+    """The tapers are orthonormal and concentrated in frequency."""
+    number = max(1, int(2 * time_bandwidth_product) - 1)
+    tapers, eigenvalues = array_processing._tapers(  # noqa: SLF001
+        npts, time_bandwidth_product, number
+    )
+    assert tapers.shape == (npts, number)
+    np.testing.assert_allclose(tapers.T @ tapers, np.eye(number), atol=1e-9)
+    # The eigenvalues are the fraction of the energy within the bandwidth
+    padded = 64 * npts
+    energy = np.abs(np.fft.fft(tapers, padded, axis=0)) ** 2 / padded
+    inside = np.abs(np.fft.fftfreq(padded)) <= time_bandwidth_product / npts
+    np.testing.assert_allclose(energy[inside].sum(0), eigenvalues, atol=0.01)

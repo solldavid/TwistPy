@@ -1,7 +1,11 @@
 # Install the package and run the tests. The tests on macOS are in macos.yaml.
 name: TwistPy
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  # Used by release.yaml
+  workflow_call:
 
 permissions:
   contents: read

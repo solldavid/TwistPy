@@ -1,4 +1,5 @@
-![Twistpy](https://github.com/solldavid/TwistPy/blob/main/docs/source/_static/logo_adobe_title.svg)
+![Twistpy](https://raw.githubusercontent.com/solldavid/TwistPy/main/docs/source/_static/logo_adobe_title.svg)
+[![PyPI](https://img.shields.io/pypi/v/twistpy)](https://pypi.org/project/twistpy/)
 [![GithubAction Status](https://github.com/solldavid/twistpy/actions/workflows/build.yaml/badge.svg)](https://github.com/solldavid/twistpy/actions/workflows/build.yaml)
 ![OS-support](https://img.shields.io/badge/OS-linux,win,osx-850A8B.svg)
 ![Python314](https://img.shields.io/badge/python-3.14+-yellow.svg)
@@ -27,6 +28,16 @@ Some of the tools available in TwistPy are:
 - Beamforming with three-component, six-component, and hybrid arrays to separate
   different wave types.
 - Forward and inverse S-transform (Stockwell transform).
+
+TwistPy requires Python 3.14 or newer. If you use conda, install it in a new environment:
+
+```bash
+conda create -n twistpy -c conda-forge python=3.14 obspy
+conda activate twistpy
+pip install twistpy
+```
+
+See the [installation instructions](https://twistpy.org/installation.html) for other options.
 
 Check out the documentation at:
 https://twistpy.org/

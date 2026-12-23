@@ -9,7 +9,7 @@ import numpy as np
 from obspy.core import Stream, Trace
 from scipy.fft import rfft
 from scipy.linalg import pinvh
-from spectrum import dpss
+from scipy.signal.windows import dpss
 
 from twistpy._grid import grid_axis
 from twistpy._log import report
@@ -1199,7 +1199,10 @@ def _tapers(
     npts: int, time_bandwidth_product: float, number_of_tapers: int
 ) -> tuple[np.ndarray, np.ndarray]:
     """Compute the Slepian sequences and their eigenvalues."""
-    return dpss(N=npts, NW=time_bandwidth_product, k=number_of_tapers)
+    tapers, eigenvalues = dpss(
+        npts, time_bandwidth_product, number_of_tapers, return_ratios=True
+    )
+    return tapers.T, eigenvalues
 
 
 def _multitaper_spectra(

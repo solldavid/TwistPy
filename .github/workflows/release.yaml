@@ -1,0 +1,73 @@
+# Publish TwistPy on PyPI when a release is created on GitHub.
+#
+# The upload uses trusted publishing, so no password or token is needed. The
+# publisher has to be configured on PyPI with the name of this file and the
+# environment "pypi". If this workflow is started by hand in the "Actions" tab,
+# the package is built and checked, but not published.
+name: TwistPy-release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/build.yaml
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Compare the tag with the version of the package
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag '$TAG' must be 'v$version'."
+            exit 1
+          fi
+      - name: Build the package
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Install the package and import all modules
+        run: |
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -c 'import importlib, pkgutil, twistpy; [print(importlib.import_module(m.name).__name__) for m in pkgutil.walk_packages(twistpy.__path__, "twistpy.")]'
+      - name: Store the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/twistpy/
+    permissions:
+      # Required for trusted publishing
+      id-token: write
+    steps:
+      - name: Get the package
+        uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist/
+      - name: Publish the package on PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

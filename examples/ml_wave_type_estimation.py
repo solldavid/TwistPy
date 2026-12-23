@@ -194,7 +194,9 @@ for n in range(signal.shape[1]):
 # first need to train a machine learning model, that allows us to classify the
 # waves. For this, we set up a support vector machine. In our example, we
 # consider wave parameters that are typical for the near surface, so we give
-# the support vector machine a fitting name
+# the support vector machine a fitting name. The trained model is saved under
+# this name in your home directory. If you run the training again with the same
+# settings, the saved model is used.
 
 svm = SupportVectorMachine(name="nearsurface")
 

@@ -650,10 +650,19 @@
 <p>Used to train and classify wave types via 6-C polarization analysis. This
 class merely exists for convenience. The core functionality of this class
 inherits from <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC" title="(in scikit-learn v1.10)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sklearn.svm.SVC</span></code></a>.</p>
+<p>Trained models are saved in the folder <code class="docutils literal notranslate"><span class="pre">.twistpy/models</span></code> in your home
+directory. To use a different folder, set the environment variable
+<code class="docutils literal notranslate"><span class="pre">TWISTPY_MODEL_DIRECTORY</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Models are loaded with <a class="reference external" href="https://docs.python.org/3/library/pickle.html#module-pickle" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pickle</span></code></a>, which can execute
+arbitrary code. Only use models from sources that you trust.</p>
+</div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Name of the support vector machine</p>
+<dt><strong>name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Name of the support vector machine, which is also used as the name of
+the file</p>
 </dd>
 </dl>
 </dd>

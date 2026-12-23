@@ -579,7 +579,7 @@ amplitudes and phases of the components:</p>
 </span><span class="n">data</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span><span class="w">
 </span><span class="n">data</span><span class="o">.</span><span class="n">remove_response</span><span class="p">(</span><span class="n">inventory</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">ACC</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pre_filt</span><span class="o">=</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11e7d6510&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11e217430&gt;
 </pre></div>
 </div>
 <p>The stations do not record at exactly the same times. The differences are
@@ -593,7 +593,7 @@ stations. We therefore interpolate all traces to the same sampling times:</p>
 </span>    <span class="n">npts</span><span class="o">=</span><span class="mi">4700</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11e7d6510&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x11e217430&gt;
 </pre></div>
 </div>
 <p>Now we collect the data of each station. Stations without a complete set of
@@ -715,7 +715,7 @@ plane wave:</p>
 </span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Explained fraction of power</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_graefenberg_array_003.png" srcset="../_images/sphx_glr_graefenberg_array_003.png" alt="graefenberg array" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x11ea5e900&gt;
+<img src="../_images/sphx_glr_graefenberg_array_003.png" srcset="../_images/sphx_glr_graefenberg_array_003.png" alt="graefenberg array" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x11e9830e0&gt;
 </pre></div>
 </div>
 <p>As expected, the Love waves arrive before the Rayleigh waves. The first peak
@@ -759,8 +759,8 @@ and estimate the wave parameters with the MUSIC algorithm:</p>
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lower left</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Propagation azimuth and phase velocity (km/s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_graefenberg_array_004.png" srcset="../_images/sphx_glr_graefenberg_array_004.png" alt="Propagation azimuth and phase velocity (km/s), Love wave, Rayleigh wave" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Love wave, 1800 s after the earthquake: {'velocity': 4450.0, 'azimuth': 166.0, 'power': 40.62789552118486}
-Rayleigh wave, 2150 s after the earthquake: {'velocity': 3650.0, 'azimuth': 154.0, 'ellipticity': -45.0, 'power': 43.74455843241005}
+<img src="../_images/sphx_glr_graefenberg_array_004.png" srcset="../_images/sphx_glr_graefenberg_array_004.png" alt="Propagation azimuth and phase velocity (km/s), Love wave, Rayleigh wave" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Love wave, 1800 s after the earthquake: {'velocity': 4450.0, 'azimuth': 166.0, 'power': 40.62789554145862}
+Rayleigh wave, 2150 s after the earthquake: {'velocity': 3650.0, 'azimuth': 154.0, 'ellipticity': -45.0, 'power': 43.74455843172703}
 
 Text(0.5, 0.991666, 'Propagation azimuth and phase velocity (km/s)')
 </pre></div>
@@ -869,15 +869,15 @@ arrivals:</p>
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_graefenberg_array_005.png" srcset="../_images/sphx_glr_graefenberg_array_005.png" alt="Propagation azimuth and inclination (degrees), P-wave, SV-wave" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>P: {'velocity': 5800.0, 'azimuth': 166.0, 'inclination': 18.0, 'vp_to_vs': 1.7261904761904763, 'power': 64.43029320126465}, explained fraction: 0.94
-SV: {'velocity': 3360.0, 'azimuth': 174.0, 'inclination': 16.0, 'vp_to_vs': 1.7261904761904763, 'power': 6.546356761128307}, explained fraction: 0.53
+<img src="../_images/sphx_glr_graefenberg_array_005.png" srcset="../_images/sphx_glr_graefenberg_array_005.png" alt="Propagation azimuth and inclination (degrees), P-wave, SV-wave" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>P: {'velocity': 5800.0, 'azimuth': 166.0, 'inclination': 18.0, 'vp_to_vs': 1.7261904761904763, 'power': 64.43029320116743}, explained fraction: 0.94
+SV: {'velocity': 3360.0, 'azimuth': 174.0, 'inclination': 16.0, 'vp_to_vs': 1.7261904761904763, 'power': 6.546356759548088}, explained fraction: 0.53
 </pre></div>
 </div>
 <p>Both directions agree well with the prediction. While the P-wave explains
 most of the recorded power, the SV-wave only explains a part of it. S-waves
 are usually a combination of SV- and SH-waves, and other phases (SKS and ScS)
 arrive less than a minute after the direct S-wave.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 15.250 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.858 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-graefenberg-array-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/4c3860013744754cf9c1467d3b58c645/graefenberg_array.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">graefenberg_array.ipynb</span></code></a></p>

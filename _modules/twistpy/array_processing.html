@@ -490,7 +490,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stream</span><span class="p">,</span> <span class="n">Trace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">rfft</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">pinvh</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">dpss</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.signal.windows</span><span class="w"> </span><span class="kn">import</span> <span class="n">dpss</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">grid_axis</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._log</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>
@@ -1719,7 +1719,10 @@
     <span class="n">npts</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">time_bandwidth_product</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">number_of_tapers</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Compute the Slepian sequences and their eigenvalues."""</span>
-    <span class="k">return</span> <span class="n">dpss</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">npts</span><span class="p">,</span> <span class="n">NW</span><span class="o">=</span><span class="n">time_bandwidth_product</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">number_of_tapers</span><span class="p">)</span>
+    <span class="n">tapers</span><span class="p">,</span> <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">dpss</span><span class="p">(</span>
+        <span class="n">npts</span><span class="p">,</span> <span class="n">time_bandwidth_product</span><span class="p">,</span> <span class="n">number_of_tapers</span><span class="p">,</span> <span class="n">return_ratios</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">tapers</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">eigenvalues</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_multitaper_spectra</span><span class="p">(</span>

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**06:51.890** total execution time for 16 files **from all galleries**:
+**06:41.232** total execution time for 16 files **from all galleries**:
 
 .. container::
 
@@ -33,16 +33,16 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_examples_dispersion.py` (``../../examples/dispersion.py``)
-     - 04:05.771
-     - 0.0
-   * - :ref:`sphx_glr_examples_graefenberg_noise.py` (``../../examples/graefenberg_noise.py``)
-     - 00:50.353
+     - 04:16.631
      - 0.0
    * - :ref:`sphx_glr_examples_ml_wave_type_estimation.py` (``../../examples/ml_wave_type_estimation.py``)
-     - 00:35.571
+     - 00:34.830
+     - 0.0
+   * - :ref:`sphx_glr_examples_graefenberg_noise.py` (``../../examples/graefenberg_noise.py``)
+     - 00:29.627
      - 0.0
    * - :ref:`sphx_glr_examples_graefenberg_array.py` (``../../examples/graefenberg_array.py``)
-     - 00:15.250
+     - 00:14.858
      - 0.0
    * - :ref:`sphx_glr_examples_array_design.py` (``../../examples/array_design.py``)
      - 00:14.597
@@ -51,13 +51,13 @@ Computation times
      - 00:13.299
      - 0.0
    * - :ref:`sphx_glr_examples_array_dispersion.py` (``../../examples/array_dispersion.py``)
-     - 00:11.070
+     - 00:11.216
      - 0.0
    * - :ref:`sphx_glr_examples_beamforming.py` (``../../examples/beamforming.py``)
-     - 00:09.744
+     - 00:10.027
      - 0.0
    * - :ref:`sphx_glr_examples_six_component_wave_parameter_estimation.py` (``../../examples/six_component_wave_parameter_estimation.py``)
-     - 00:06.780
+     - 00:06.735
      - 0.0
    * - :ref:`sphx_glr_examples_alaska_wave_parameter_estimation.py` (``../../examples/alaska_wave_parameter_estimation.py``)
      - 00:05.343
@@ -72,10 +72,10 @@ Computation times
      - 00:00.773
      - 0.0
    * - :ref:`sphx_glr_examples_multicomponent_beamforming.py` (``../../examples/multicomponent_beamforming.py``)
-     - 00:00.428
+     - 00:00.396
      - 0.0
    * - :ref:`sphx_glr_examples_source_localization.py` (``../../examples/source_localization.py``)
-     - 00:00.352
+     - 00:00.343
      - 0.0
    * - :ref:`sphx_glr_examples_stransform.py` (``../../examples/stransform.py``)
      - 00:00.232

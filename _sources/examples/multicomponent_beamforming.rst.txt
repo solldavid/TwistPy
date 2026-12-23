@@ -297,8 +297,8 @@ that we used to generate the data:
 
  .. code-block:: none
 
-    L {'velocity': 700.0, 'azimuth': 99.0, 'power': 125.90183892842379}
-    R {'velocity': 600.0, 'azimuth': 60.0, 'ellipticity': -35.0, 'power': 196.13525568257896}
+    L {'velocity': 700.0, 'azimuth': 99.0, 'power': 125.901838997627}
+    R {'velocity': 600.0, 'azimuth': 60.0, 'ellipticity': -35.0, 'power': 196.1352575012481}
 
 
 
@@ -374,7 +374,7 @@ Finally, a few practical hints:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.428 seconds)
+   **Total running time of the script:** (0 minutes 0.396 seconds)
 
 
 .. _sphx_glr_download_examples_multicomponent_beamforming.py:

@@ -120,7 +120,7 @@ amplitudes and phases of the components:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x11e7d6510>
+    <obspy.core.stream.Stream object at 0x11e217430>
 
 
 
@@ -152,7 +152,7 @@ stations. We therefore interpolate all traces to the same sampling times:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x11e7d6510>
+    <obspy.core.stream.Stream object at 0x11e217430>
 
 
 
@@ -397,7 +397,7 @@ plane wave:
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11ea5e900>
+    <matplotlib.legend.Legend object at 0x11e9830e0>
 
 
 
@@ -464,8 +464,8 @@ and estimate the wave parameters with the MUSIC algorithm:
 
  .. code-block:: none
 
-    Love wave, 1800 s after the earthquake: {'velocity': 4450.0, 'azimuth': 166.0, 'power': 40.62789552118486}
-    Rayleigh wave, 2150 s after the earthquake: {'velocity': 3650.0, 'azimuth': 154.0, 'ellipticity': -45.0, 'power': 43.74455843241005}
+    Love wave, 1800 s after the earthquake: {'velocity': 4450.0, 'azimuth': 166.0, 'power': 40.62789554145862}
+    Rayleigh wave, 2150 s after the earthquake: {'velocity': 3650.0, 'azimuth': 154.0, 'ellipticity': -45.0, 'power': 43.74455843172703}
 
     Text(0.5, 0.991666, 'Propagation azimuth and phase velocity (km/s)')
 
@@ -635,8 +635,8 @@ arrivals:
 
  .. code-block:: none
 
-    P: {'velocity': 5800.0, 'azimuth': 166.0, 'inclination': 18.0, 'vp_to_vs': 1.7261904761904763, 'power': 64.43029320126465}, explained fraction: 0.94
-    SV: {'velocity': 3360.0, 'azimuth': 174.0, 'inclination': 16.0, 'vp_to_vs': 1.7261904761904763, 'power': 6.546356761128307}, explained fraction: 0.53
+    P: {'velocity': 5800.0, 'azimuth': 166.0, 'inclination': 18.0, 'vp_to_vs': 1.7261904761904763, 'power': 64.43029320116743}, explained fraction: 0.94
+    SV: {'velocity': 3360.0, 'azimuth': 174.0, 'inclination': 16.0, 'vp_to_vs': 1.7261904761904763, 'power': 6.546356759548088}, explained fraction: 0.53
 
 
 
@@ -651,7 +651,7 @@ arrive less than a minute after the direct S-wave.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 15.250 seconds)
+   **Total running time of the script:** (0 minutes 14.858 seconds)
 
 
 .. _sphx_glr_download_examples_graefenberg_array.py:

@@ -579,8 +579,11 @@ for the near-surface in the frequency range we are interested in.</p>
 </span>    <span class="n">plot_confusion_matrix</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>A trained model already exists with this name and is saved at 'twistpy/SVC_models/dispersion_analysis2.pkl'
-Nothing will be done! Please delete the file above if you want to re-train this model.
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Generating random polarization models for training!
+
+Training Support Vector Machine!
+Training successfully completed. Model score on independent test data is '0.9228'!
+Model has been saved as '~/.twistpy/models/dispersion_analysis2.pkl'!
 </pre></div>
 </div>
 <p>We now have everything we need to extract dispersion curves from our ambient
@@ -656,24 +659,24 @@ wave type classification, are not detected:</p>
 </span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">rayleigh</span><span class="o">.</span><span class="n">ci_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m/s, </span><span class="si">{</span><span class="n">rayleigh</span><span class="o">.</span><span class="n">number</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> estimates)</span><span class="s2">&quot;</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20.0 Hz:   121 m/s (95% confidence: 118 to 125 m/s, 8590 estimates)
-16.8 Hz:   204 m/s (95% confidence: 196 to 212 m/s, 4866 estimates)
-14.1 Hz:   545 m/s (95% confidence: 509 to 580 m/s, 1738 estimates)
-11.9 Hz:   731 m/s (95% confidence: 680 to 789 m/s, 979 estimates)
-10.0 Hz:   792 m/s (95% confidence: 690 to 914 m/s, 621 estimates)
- 8.4 Hz:   925 m/s (95% confidence: 783 to 1051 m/s, 549 estimates)
- 7.1 Hz:  1088 m/s (95% confidence: 944 to 1221 m/s, 489 estimates)
- 5.9 Hz:  1159 m/s (95% confidence: 810 to 1434 m/s, 374 estimates)
- 5.0 Hz:  1116 m/s (95% confidence: 786 to 1310 m/s, 317 estimates)
- 4.2 Hz:   727 m/s (95% confidence: 413 to 1058 m/s, 315 estimates)
- 3.5 Hz:   362 m/s (95% confidence: 190 to 567 m/s, 237 estimates)
- 3.0 Hz:   157 m/s (95% confidence: 68 to 388 m/s, 211 estimates)
- 2.5 Hz:    69 m/s (95% confidence: 22 to 183 m/s, 172 estimates)
- 2.1 Hz:   100 m/s (95% confidence: 56 to 139 m/s, 358 estimates)
- 1.8 Hz:   101 m/s (95% confidence: 84 to 126 m/s, 634 estimates)
- 1.5 Hz:    80 m/s (95% confidence: 67 to 94 m/s, 620 estimates)
- 1.3 Hz:    70 m/s (95% confidence: 56 to 87 m/s, 513 estimates)
- 1.1 Hz:    67 m/s (95% confidence: 54 to 87 m/s, 561 estimates)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>20.0 Hz:   119 m/s (95% confidence: 116 to 123 m/s, 7739 estimates)
+16.8 Hz:   209 m/s (95% confidence: 200 to 217 m/s, 4148 estimates)
+14.1 Hz:   564 m/s (95% confidence: 530 to 596 m/s, 1876 estimates)
+11.9 Hz:   706 m/s (95% confidence: 650 to 759 m/s, 1074 estimates)
+10.0 Hz:   713 m/s (95% confidence: 621 to 808 m/s, 599 estimates)
+ 8.4 Hz:   787 m/s (95% confidence: 672 to 945 m/s, 529 estimates)
+ 7.1 Hz:   989 m/s (95% confidence: 808 to 1105 m/s, 445 estimates)
+ 5.9 Hz:  1095 m/s (95% confidence: 770 to 1283 m/s, 336 estimates)
+ 5.0 Hz:   989 m/s (95% confidence: 761 to 1219 m/s, 280 estimates)
+ 4.2 Hz:   710 m/s (95% confidence: 452 to 1043 m/s, 278 estimates)
+ 3.5 Hz:   433 m/s (95% confidence: 213 to 663 m/s, 259 estimates)
+ 3.0 Hz:   168 m/s (95% confidence: 81 to 485 m/s, 234 estimates)
+ 2.5 Hz:    82 m/s (95% confidence: 26 to 183 m/s, 178 estimates)
+ 2.1 Hz:   120 m/s (95% confidence: 74 to 174 m/s, 381 estimates)
+ 1.8 Hz:   101 m/s (95% confidence: 82 to 126 m/s, 624 estimates)
+ 1.5 Hz:    90 m/s (95% confidence: 77 to 115 m/s, 628 estimates)
+ 1.3 Hz:    76 m/s (95% confidence: 64 to 93 m/s, 525 estimates)
+ 1.1 Hz:    76 m/s (95% confidence: 63 to 93 m/s, 510 estimates)
 </pre></div>
 </div>
 <p>Below about 2.5 Hz, the Rayleigh wave velocity is only about 100 m/s, which
@@ -688,7 +691,7 @@ If there is a preferred direction, it is shown in red together with its 95%
 confidence interval:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">da</span><span class="o">.</span><span class="n">plot_baz</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="mf">14.0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_dispersion_002.png" srcset="../_images/sphx_glr_dispersion_002.png" alt="Back-azimuth at   14.14 Hz, Love waves (n = 188, concentration 0.26), Rayleigh waves (n = 1944, concentration 0.35)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 5.771 seconds)</p>
+<img src="../_images/sphx_glr_dispersion_002.png" srcset="../_images/sphx_glr_dispersion_002.png" alt="Back-azimuth at   14.14 Hz, Love waves (n = 243, concentration 0.34), Rayleigh waves (n = 2059, concentration 0.32)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 16.631 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-dispersion-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/4a08ec0e27f3633df1132e78997b4483/dispersion.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">dispersion.ipynb</span></code></a></p>

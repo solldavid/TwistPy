@@ -129,7 +129,7 @@ earthquake:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x11dcf2ba0>
+    <obspy.core.stream.Stream object at 0x11dfe4140>
 
 
 
@@ -421,7 +421,7 @@ day:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 50.353 seconds)
+   **Total running time of the script:** (0 minutes 29.627 seconds)
 
 
 .. _sphx_glr_download_examples_graefenberg_noise.py:

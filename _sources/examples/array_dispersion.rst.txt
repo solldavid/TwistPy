@@ -341,7 +341,7 @@ the true dispersion curves:
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x11e679fd0>
+    <matplotlib.legend.Legend object at 0x11ebb96a0>
 
 
 
@@ -382,7 +382,7 @@ from random directions, which leads to a low concentration:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.070 seconds)
+   **Total running time of the script:** (0 minutes 11.216 seconds)
 
 
 .. _sphx_glr_download_examples_array_dispersion.py:

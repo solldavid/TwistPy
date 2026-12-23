@@ -305,15 +305,17 @@ Stream object.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-198
+.. GENERATED FROM PYTHON SOURCE LINES 193-200
 
 Now to the actual wave type classification. If we haven't done so already, we
 first need to train a machine learning model, that allows us to classify the
 waves. For this, we set up a support vector machine. In our example, we
 consider wave parameters that are typical for the near surface, so we give
-the support vector machine a fitting name
+the support vector machine a fitting name. The trained model is saved under
+this name in your home directory. If you run the training again with the same
+settings, the saved model is used.
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-201
+.. GENERATED FROM PYTHON SOURCE LINES 200-203
 
 .. code-block:: Python
 
@@ -327,7 +329,7 @@ the support vector machine a fitting name
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 202-215
+.. GENERATED FROM PYTHON SOURCE LINES 204-217
 
 Now we can train the model. For details, please check the example on how to
 train a 'twistpy.machinelearning.SupportVectorMachine' object. In short, we
@@ -343,7 +345,7 @@ training data. SV-waves that arrive beyond the critical angle are
 elliptically polarized and can look similar to Rayleigh waves. If 'C' is too
 small, the two wave types are not properly separated.
 
-.. GENERATED FROM PYTHON SOURCE LINES 215-233
+.. GENERATED FROM PYTHON SOURCE LINES 217-235
 
 .. code-block:: Python
 
@@ -381,20 +383,20 @@ small, the two wave types are not properly separated.
     Generating random polarization models for training! 
 
     Training Support Vector Machine!
-    Training successfully completed. Model score on independent test data is '0.7645'!
-    Model has been saved as 'twistpy/SVC_models/nearsurface.pkl'!
+    Training successfully completed. Model score on independent test data is '0.757'!
+    Model has been saved as '~/.twistpy/models/nearsurface.pkl'!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 234-238
+.. GENERATED FROM PYTHON SOURCE LINES 236-240
 
 Now that we have trained the model, we can set up our analysis. We will
 perform 6C polarization analysis in the time domain and use a sliding time
 window that is 0.05 s long (50 samples) with an overlap between subsequent
 windows of 50%.
 
-.. GENERATED FROM PYTHON SOURCE LINES 238-252
+.. GENERATED FROM PYTHON SOURCE LINES 240-254
 
 .. code-block:: Python
 
@@ -426,12 +428,12 @@ windows of 50%.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 253-255
+.. GENERATED FROM PYTHON SOURCE LINES 255-257
 
 To classify the waves, we simply do (yielding a classification of the first
 eigenvector of the covariance matrix):
 
-.. GENERATED FROM PYTHON SOURCE LINES 255-261
+.. GENERATED FROM PYTHON SOURCE LINES 257-263
 
 .. code-block:: Python
 
@@ -457,12 +459,12 @@ eigenvector of the covariance matrix):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 262-264
+.. GENERATED FROM PYTHON SOURCE LINES 264-266
 
 Now we plot the results to verify that the wave types are properly
 classified.
 
-.. GENERATED FROM PYTHON SOURCE LINES 264-284
+.. GENERATED FROM PYTHON SOURCE LINES 266-286
 
 .. code-block:: Python
 
@@ -504,7 +506,7 @@ classified.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 285-290
+.. GENERATED FROM PYTHON SOURCE LINES 287-292
 
 If we wish to do so, we can perform the same analysis on a time-frequency
 representation of the signal obtained via the S-transform. For this, we
@@ -512,7 +514,7 @@ specify an analysis window that extends over both time and frequency. The
 window that we choose here is frequency-dependent and extends over a single
 period in time and 2 Hz in frequency.
 
-.. GENERATED FROM PYTHON SOURCE LINES 290-293
+.. GENERATED FROM PYTHON SOURCE LINES 292-295
 
 .. code-block:: Python
 
@@ -526,12 +528,12 @@ period in time and 2 Hz in frequency.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 294-296
+.. GENERATED FROM PYTHON SOURCE LINES 296-298
 
 The data that we have are oversampled, which results in unnecessary
 computations. We therefore downsample the data before we run the analysis:
 
-.. GENERATED FROM PYTHON SOURCE LINES 296-299
+.. GENERATED FROM PYTHON SOURCE LINES 298-301
 
 .. code-block:: Python
 
@@ -547,16 +549,16 @@ computations. We therefore downsample the data before we run the analysis:
  .. code-block:: none
 
 
-    <obspy.core.stream.Stream object at 0x10dd37350>
+    <obspy.core.stream.Stream object at 0x10ca71480>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 300-302
+.. GENERATED FROM PYTHON SOURCE LINES 302-304
 
 Now we set up the polarization analysis in the time-frequency domain and
 classify the waves:
 
-.. GENERATED FROM PYTHON SOURCE LINES 302-317
+.. GENERATED FROM PYTHON SOURCE LINES 304-319
 
 .. code-block:: Python
 
@@ -593,13 +595,13 @@ classify the waves:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 318-321
+.. GENERATED FROM PYTHON SOURCE LINES 320-323
 
 Now we can plot the classification using the
 TimeFrequencyAnalysis6C.plot_classification() method. We additionally plot
 the S-transform of the vertical translational component.
 
-.. GENERATED FROM PYTHON SOURCE LINES 321-372
+.. GENERATED FROM PYTHON SOURCE LINES 323-374
 
 .. code-block:: Python
 
@@ -677,7 +679,7 @@ the S-transform of the vertical translational component.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 35.571 seconds)
+   **Total running time of the script:** (0 minutes 34.830 seconds)
 
 
 .. _sphx_glr_download_examples_ml_wave_type_estimation.py:

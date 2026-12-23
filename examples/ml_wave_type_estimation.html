@@ -704,7 +704,9 @@ Stream object.</p>
 first need to train a machine learning model, that allows us to classify the
 waves. For this, we set up a support vector machine. In our example, we
 consider wave parameters that are typical for the near surface, so we give
-the support vector machine a fitting name</p>
+the support vector machine a fitting name. The trained model is saved under
+this name in your home directory. If you run the training again with the same
+settings, the saved model is used.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">svm</span> <span class="o">=</span> <a class="sphx-glr-backref-module-twistpy-polarization sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../api/generated/twistpy.polarization.SupportVectorMachine.html#twistpy.polarization.SupportVectorMachine" title="twistpy.polarization.SupportVectorMachine"><span class="n">SupportVectorMachine</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">nearsurface</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Now we can train the model. For details, please check the example on how to
@@ -739,8 +741,8 @@ small, the two wave types are not properly separated.</p>
 <img src="../_images/sphx_glr_ml_wave_type_estimation_003.png" srcset="../_images/sphx_glr_ml_wave_type_estimation_003.png" alt="ml wave type estimation" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Generating random polarization models for training!
 
 Training Support Vector Machine!
-Training successfully completed. Model score on independent test data is '0.7645'!
-Model has been saved as 'twistpy/SVC_models/nearsurface.pkl'!
+Training successfully completed. Model score on independent test data is '0.757'!
+Model has been saved as '~/.twistpy/models/nearsurface.pkl'!
 </pre></div>
 </div>
 <p>Now that we have trained the model, we can set up our analysis. We will
@@ -812,7 +814,7 @@ period in time and 2 Hz in frequency.</p>
 computations. We therefore downsample the data before we run the analysis:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">data</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x10dd37350&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;obspy.core.stream.Stream object at 0x10ca71480&gt;
 </pre></div>
 </div>
 <p>Now we set up the polarization analysis in the time-frequency domain and
@@ -898,7 +900,7 @@ Estimating wave parameters for R-Waves...
 Done!
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 35.571 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 34.830 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-ml-wave-type-estimation-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/867e22b8dcba5d891f8550d34eafbdc3/ml_wave_type_estimation.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">ml_wave_type_estimation.ipynb</span></code></a></p>

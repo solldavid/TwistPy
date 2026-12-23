@@ -554,6 +554,16 @@
 <h2>Continuous Integration<a class="headerlink" href="#continuous-integration" title="Link to this heading">#</a></h2>
 <p>CI is implemented with GitHub Actions with workflows that are run upon each commit to the repository for testing and linting. The documentation is built by Read the Docs.</p>
 </section>
+<section id="releases">
+<h2>Releases<a class="headerlink" href="#releases" title="Link to this heading">#</a></h2>
+<p>Releases are published on PyPI by a GitHub Actions workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yaml</span></code>). To publish a new version:</p>
+<ol class="arabic simple">
+<li><p>Increase the version number in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and merge the change into the main branch. A version number can only be used once on PyPI.</p></li>
+<li><p>Optionally, start the workflow <em>TwistPy-release</em> by hand in the <em>Actions</em> tab. This builds and checks the package without publishing it.</p></li>
+<li><p>Create a release on GitHub with a tag that consists of <code class="docutils literal notranslate"><span class="pre">v</span></code> and the version number, for example <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>. Describe the changes, especially the ones that require users to change their code.</p></li>
+<li><p>Approve the workflow if this is required for the environment <code class="docutils literal notranslate"><span class="pre">pypi</span></code>.</p></li>
+</ol>
+</section>
 <section id="style-guide">
 <h2>Style Guide<a class="headerlink" href="#style-guide" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
@@ -617,6 +627,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-examples-or-improve-documentation">Add examples or improve documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-features-step-by-step-instructions-for-developers">Adding new features: Step-by-step instructions for developers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-integration">Continuous Integration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#releases">Releases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#style-guide">Style Guide</a></li>
 </ul>
   </nav></div>

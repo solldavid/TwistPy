@@ -1,0 +1,10 @@
+ArrayResponse.sidelobe\_level
+=============================
+
+.. currentmodule:: twistpy.array_design
+
+.. automethod:: ArrayResponse.sidelobe_level
+
+.. raw:: html
+
+      <div style='clear:both'></div>

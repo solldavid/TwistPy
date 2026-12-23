@@ -1,0 +1,31 @@
+﻿ArrayDesign
+===========
+
+.. currentmodule:: twistpy.array_design
+
+.. add toctree option to make autodoc generate the pages
+
+.. autoclass:: ArrayDesign
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.array_design.ArrayDesign.plot_layout
+      ~twistpy.array_design.ArrayDesign.precision
+      ~twistpy.array_design.ArrayDesign.response
+   
+   
+
+   
+   
+   
+
+
+.. include:: backreferences/twistpy.array_design.ArrayDesign.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

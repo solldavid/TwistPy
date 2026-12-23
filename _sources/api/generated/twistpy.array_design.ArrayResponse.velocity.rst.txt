@@ -1,0 +1,10 @@
+ArrayResponse.velocity
+======================
+
+.. currentmodule:: twistpy.array_design
+
+.. autoattribute:: ArrayResponse.velocity
+
+.. raw:: html
+
+      <div style='clear:both'></div>

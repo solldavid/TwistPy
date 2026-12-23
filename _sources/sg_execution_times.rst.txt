@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**06:37.294** total execution time for 15 files **from all galleries**:
+**06:51.951** total execution time for 16 files **from all galleries**:
 
 .. container::
 
@@ -43,6 +43,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_examples_graefenberg_array.py` (``../../examples/graefenberg_array.py``)
      - 00:15.250
+     - 0.0
+   * - :ref:`sphx_glr_examples_array_design.py` (``../../examples/array_design.py``)
+     - 00:14.657
      - 0.0
    * - :ref:`sphx_glr_examples_marsquake.py` (``../../examples/marsquake.py``)
      - 00:13.299

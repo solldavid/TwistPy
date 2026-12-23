@@ -1,0 +1,10 @@
+ArrayResponse.frequency
+=======================
+
+.. currentmodule:: twistpy.array_design
+
+.. autoattribute:: ArrayResponse.frequency
+
+.. raw:: html
+
+      <div style='clear:both'></div>

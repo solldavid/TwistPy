@@ -1,0 +1,42 @@
+﻿ArrayResponse
+=============
+
+.. currentmodule:: twistpy.array_design
+
+.. add toctree option to make autodoc generate the pages
+
+.. autoclass:: ArrayResponse
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.array_design.ArrayResponse.plot
+      ~twistpy.array_design.ArrayResponse.sidelobe_level
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.array_design.ArrayResponse.wave_type
+      ~twistpy.array_design.ArrayResponse.frequency
+      ~twistpy.array_design.ArrayResponse.velocity
+      ~twistpy.array_design.ArrayResponse.azimuth
+      ~twistpy.array_design.ArrayResponse.slowness
+      ~twistpy.array_design.ArrayResponse.power
+   
+   
+
+
+.. include:: backreferences/twistpy.array_design.ArrayResponse.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

@@ -1,0 +1,1234 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>twistpy.array_design &#8212; TwistPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=36e47f32" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/twistpy/array_design';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://twistpy.org/_modules/twistpy/array_design.html" />
+    <link rel="icon" href="../../_static/twistpy.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_mark.svg" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="../../_static/logo_mark_dark.svg" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
+  
+  
+    <p class="title logo__title">TwistPy</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conventions.html">
+    Data conventions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    Publications
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributors.html">
+    Contributors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contact.html">
+    Contact
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../acknowledgments.html">
+    Acknowledgments
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/solldavid/TwistPy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conventions.html">
+    Data conventions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    Publications
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributors.html">
+    Contributors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contact.html">
+    Contact
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../acknowledgments.html">
+    Acknowledgments
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/solldavid/TwistPy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">twistpy.array_design</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for twistpy.array_design</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (C) 2022 The TwistPy Developers</span>
+<span class="sd">"""Design of multicomponent arrays for surface waves."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">label</span><span class="p">,</span> <span class="n">maximum_filter</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy.array_dispersion</span><span class="w"> </span><span class="kn">import</span> <span class="n">_wavelength_limits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy.array_processing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">COMPONENTS</span><span class="p">,</span>
+    <span class="n">MINIMUM_AMPLITUDE</span><span class="p">,</span>
+    <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
+
+<span class="c1"># Components of the common station types</span>
+<span class="n">STATION_TYPES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"3C"</span><span class="p">:</span> <span class="n">COMPONENTS</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"6C"</span><span class="p">:</span> <span class="n">COMPONENTS</span><span class="p">}</span>
+
+<span class="c1"># Wave parameters of each wave type</span>
+<span class="n">PARAMETERS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"L"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"velocity"</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">),</span>
+    <span class="s2">"R"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"velocity"</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">,</span> <span class="s2">"ellipticity"</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="c1"># Step (relative or in radians) for the derivatives of the wave parameters</span>
+<span class="n">STEP</span> <span class="o">=</span> <span class="mf">1e-5</span>
+
+<span class="c1"># A parameter cannot be estimated if the information about it is below this</span>
+<span class="c1"># value, or below this fraction after accounting for the other parameters</span>
+<span class="n">MINIMUM_INFORMATION</span> <span class="o">=</span> <span class="mf">1e-14</span>
+<span class="n">MINIMUM_FRACTION</span> <span class="o">=</span> <span class="mf">1e-8</span>
+
+<span class="c1"># Two maxima belong to the same lobe if the response between them does not</span>
+<span class="c1"># drop below this fraction of the smaller one</span>
+<span class="n">SAME_LOBE</span> <span class="o">=</span> <span class="mf">0.98</span>
+
+<span class="c1"># Radius around a slowness of zero that is not used to find side lobes, as the</span>
+<span class="c1"># number of grid points</span>
+<span class="n">CENTRAL_GAP</span> <span class="o">=</span> <span class="mi">4</span>
+
+<span class="n">COORDINATE_DIMENSIONS</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">HALF_POWER</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+
+<div class="viewcode-block" id="ArrayResponse">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayResponse.html#twistpy.array_design.ArrayResponse">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArrayResponse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Response of an array to a plane surface wave.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    wave_type : :obj:`str`</span>
+<span class="sd">        Type of the wave, either 'L' (Love) or 'R' (Rayleigh)</span>
+<span class="sd">    frequency : :obj:`float`</span>
+<span class="sd">        Frequency in Hz</span>
+<span class="sd">    velocity : :obj:`float`</span>
+<span class="sd">        Phase velocity of the wave in m/s</span>
+<span class="sd">    azimuth : :obj:`float`</span>
+<span class="sd">        Propagation azimuth of the wave in degrees</span>
+<span class="sd">    slowness : :obj:`~numpy.ndarray`</span>
+<span class="sd">        Tested horizontal slownesses in s/m, which are the same for the North</span>
+<span class="sd">        and the East component</span>
+<span class="sd">    power : :obj:`~numpy.ndarray`</span>
+<span class="sd">        Beam power with values from 0 to 1 and the shape (N_slowness,</span>
+<span class="sd">        N_slowness). The North component of the slowness changes along the</span>
+<span class="sd">        first axis and the East component along the second one. The values are</span>
+<span class="sd">        NaN for velocities below the smallest one that is tested.</span>
+<span class="sd">    """</span>
+
+    <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">velocity</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">slowness</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">power</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_wave</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get the slowness of the wave (North, East)."""</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">azimuth</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span>
+
+<div class="viewcode-block" id="ArrayResponse.sidelobe_level">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayResponse.sidelobe_level.html#twistpy.array_design.ArrayResponse.sidelobe_level">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sidelobe_level</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the height of the largest side lobe.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        level : :obj:`float`</span>
+<span class="sd">            Beam power of the largest side lobe relative to the main lobe. For</span>
+<span class="sd">            values close to 1, the velocity and the direction of the wave are</span>
+<span class="sd">            ambiguous. The value is 0 if there are no side lobes within the</span>
+<span class="sd">            range of tested slownesses.</span>
+<span class="sd">        """</span>
+        <span class="n">true</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">slowness</span> <span class="o">-</span> <span class="n">value</span><span class="p">)))</span>
+            <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wave</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
+        <span class="c1"># The direction is not defined at the center. Without this gap, waves</span>
+        <span class="c1"># from opposite directions would belong to the same lobe.</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">slowness</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">slowness</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">CENTRAL_GAP</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">)</span>
+        <span class="n">power</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">slowness</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slowness</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">gap</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">peaks</span> <span class="o">=</span> <span class="p">(</span><span class="n">power</span> <span class="o">==</span> <span class="n">maximum_filter</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">power</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">peaks</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">lobes</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">label</span><span class="p">(</span>
+                <span class="n">power</span> <span class="o">&gt;=</span> <span class="n">SAME_LOBE</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">power</span><span class="p">[</span><span class="n">true</span><span class="p">]),</span>
+                <span class="n">structure</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">lobes</span><span class="p">[</span><span class="n">peaks</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">power</span> <span class="o">==</span> <span class="n">level</span><span class="p">)]</span> <span class="o">!=</span> <span class="n">lobes</span><span class="p">[</span><span class="n">true</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.0</span></div>
+
+
+<div class="viewcode-block" id="ArrayResponse.plot">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayResponse.plot.html#twistpy.array_design.ArrayResponse.plot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Plot the response against the horizontal slowness.</span>
+
+<span class="sd">        The cross marks the true wave, and the white line the area in which the</span>
+<span class="sd">        beam power is larger than one half.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ax : :obj:`~matplotlib.axes.Axes`, optional</span>
+<span class="sd">            Axes for the plot. By default, a new figure is created.</span>
+<span class="sd">        show : :obj:`bool`, default=True</span>
+<span class="sd">            If True, show the plot interactively after plotting.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ax : :obj:`~matplotlib.axes.Axes`</span>
+<span class="sd">            Axes that contain the plot</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+        <span class="c1"># Plot the slowness in s/km</span>
+        <span class="n">slowness</span> <span class="o">=</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">slowness</span>
+        <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
+            <span class="n">slowness</span><span class="p">,</span>
+            <span class="n">slowness</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">power</span><span class="p">,</span>
+            <span class="n">cmap</span><span class="o">=</span><span class="s2">"magma"</span><span class="p">,</span>
+            <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">shading</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span>
+            <span class="n">rasterized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
+            <span class="n">slowness</span><span class="p">,</span>
+            <span class="n">slowness</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">power</span><span class="p">,</span>
+            <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="n">HALF_POWER</span><span class="p">],</span>
+            <span class="n">colors</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+            <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">north</span><span class="p">,</span> <span class="n">east</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wave</span><span class="p">()</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">1e3</span> <span class="o">*</span> <span class="n">east</span><span class="p">,</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">north</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"cyan"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Slowness East (s/km)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Slowness North (s/km)"</span><span class="p">)</span>
+        <span class="n">wave</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"L"</span><span class="p">:</span> <span class="s2">"Love"</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">:</span> <span class="s2">"Rayleigh"</span><span class="p">}[</span><span class="bp">self</span><span class="o">.</span><span class="n">wave_type</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wave</span><span class="si">}</span><span class="s2"> wave at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">frequency</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Beam power"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">ax</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ArrayDesign">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayDesign.html#twistpy.array_design.ArrayDesign">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArrayDesign</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Predict how well an array can measure Love and Rayleigh waves.</span>
+
+<span class="sd">    Use this class to compare different array layouts before the stations are</span>
+<span class="sd">    installed. No data is needed. The stations can be three-component (3C)</span>
+<span class="sd">    stations, six-component (6C) stations, or both (hybrid arrays), and the</span>
+<span class="sd">    predictions include the time delays between the stations as well as the</span>
+<span class="sd">    polarization of the waves.</span>
+
+<span class="sd">    Two effects limit the range of useful frequencies:</span>
+
+<span class="sd">    - At low frequencies, the wavelength is much longer than the array, and</span>
+<span class="sd">      the time delays become too small to be measured. :meth:`precision`</span>
+<span class="sd">      yields the smallest possible errors of the wave parameters.</span>
+<span class="sd">    - At high frequencies, the wavelength is shorter than the distance between</span>
+<span class="sd">      the stations, and the velocity becomes ambiguous (spatial aliasing).</span>
+<span class="sd">      This is visible as side lobes in the :meth:`response`.</span>
+
+<span class="sd">    Side lobes can also occur at low frequencies: the horizontal motion of a</span>
+<span class="sd">    wave is similar to the one of a wave that propagates in the opposite</span>
+<span class="sd">    direction, and small time delays cannot distinguish between them.</span>
+
+<span class="sd">    Example usage::</span>
+
+<span class="sd">        design = ArrayDesign(</span>
+<span class="sd">            coordinates,</span>
+<span class="sd">            components=["6C", "3C", "3C", "3C"],</span>
+<span class="sd">            scaling_velocity=500.0,</span>
+<span class="sd">        )</span>
+<span class="sd">        design.plot_layout()</span>
+<span class="sd">        design.response("R", frequency=5.0, velocity=400.0).plot()</span>
+<span class="sd">        errors = design.precision(</span>
+<span class="sd">            "R", frequency=[1, 2, 5], velocity=[800, 600, 400], snr=10</span>
+<span class="sd">        )</span>
+<span class="sd">        print(errors["velocity"])</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coordinates : :obj:`~numpy.ndarray`</span>
+<span class="sd">        Coordinates (North, East, Up) of each station in meters as an array of</span>
+<span class="sd">        dimensions (Nx3), with N being the number of stations</span>
+<span class="sd">    components : :obj:`str` or :obj:`list`, default='3C'</span>
+<span class="sd">        Type of the stations, either '3C' or '6C', or a list with one entry for</span>
+<span class="sd">        each station. An entry can also be a list of components (traN, traE,</span>
+<span class="sd">        traZ, rotN, rotE, or rotZ), for example ['traZ'] for a vertical</span>
+<span class="sd">        sensor.</span>
+<span class="sd">    scaling_velocity : :obj:`float`, default=1.</span>
+<span class="sd">        Scaling velocity (in m/s) by which the translational components are</span>
+<span class="sd">        divided. The noise of all channels is assumed to be equal afterwards.</span>
+<span class="sd">        To predict the errors correctly, set it to the noise level of the</span>
+<span class="sd">        translational components (e.g., in m/s²) divided by the one of the</span>
+<span class="sd">        rotational components (e.g., in rad/s). Only relevant if there are</span>
+<span class="sd">        rotational components.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    N : :obj:`int`</span>
+<span class="sd">        Number of stations in the array.</span>
+<span class="sd">    channels : :obj:`list` of :obj:`tuple`</span>
+<span class="sd">        Index of the station and name of the component of each channel</span>
+<span class="sd">    wavelength_limits : :obj:`tuple` of :obj:`float`</span>
+<span class="sd">        Approximate range of wavelengths (in m) that can be resolved from the</span>
+<span class="sd">        time delays between the stations: twice the smallest distance between</span>
+<span class="sd">        two stations and three times the largest one. None for a single</span>
+<span class="sd">        station.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">coordinates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">components</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="s2">"3C"</span><span class="p">,</span>
+        <span class="n">scaling_velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="p">(</span><span class="n">COORDINATE_DIMENSIONS</span><span class="p">,):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The coordinates must have the shape (N_stations, 3)!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">scaling_velocity</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The scaling velocity must be positive!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scaling_velocity</span> <span class="o">=</span> <span class="n">scaling_velocity</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">components</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">components</span> <span class="o">=</span> <span class="p">[</span><span class="n">components</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">components</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Number of entries in components (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">components</span><span class="p">)</span><span class="si">}</span><span class="s2">) does "</span>
+                <span class="sa">f</span><span class="s2">"not agree with number of stations (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="si">}</span><span class="s2">)!"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">station</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">components</span><span class="p">):</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">STATION_TYPES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="p">())</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+                <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="ow">not</span> <span class="n">names</span>
+                <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Invalid components </span><span class="si">{</span><span class="n">entry</span><span class="si">}</span><span class="s2"> of station </span><span class="si">{</span><span class="n">station</span><span class="si">}</span><span class="s2">! Must "</span>
+                    <span class="sa">f</span><span class="s2">"be one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">STATION_TYPES</span><span class="p">)</span><span class="si">}</span><span class="s2"> or a list that contains "</span>
+                    <span class="sa">f</span><span class="s2">"each of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">)</span><span class="si">}</span><span class="s2"> at most once."</span>
+                <span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">channels</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">station</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span> <span class="o">=</span> <span class="n">_wavelength_limits</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_array</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_station</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">COMPONENTS</span><span class="p">]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_model</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create an array without data to compute the steering vectors."""</span>
+        <span class="n">array</span> <span class="o">=</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">(</span>
+            <span class="n">coordinates</span><span class="o">=</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">scaling_velocity</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">scaling_velocity</span>
+        <span class="p">)</span>
+        <span class="n">array</span><span class="o">.</span><span class="n">channels</span> <span class="o">=</span> <span class="n">channels</span>
+        <span class="k">return</span> <span class="n">array</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_vectors</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute steering vectors for a translational amplitude of one."""</span>
+        <span class="n">vectors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_array</span><span class="o">.</span><span class="n">compute_steering_vectors</span><span class="p">(</span>
+            <span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span>
+        <span class="p">)</span>
+        <span class="n">translation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_station</span><span class="o">.</span><span class="n">compute_steering_vectors</span><span class="p">(</span>
+            <span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span>
+        <span class="p">)[:,</span> <span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">STATION_TYPES</span><span class="p">[</span><span class="s2">"3C"</span><span class="p">])]</span>
+        <span class="k">return</span> <span class="n">vectors</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">translation</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ArrayDesign.response">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayDesign.response.html#twistpy.array_design.ArrayDesign.response">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">response</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">velocity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">ellipticity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">40.0</span><span class="p">,</span>
+        <span class="n">minimum_velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">number_of_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute the beam power for a wave with known parameters.</span>
+
+<span class="sd">        The wave is compared with waves of the same type that have a different</span>
+<span class="sd">        velocity and direction (conventional beamforming). For Rayleigh waves,</span>
+<span class="sd">        the ellipticity angle that fits best is used for each of them, since it</span>
+<span class="sd">        is usually unknown. The response contains the polarization. To only</span>
+<span class="sd">        consider the time delays, use an array with components=[['traZ']] * N</span>
+<span class="sd">        and a Rayleigh wave.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wave_type : :obj:`str`</span>
+<span class="sd">            Wave type, either 'L' (Love) or 'R' (Rayleigh)</span>
+<span class="sd">        frequency : :obj:`float`</span>
+<span class="sd">            Frequency in Hz</span>
+<span class="sd">        velocity : :obj:`float`</span>
+<span class="sd">            Phase velocity of the wave in m/s</span>
+<span class="sd">        azimuth : :obj:`float`, default=0.</span>
+<span class="sd">            Propagation azimuth of the wave in degrees, clockwise from North</span>
+<span class="sd">        ellipticity : :obj:`float`, default=-40.</span>
+<span class="sd">            Ellipticity angle of the wave in degrees, only used for Rayleigh</span>
+<span class="sd">            waves</span>
+<span class="sd">        minimum_velocity : :obj:`float`, optional</span>
+<span class="sd">            Smallest velocity that is tested. The number and the height of the</span>
+<span class="sd">            side lobes depend on it, so use the smallest velocity that you</span>
+<span class="sd">            would search for in the data. Default: half of the velocity.</span>
+<span class="sd">        number_of_points : :obj:`int`, default=150</span>
+<span class="sd">            Number of tested slownesses along both horizontal directions</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        response : :obj:`ArrayResponse`</span>
+<span class="sd">            Response of the array</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">minimum_velocity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">minimum_velocity</span> <span class="o">=</span> <span class="n">velocity</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">minimum_velocity</span> <span class="o">&lt;</span> <span class="n">velocity</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The minimum velocity must be between 0 and the velocity!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="c1"># An even number of points avoids an infinite velocity at the center</span>
+        <span class="n">slowness</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">number_of_points</span> <span class="o">//</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">slowness</span> <span class="o">=</span> <span class="n">slowness</span> <span class="o">/</span> <span class="n">minimum_velocity</span>
+        <span class="n">north</span><span class="p">,</span> <span class="n">east</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">values</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">slowness</span><span class="p">,</span> <span class="n">slowness</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">wave_type</span> <span class="o">==</span> <span class="s2">"L"</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"ellipticity"</span><span class="p">:</span> <span class="n">ellipticity</span><span class="p">}</span>
+        <span class="n">true</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">(</span>
+            <span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="n">velocity</span><span class="p">,</span> <span class="n">azimuth</span><span class="o">=</span><span class="n">azimuth</span><span class="p">,</span> <span class="o">**</span><span class="n">extra</span>
+        <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">tested</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"velocity"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">north</span><span class="p">,</span> <span class="n">east</span><span class="p">),</span>
+            <span class="s2">"azimuth"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">east</span><span class="p">,</span> <span class="n">north</span><span class="p">)),</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">wave_type</span> <span class="o">==</span> <span class="s2">"L"</span><span class="p">:</span>
+            <span class="n">power</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span><span class="n">true</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">(</span><span class="s2">"L"</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">tested</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">power</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span>
+                <span class="n">true</span><span class="p">,</span>
+                <span class="o">*</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">(</span>
+                        <span class="s2">"R"</span><span class="p">,</span>
+                        <span class="n">frequency</span><span class="p">,</span>
+                        <span class="n">ellipticity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">north</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">angle</span><span class="p">),</span>
+                        <span class="o">**</span><span class="n">tested</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="k">for</span> <span class="n">angle</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="c1"># The corners of the grid belong to velocities that are too small</span>
+        <span class="n">power</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">north</span><span class="p">,</span> <span class="n">east</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">minimum_velocity</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">return</span> <span class="n">ArrayResponse</span><span class="p">(</span>
+            <span class="n">wave_type</span><span class="p">,</span>
+            <span class="n">frequency</span><span class="p">,</span>
+            <span class="n">velocity</span><span class="p">,</span>
+            <span class="n">azimuth</span><span class="p">,</span>
+            <span class="n">slowness</span><span class="p">,</span>
+            <span class="n">power</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">slowness</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ArrayDesign.precision">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayDesign.precision.html#twistpy.array_design.ArrayDesign.precision">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">precision</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">ellipticity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="o">-</span><span class="mf">40.0</span><span class="p">,</span>
+        <span class="n">snr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">snapshots</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Compute the smallest possible errors of the wave parameters.</span>
+
+<span class="sd">        The errors are standard deviations that are obtained from the</span>
+<span class="sd">        Cramér-Rao bound. No unbiased method can be more precise. All</span>
+<span class="sd">        parameters, including the amplitude and the phase of the wave, are</span>
+<span class="sd">        assumed to be unknown.</span>
+
+<span class="sd">        .. note::</span>
+<span class="sd">            This is the best case: a single plane wave and noise that is</span>
+<span class="sd">            independent between all channels. In field data, errors are larger</span>
+<span class="sd">            if several waves arrive at the same time, or if the stations have</span>
+<span class="sd">            different site effects. Ambiguities due to spatial aliasing are</span>
+<span class="sd">            not included either, see :meth:`ArrayResponse.sidelobe_level`.</span>
+
+<span class="sd">        The frequency, velocity, ellipticity, snr, and snapshots can be arrays</span>
+<span class="sd">        that belong together, for example to evaluate a dispersion curve.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wave_type : :obj:`str`</span>
+<span class="sd">            Wave type, either 'L' (Love) or 'R' (Rayleigh)</span>
+<span class="sd">        frequency : :obj:`float` or :obj:`~numpy.ndarray`</span>
+<span class="sd">            Frequency in Hz</span>
+<span class="sd">        velocity : :obj:`float` or :obj:`~numpy.ndarray`</span>
+<span class="sd">            Expected phase velocity in m/s</span>
+<span class="sd">        azimuth : :obj:`float` or :obj:`~numpy.ndarray`, optional</span>
+<span class="sd">            Propagation azimuths in degrees. The root-mean-square error of all</span>
+<span class="sd">            azimuths is returned. By default, all directions are used in steps</span>
+<span class="sd">            of 10 degrees.</span>
+<span class="sd">        ellipticity : :obj:`float` or :obj:`~numpy.ndarray`, default=-40.</span>
+<span class="sd">            Expected ellipticity angle in degrees, only used for Rayleigh waves</span>
+<span class="sd">        snr : :obj:`float` or :obj:`~numpy.ndarray`, default=10.</span>
+<span class="sd">            Amplitude of the translational motion at a station (vector sum of</span>
+<span class="sd">            the three components) divided by the standard deviation of the</span>
+<span class="sd">            noise at one translational channel, both at the given frequency</span>
+<span class="sd">        snapshots : :obj:`float` or :obj:`~numpy.ndarray`, default=1.</span>
+<span class="sd">            Number of independent measurements of the wave, which is about the</span>
+<span class="sd">            length of the time window (in s) times the bandwidth (in Hz). The</span>
+<span class="sd">            errors decrease with the square root of this number.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        errors : :obj:`dict` of :obj:`~numpy.ndarray`</span>
+<span class="sd">            Standard deviations with the keys 'velocity' (in m/s), 'azimuth'</span>
+<span class="sd">            (in degrees), and, for Rayleigh waves, 'ellipticity' (in degrees).</span>
+<span class="sd">            They are infinite if the parameter cannot be measured.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">velocity</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">greater</span><span class="p">(</span><span class="n">snr</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">greater</span><span class="p">(</span><span class="n">snapshots</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The SNR and the number of snapshots must be positive!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">azimuth</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="n">azimuth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_arrays</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">ellipticity</span><span class="p">,</span> <span class="n">snr</span><span class="p">,</span> <span class="n">snapshots</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">PARAMETERS</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
+            <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">information</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_information</span><span class="p">(</span><span class="n">wave_type</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+            <span class="n">variance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">_variance</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span> <span class="k">for</span> <span class="n">matrix</span> <span class="ow">in</span> <span class="n">information</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span>
+            <span class="p">)</span>
+            <span class="c1"># Convert the relative errors and radians</span>
+            <span class="n">units</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="n">errors</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">variance</span><span class="p">)</span> <span class="o">*</span> <span class="n">units</span> <span class="o">/</span> <span class="p">(</span><span class="n">ratio</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">number</span><span class="p">))</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">error</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">error</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="p">}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_information</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">velocity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">azimuth</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">ellipticity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute the Fisher information matrix for each azimuth.</span>
+
+<span class="sd">        It belongs to the logarithm of the velocity and to the angles in</span>
+<span class="sd">        radians, with a signal-to-noise ratio of one.</span>
+<span class="sd">        """</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">PARAMETERS</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span>
+        <span class="n">center</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">azimuth</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">velocity</span><span class="p">),</span>
+            <span class="s2">"azimuth"</span><span class="p">:</span> <span class="n">azimuth</span><span class="p">,</span>
+            <span class="s2">"ellipticity"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">azimuth</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">ellipticity</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"velocity"</span><span class="p">:</span> <span class="n">velocity</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span>
+            <span class="s2">"azimuth"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">STEP</span><span class="p">),</span>
+            <span class="s2">"ellipticity"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">STEP</span><span class="p">),</span>
+        <span class="p">}</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">vectors</span><span class="p">(</span><span class="n">shifted</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">sign</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">(</span>
+                <span class="n">wave_type</span><span class="p">,</span>
+                <span class="n">frequency</span><span class="p">,</span>
+                <span class="o">**</span><span class="p">{</span>
+                    <span class="n">name</span><span class="p">:</span> <span class="n">center</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                    <span class="o">+</span> <span class="p">(</span><span class="n">sign</span> <span class="o">*</span> <span class="n">steps</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">shifted</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+
+        <span class="n">wave</span> <span class="o">=</span> <span class="n">vectors</span><span class="p">()</span>
+        <span class="n">derivatives</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">(</span><span class="n">vectors</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">vectors</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span>
+            <span class="p">],</span>
+            <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Changes that are proportional to the wave itself cannot be</span>
+        <span class="c1"># distinguished from a different amplitude or phase</span>
+        <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">wave</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">power</span><span class="p">[</span><span class="n">power</span> <span class="o">&lt;</span> <span class="n">MINIMUM_AMPLITUDE</span><span class="o">**</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="n">projection</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ac,apc-&gt;ap"</span><span class="p">,</span> <span class="n">wave</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">derivatives</span><span class="p">)</span>
+        <span class="n">derivatives</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">derivatives</span>
+            <span class="o">-</span> <span class="p">(</span><span class="n">projection</span> <span class="o">/</span> <span class="n">power</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">])[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+            <span class="o">*</span> <span class="n">wave</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"apc,aqc-&gt;apq"</span><span class="p">,</span> <span class="n">derivatives</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="n">derivatives</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+        <span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check</span><span class="p">(</span>
+        <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">velocity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check the parameters of the wave."""</span>
+        <span class="k">if</span> <span class="n">wave_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PARAMETERS</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Invalid wave type specified: </span><span class="si">{</span><span class="n">wave_type</span><span class="si">}</span><span class="s2">! Must be one of "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">PARAMETERS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">greater</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+            <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">greater</span><span class="p">(</span><span class="n">velocity</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The frequency and the velocity must be positive!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ArrayDesign.plot_layout">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_design.ArrayDesign.plot_layout.html#twistpy.array_design.ArrayDesign.plot_layout">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_layout</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Plot a map of the stations.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ax : :obj:`~matplotlib.axes.Axes`, optional</span>
+<span class="sd">            Axes for the plot. By default, a new figure is created.</span>
+<span class="sd">        show : :obj:`bool`, default=True</span>
+<span class="sd">            If True, show the plot interactively after plotting.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ax : :obj:`~matplotlib.axes.Axes`</span>
+<span class="sd">            Axes that contain the plot</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+        <span class="n">rotational</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">),</span>
+            <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">channels</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"rot"</span><span class="p">)],</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">selected</span><span class="p">,</span> <span class="n">marker</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="o">~</span><span class="n">rotational</span><span class="p">,</span> <span class="s2">"^"</span><span class="p">,</span> <span class="s2">"tab:blue"</span><span class="p">,</span> <span class="s2">"Translations only"</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">rotational</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"tab:red"</span><span class="p">,</span> <span class="s2">"With rotations"</span><span class="p">),</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="n">north</span><span class="p">,</span> <span class="n">east</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">[</span><span class="n">selected</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+                    <span class="n">east</span><span class="p">,</span> <span class="n">north</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="n">marker</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span>
+                <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">adjustable</span><span class="o">=</span><span class="s2">"datalim"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"East (m)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"North (m)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">ax</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span><span class="n">wave</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="n">models</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the largest fraction of the power that is explained by the models.</span>
+
+<span class="sd">    If there are two models, all linear combinations with real coefficients are</span>
+<span class="sd">    tested. They must not have any channels in common, like the vertical and</span>
+<span class="sd">    the horizontal motion of Rayleigh waves. Each row belongs to one model.</span>
+<span class="sd">    """</span>
+    <span class="n">projections</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="p">:</span>
+        <span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># Waves without any motion on the components are not defined</span>
+        <span class="n">norm</span><span class="p">[</span><span class="n">norm</span> <span class="o">&lt;</span> <span class="n">MINIMUM_AMPLITUDE</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="n">projections</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">wave</span> <span class="o">/</span> <span class="n">norm</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">projections</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">models</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">projections</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="c1"># Largest eigenvalue of the real part of the 2 x 2 covariance matrix</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">second</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">difference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">second</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">mixed</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">first</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">second</span><span class="p">))</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="p">(</span><span class="n">total</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">difference</span><span class="p">,</span> <span class="n">mixed</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">power</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">wave</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_variance</span><span class="p">(</span><span class="n">information</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the variance of each parameter if all of them are unknown.</span>
+
+<span class="sd">    In contrast to the inverse of the information matrix, parameters that</span>
+<span class="sd">    cannot be estimated only affect the ones that depend on them.</span>
+<span class="sd">    """</span>
+    <span class="n">diagonal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">information</span><span class="p">)</span>
+    <span class="n">variance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">information</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="c1"># Without this selection, rounding errors affect the other parameters</span>
+    <span class="n">observed</span> <span class="o">=</span> <span class="n">diagonal</span> <span class="o">&gt;</span> <span class="n">MINIMUM_INFORMATION</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">observed</span><span class="p">):</span>
+        <span class="n">others</span> <span class="o">=</span> <span class="n">observed</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">information</span><span class="p">))</span> <span class="o">!=</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">coupling</span> <span class="o">=</span> <span class="n">information</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">others</span><span class="p">]</span>
+        <span class="n">remaining</span> <span class="o">=</span> <span class="n">diagonal</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">coupling</span> <span class="o">@</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span>
+                <span class="n">information</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">others</span><span class="p">,</span> <span class="n">others</span><span class="p">)],</span>
+                <span class="n">rcond</span><span class="o">=</span><span class="n">MINIMUM_FRACTION</span><span class="p">,</span>
+                <span class="n">hermitian</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="o">@</span> <span class="n">coupling</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">remaining</span> <span class="o">&gt;</span> <span class="n">MINIMUM_FRACTION</span> <span class="o">*</span> <span class="n">diagonal</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+            <span class="n">variance</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">remaining</span>
+    <span class="k">return</span> <span class="n">variance</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, The TwistPy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Dec 23, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MYGG4BF95D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MYGG4BF95D');
+</script>
+
+  </body>
+</html>

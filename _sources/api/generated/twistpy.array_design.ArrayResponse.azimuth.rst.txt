@@ -1,0 +1,10 @@
+ArrayResponse.azimuth
+=====================
+
+.. currentmodule:: twistpy.array_design
+
+.. autoattribute:: ArrayResponse.azimuth
+
+.. raw:: html
+
+      <div style='clear:both'></div>

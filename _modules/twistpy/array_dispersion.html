@@ -537,6 +537,17 @@
 <span class="n">MINIMUM_GRID_SIZE</span> <span class="o">=</span> <span class="mi">3</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_wavelength_limits</span><span class="p">(</span><span class="n">coordinates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get the wavelengths that can be resolved from the time delays."""</span>
+    <span class="n">distances</span> <span class="o">=</span> <span class="n">pdist</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">distances</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="nb">float</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span>
+        <span class="nb">float</span><span class="p">(</span><span class="n">MAXIMUM_WAVELENGTH</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+    <span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_peak</span><span class="p">(</span><span class="n">power</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">periodic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Find the maximum of the beam power between the grid points.</span>
 
@@ -712,15 +723,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_periodic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">)</span> <span class="o">*</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">360.0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_frequency_bands</span><span class="p">(</span><span class="n">fmin</span><span class="p">,</span> <span class="n">fmax</span><span class="p">,</span> <span class="n">octaves</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
-        <span class="n">distances</span> <span class="o">=</span> <span class="n">pdist</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="p">(</span>
-                <span class="nb">float</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span>
-                <span class="nb">float</span><span class="p">(</span><span class="n">MAXIMUM_WAVELENGTH</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
-            <span class="p">)</span>
-            <span class="k">if</span> <span class="n">distances</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span>
-            <span class="k">else</span> <span class="kc">None</span>
-        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span> <span class="o">=</span> <span class="n">_wavelength_limits</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
 
         <span class="n">rate</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
         <span class="n">start</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">starttime</span> <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>

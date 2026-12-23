@@ -1,0 +1,10 @@
+ArrayDesign.response
+====================
+
+.. currentmodule:: twistpy.array_design
+
+.. automethod:: ArrayDesign.response
+
+.. raw:: html
+
+      <div style='clear:both'></div>

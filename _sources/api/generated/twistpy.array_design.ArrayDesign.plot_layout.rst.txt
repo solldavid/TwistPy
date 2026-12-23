@@ -1,0 +1,10 @@
+ArrayDesign.plot\_layout
+========================
+
+.. currentmodule:: twistpy.array_design
+
+.. automethod:: ArrayDesign.plot_layout
+
+.. raw:: html
+
+      <div style='clear:both'></div>

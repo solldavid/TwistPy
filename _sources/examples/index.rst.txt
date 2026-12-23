@@ -158,6 +158,23 @@ downloaded as a Python script or as a Jupyter notebook.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Designing arrays for surface wave measurements">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_array_design_thumb.png
+    :alt:
+
+  :doc:`/examples/array_design`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Designing arrays for surface wave measurements</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Ocean waves continuously generate seismic waves, which are called microseisms and can be observed all over the world. We use one day of data from the Gräfenberg array in Germany, which consists of 13 broadband stations within an area of about 50 x 100 km. An earthquake that was recorded by the same array is analyzed in another tutorial (sphx_glr_examples_graefenberg_array.py). The method is explained with synthetic data in sphx_glr_examples_array_dispersion.py.">
 
 .. only:: html
@@ -293,6 +310,7 @@ downloaded as a Python script or as a Jupyter notebook.
    /examples/ml_wave_type_estimation
    /examples/beamforming
    /examples/source_localization
+   /examples/array_design
    /examples/graefenberg_noise
    /examples/array_dispersion
    /examples/multicomponent_beamforming

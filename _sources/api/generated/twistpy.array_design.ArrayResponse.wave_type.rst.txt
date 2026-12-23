@@ -1,0 +1,10 @@
+ArrayResponse.wave\_type
+========================
+
+.. currentmodule:: twistpy.array_design
+
+.. autoattribute:: ArrayResponse.wave_type
+
+.. raw:: html
+
+      <div style='clear:both'></div>

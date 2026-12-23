@@ -1,0 +1,10 @@
+ArrayResponse.power
+===================
+
+.. currentmodule:: twistpy.array_design
+
+.. autoattribute:: ArrayResponse.power
+
+.. raw:: html
+
+      <div style='clear:both'></div>

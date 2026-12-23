@@ -129,11 +129,11 @@
 
         .. code-block:: bash
 
-            git clone https://github.com/solldavid/TwistPy.git
-            cd TwistPy
-            pip install -e .
+            pip install twistpy
 
-        See the :doc:`installation instructions <installation>` for details.
+        If you do not have Python 3.14 yet, the :doc:`installation instructions
+        <installation>` explain how to set up an environment with conda, uv, or
+        Python from python.org.
 
     .. grid-item::
 

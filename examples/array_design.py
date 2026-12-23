@@ -14,6 +14,8 @@ import numpy as np
 
 from twistpy.array_design import ArrayDesign
 
+# sphinx_gallery_thumbnail_number = 3
+
 ###############################################################################
 # We need a rough idea of the phase velocities at the site, for example from
 # earlier measurements or from the known geology. Here, we use the velocities

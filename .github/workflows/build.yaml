@@ -1,4 +1,4 @@
-# Install the package and run the tests
+# Install the package and run the tests. The tests on macOS are in macos.yaml.
 name: TwistPy
 
 on: [push, pull_request]
@@ -9,15 +9,10 @@ permissions:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
-    # Runners for macOS are not always available. A failure on macOS only
-    # leads to a warning, see below.
-    continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
-    outputs:
-      macos: ${{ steps.macos.outputs.result }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.14"]
 
     steps:
@@ -36,18 +31,3 @@ jobs:
         env:
           MPLBACKEND: Agg
         run: python -m pytest
-      - name: Report success on macOS
-        id: macos
-        if: runner.os == 'macOS'
-        run: echo "result=passed" >> "$GITHUB_OUTPUT"
-
-  macos-warning:
-    needs: build
-    # This also covers the case that the job on macOS never started
-    if: always() && needs.build.outputs.macos != 'passed'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Warn about macOS
-        run: >-
-          echo "::warning title=macOS::The tests did not pass on macOS or no
-          runner was available. Check the macOS job for details."

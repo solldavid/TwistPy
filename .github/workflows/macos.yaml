@@ -1,0 +1,41 @@
+# Run the tests on macOS.
+#
+# Runners for macOS are not always available. GitHub cancels the job if it does
+# not get one in time, which cannot be ignored with continue-on-error. This is
+# therefore a separate workflow, which does not run for pull requests. It can
+# be started for any branch in the "Actions" tab.
+name: TwistPy-macOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    # Failed tests only lead to a warning
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install TwistPy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test]"
+      - name: Run tests
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest
+      - name: Warn about failures
+        if: failure()
+        run: >-
+          echo "::warning title=macOS::The tests did not pass on macOS."

@@ -1,0 +1,46 @@
+﻿ParameterStatistics
+===================
+
+.. currentmodule:: twistpy.polarization
+
+.. add toctree option to make autodoc generate the pages
+
+.. autoclass:: ParameterStatistics
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree: .
+   
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.polarization.ParameterStatistics.name
+      ~twistpy.polarization.ParameterStatistics.f
+      ~twistpy.polarization.ParameterStatistics.median
+      ~twistpy.polarization.ParameterStatistics.ci_lower
+      ~twistpy.polarization.ParameterStatistics.ci_upper
+      ~twistpy.polarization.ParameterStatistics.standard_error
+      ~twistpy.polarization.ParameterStatistics.spread_lower
+      ~twistpy.polarization.ParameterStatistics.spread_upper
+      ~twistpy.polarization.ParameterStatistics.number
+      ~twistpy.polarization.ParameterStatistics.detection_rate
+      ~twistpy.polarization.ParameterStatistics.concentration
+      ~twistpy.polarization.ParameterStatistics.confidence
+   
+   
+
+
+.. include:: backreferences/twistpy.polarization.ParameterStatistics.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

@@ -1,0 +1,10 @@
+ArrayDispersionAnalysis.modes
+=============================
+
+.. currentmodule:: twistpy.array_dispersion
+
+.. automethod:: ArrayDispersionAnalysis.modes
+
+.. raw:: html
+
+      <div style='clear:both'></div>

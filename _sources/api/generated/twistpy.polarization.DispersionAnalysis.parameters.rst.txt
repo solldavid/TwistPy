@@ -1,0 +1,10 @@
+DispersionAnalysis.parameters
+=============================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: DispersionAnalysis.parameters
+
+.. raw:: html
+
+      <div style='clear:both'></div>

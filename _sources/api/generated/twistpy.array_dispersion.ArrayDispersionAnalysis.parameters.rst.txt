@@ -1,0 +1,10 @@
+ArrayDispersionAnalysis.parameters
+==================================
+
+.. currentmodule:: twistpy.array_dispersion
+
+.. autoattribute:: ArrayDispersionAnalysis.parameters
+
+.. raw:: html
+
+      <div style='clear:both'></div>

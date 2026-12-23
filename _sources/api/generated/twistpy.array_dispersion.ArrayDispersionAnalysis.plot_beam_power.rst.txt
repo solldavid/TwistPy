@@ -1,0 +1,10 @@
+ArrayDispersionAnalysis.plot\_beam\_power
+=========================================
+
+.. currentmodule:: twistpy.array_dispersion
+
+.. automethod:: ArrayDispersionAnalysis.plot_beam_power
+
+.. raw:: html
+
+      <div style='clear:both'></div>

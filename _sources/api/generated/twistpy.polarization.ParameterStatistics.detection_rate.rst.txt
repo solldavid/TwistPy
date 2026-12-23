@@ -1,0 +1,10 @@
+ParameterStatistics.detection\_rate
+===================================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.detection_rate
+
+.. raw:: html
+
+      <div style='clear:both'></div>

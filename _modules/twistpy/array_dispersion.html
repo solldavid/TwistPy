@@ -1,0 +1,1309 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>twistpy.array_dispersion &#8212; TwistPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=36e47f32" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/twistpy/array_dispersion';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://twistpy.org/_modules/twistpy/array_dispersion.html" />
+    <link rel="icon" href="../../_static/twistpy.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_mark.svg" class="logo__image only-light" alt="TwistPy - Home"/>
+    <img src="../../_static/logo_mark_dark.svg" class="logo__image only-dark pst-js-only" alt="TwistPy - Home"/>
+  
+  
+    <p class="title logo__title">TwistPy</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conventions.html">
+    Data conventions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    Publications
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contributors.html">
+    Contributors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../contact.html">
+    Contact
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../acknowledgments.html">
+    Acknowledgments
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/solldavid/TwistPy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conventions.html">
+    Data conventions
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    Publications
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributors.html">
+    Contributors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contact.html">
+    Contact
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../acknowledgments.html">
+    Acknowledgments
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/solldavid/TwistPy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">twistpy.array_dispersion</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for twistpy.array_dispersion</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (C) 2022 The TwistPy Developers</span>
+<span class="sd">"""Surface wave dispersion analysis for multicomponent arrays."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">pinvh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_peaks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">pdist</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">grid_axis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy._log</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy.array_processing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MAXIMUM_TIME_SHIFT</span><span class="p">,</span>
+    <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+    <span class="n">_multitaper_spectra</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy.polarization.dispersion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfaceWaveAnalysis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">twistpy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_filter</span><span class="p">,</span> <span class="n">whitening_filter</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
+
+<span class="c1"># Components on which the waves are recorded. The components of Rayleigh waves</span>
+<span class="c1"># are divided into the ones that are proportional to the cosine and to the sine</span>
+<span class="c1"># of the ellipticity angle.</span>
+<span class="n">LOVE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"traN"</span><span class="p">,</span> <span class="s2">"traE"</span><span class="p">,</span> <span class="s2">"rotZ"</span><span class="p">)</span>
+<span class="n">RAYLEIGH_COSINE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"traZ"</span><span class="p">,</span> <span class="s2">"rotN"</span><span class="p">,</span> <span class="s2">"rotE"</span><span class="p">)</span>
+<span class="n">RAYLEIGH_SINE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"traN"</span><span class="p">,</span> <span class="s2">"traE"</span><span class="p">)</span>
+
+<span class="c1"># Number of wave parameters: azimuth, velocity, and ellipticity angle</span>
+<span class="n">NUMBER_OF_PARAMETERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"L"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+
+<span class="c1"># Relative change of the frequency for which the models are computed again</span>
+<span class="n">FREQUENCY_STEP</span> <span class="o">=</span> <span class="mf">0.005</span>
+
+<span class="c1"># Largest wavelength that can be resolved in multiples of the array aperture</span>
+<span class="n">MAXIMUM_WAVELENGTH</span> <span class="o">=</span> <span class="mf">3.0</span>
+
+<span class="c1"># Number of time windows whose covariance matrices are averaged for the stacked</span>
+<span class="c1"># beam power, and stabilization of the matrix as a fraction of its mean</span>
+<span class="c1"># eigenvalue</span>
+<span class="n">STACKED_WINDOWS</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">DIAGONAL_LOADING</span> <span class="o">=</span> <span class="mf">0.01</span>
+
+<span class="c1"># Relative value that is assigned to components that are not recorded</span>
+<span class="n">NOT_RECORDED</span> <span class="o">=</span> <span class="mf">1e6</span>
+
+<span class="c1"># Minimum number of grid points of the velocity, since estimates at the limits</span>
+<span class="c1"># are rejected</span>
+<span class="n">MINIMUM_GRID_SIZE</span> <span class="o">=</span> <span class="mi">3</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_peak</span><span class="p">(</span><span class="n">power</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">periodic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Find the maximum of the beam power between the grid points.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    power : :obj:`numpy.ndarray`</span>
+<span class="sd">        Beam power of shape (N_velocity, N_azimuth)</span>
+<span class="sd">    periodic : :obj:`bool`</span>
+<span class="sd">        Specify whether the azimuth covers the full circle</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    i, j : :obj:`int`</span>
+<span class="sd">        Indices of the maximum</span>
+<span class="sd">    shift : :obj:`numpy.ndarray`</span>
+<span class="sd">        Distance of the interpolated maximum in grid points along both axes</span>
+<span class="sd">    """</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">power</span><span class="p">),</span> <span class="n">power</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">wrap</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
+        <span class="p">((</span><span class="n">power</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">i</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="n">power</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">j</span><span class="p">,</span> <span class="n">periodic</span><span class="p">))</span>
+    <span class="p">):</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span> <span class="o">&lt;</span> <span class="n">MINIMUM_GRID_SIZE</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">wrap</span> <span class="ow">and</span> <span class="n">index</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">}):</span>
+            <span class="k">continue</span>
+        <span class="n">left</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">values</span><span class="p">[(</span><span class="n">index</span> <span class="o">+</span> <span class="n">step</span><span class="p">)</span> <span class="o">%</span> <span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">curvature</span> <span class="o">=</span> <span class="n">left</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">center</span> <span class="o">+</span> <span class="n">right</span>
+        <span class="k">if</span> <span class="n">curvature</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">shift</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">left</span> <span class="o">-</span> <span class="n">right</span><span class="p">)</span> <span class="o">/</span> <span class="n">curvature</span>
+    <span class="k">return</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">shift</span>
+
+
+<div class="viewcode-block" id="ArrayDispersionAnalysis">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_dispersion.ArrayDispersionAnalysis.html#twistpy.array_dispersion.ArrayDispersionAnalysis">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArrayDispersionAnalysis</span><span class="p">(</span><span class="n">SurfaceWaveAnalysis</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Surface wave dispersion estimation with multicomponent arrays.</span>
+
+<span class="sd">    Estimates the parameters of Love and Rayleigh waves in many time windows</span>
+<span class="sd">    and at different frequencies. The array can consist of three-component (3C)</span>
+<span class="sd">    stations, six-component (6C) stations, or both (hybrid arrays).</span>
+
+<span class="sd">    In each time window, the plane Love wave and the plane Rayleigh wave that</span>
+<span class="sd">    explain the largest fraction of the recorded power are determined with</span>
+<span class="sd">    conventional (Bartlett) beamforming. The type of the wave is the one that</span>
+<span class="sd">    fits the data better. Since Rayleigh waves have an additional parameter,</span>
+<span class="sd">    the ellipticity angle, the fit is compared with the Bayesian information</span>
+<span class="sd">    criterion. No training is needed.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">        Only the strongest wave is estimated in each time window. If there are</span>
+<span class="sd">        several modes, use :meth:`plot_beam_power` and :meth:`modes`, since the</span>
+<span class="sd">        statistics do not distinguish between them. Body waves are not</span>
+<span class="sd">        modelled. Estimates at the limits of the velocity range are</span>
+<span class="sd">        rejected, since they are usually caused by other waves.</span>
+
+<span class="sd">    Example usage::</span>
+
+<span class="sd">        array = MultiComponentBeamformingArray(</span>
+<span class="sd">            name="My Array", coordinates=coordinates</span>
+<span class="sd">        )</span>
+<span class="sd">        array.add_data([stream_1, stream_2, stream_3])</span>
+
+<span class="sd">        analysis = ArrayDispersionAnalysis(</span>
+<span class="sd">            array,</span>
+<span class="sd">            velocity=(100, 1500, 20),</span>
+<span class="sd">            fmin=1.0,</span>
+<span class="sd">            fmax=20.0,</span>
+<span class="sd">            window={"number_of_periods": 10, "overlap": 0.5},</span>
+<span class="sd">        )</span>
+<span class="sd">        analysis.plot()</span>
+<span class="sd">        print(analysis.statistics("c_r").median)</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    array : :obj:`~twistpy.array_processing.MultiComponentBeamformingArray`</span>
+<span class="sd">        Array with data. The search spaces of the array are not used.</span>
+<span class="sd">    velocity : :obj:`tuple`</span>
+<span class="sd">        Range of the phase velocity in m/s as (min_value, max_value, increment)</span>
+<span class="sd">    azimuth : :obj:`tuple`, default=(0, 360, 5)</span>
+<span class="sd">        Range of the propagation azimuth in degrees as (min_value, max_value,</span>
+<span class="sd">        increment)</span>
+<span class="sd">    fmin : :obj:`float`, default=1.</span>
+<span class="sd">        Minimum frequency to be considered in the analysis (in Hz)</span>
+<span class="sd">    fmax : :obj:`float`, default=20.</span>
+<span class="sd">        Maximum frequency to be considered in the analysis (in Hz)</span>
+<span class="sd">    octaves : :obj:`float`, default=0.25</span>
+<span class="sd">        Width of the frequency bands in octaves</span>
+<span class="sd">    window : :obj:`dict`, optional</span>
+<span class="sd">        Window parameters defined as:</span>
+
+<span class="sd">        |  window = {'number_of_periods': :obj:`float`, 'overlap':</span>
+<span class="sd">           :obj:`float`}</span>
+<span class="sd">        |  The window extends over number_of_periods times the period at the</span>
+<span class="sd">           center of the frequency band. The overlap needs to be at least 0</span>
+<span class="sd">           and smaller than 1. Default: 10 periods and an overlap of 0.5.</span>
+<span class="sd">    noise_window : :obj:`tuple` of :obj:`~obspy.core.UTCDateTime`, optional</span>
+<span class="sd">        Start and end time of a window that only contains noise. If specified,</span>
+<span class="sd">        noisy channels get a smaller weight, see</span>
+<span class="sd">        :meth:`~twistpy.array_processing.MultiComponentBeamformingArray.beamforming`</span>
+<span class="sd">    whiten : :obj:`bool`, default=True</span>
+<span class="sd">        Flatten the average spectrum of the data before the analysis. The same</span>
+<span class="sd">        filter is applied to all channels, such that the relative amplitudes</span>
+<span class="sd">        and phases do not change. If the spectrum has strong peaks, their</span>
+<span class="sd">        energy leaks into other frequency bands, since the spectra of short</span>
+<span class="sd">        time windows have a low resolution. This leads to incorrect velocities,</span>
+<span class="sd">        which is reduced by whitening and by longer time windows.</span>
+<span class="sd">    verbose : :obj:`bool`, default=True</span>
+<span class="sd">        Run in verbose mode.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    parameters : :obj:`list` of :obj:`dict`</span>
+<span class="sd">        List containing the estimated surface wave parameters at each</span>
+<span class="sd">        frequency. The parameters for each frequency are saved in a dictionary</span>
+<span class="sd">        with the following keys, which contain one value for each time window:</span>
+
+<span class="sd">        |  'xi': Rayleigh wave ellipticity angle (degrees)</span>
+
+<span class="sd">        |  'phi_r': Rayleigh wave propagation azimuth (degrees)</span>
+
+<span class="sd">        |  'c_r': Rayleigh wave phase-velocity (m/s)</span>
+
+<span class="sd">        |  'phi_l': Love wave propagation azimuth (degrees)</span>
+
+<span class="sd">        |  'c_l': Love wave phase velocity (m/s)</span>
+
+<span class="sd">        |  'wave_types': 'L', 'R', or 'Noise' if the estimate is rejected</span>
+
+<span class="sd">        |  'dop': Fraction of the power that is explained by the wave</span>
+<span class="sd">    f : :obj:`list` of :obj:`float`</span>
+<span class="sd">        Frequency vector for parameters.</span>
+<span class="sd">    wavelength_limits : :obj:`tuple` of :obj:`float`</span>
+<span class="sd">        Approximate range of wavelengths (in m) that can be resolved from the</span>
+<span class="sd">        time delays between the stations: twice the smallest distance between</span>
+<span class="sd">        two stations and three times the largest one. Outside of this range,</span>
+<span class="sd">        which is marked in the plots, the results rely on the polarization.</span>
+<span class="sd">        None for a single station.</span>
+<span class="sd">    velocity : :obj:`numpy.ndarray`</span>
+<span class="sd">        Phase velocities (in m/s) that belong to beam_power</span>
+<span class="sd">    beam_power : :obj:`dict` of :obj:`numpy.ndarray`</span>
+<span class="sd">        Beam power of Love ('L') and Rayleigh waves ('R') as a function of the</span>
+<span class="sd">        frequency and the velocity, see :meth:`plot_beam_power`</span>
+<span class="sd">    """</span>
+
+    <span class="n">_quality</span> <span class="o">=</span> <span class="s2">"Explained fraction of power"</span>
+    <span class="n">_dop_min</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># noqa: PLR0913</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">velocity</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+        <span class="n">azimuth</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+        <span class="n">fmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">fmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">octaves</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+        <span class="n">window</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">noise_window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">UTCDateTime</span><span class="p">,</span> <span class="n">UTCDateTime</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">whiten</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">window</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">window</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"number_of_periods"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"overlap"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_overlap</span> <span class="o">=</span> <span class="n">window</span><span class="p">[</span><span class="s2">"overlap"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_number_of_periods</span> <span class="o">=</span> <span class="n">window</span><span class="p">[</span><span class="s2">"number_of_periods"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span> <span class="o">=</span> <span class="n">grid_axis</span><span class="p">(</span><span class="n">velocity</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span> <span class="o">=</span> <span class="n">grid_axis</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span>
+        <span class="n">full_circle</span> <span class="o">=</span> <span class="mf">360.0</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">full_circle</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_periodic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">)</span> <span class="o">*</span> <span class="n">azimuth</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">360.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_frequency_bands</span><span class="p">(</span><span class="n">fmin</span><span class="p">,</span> <span class="n">fmax</span><span class="p">,</span> <span class="n">octaves</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
+        <span class="n">distances</span> <span class="o">=</span> <span class="n">pdist</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">MAXIMUM_WAVELENGTH</span> <span class="o">*</span> <span class="n">distances</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">distances</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="n">rate</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">starttime</span> <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">endtime</span> <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="c1"># The tolerance accounts for small differences of the sampling times</span>
+        <span class="n">npts</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">end</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">+</span> <span class="n">MAXIMUM_TIME_SHIFT</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">_window</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">npts</span><span class="p">)</span>  <span class="c1"># noqa: SLF001</span>
+        <span class="n">noise</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">noise_window</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">noise</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">_window</span><span class="p">(</span>  <span class="c1"># noqa: SLF001</span>
+                <span class="n">noise_window</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="nb">int</span><span class="p">((</span><span class="n">noise_window</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">noise_window</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">rate</span><span class="p">),</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Data gaps can only be found before the filter is applied</span>
+        <span class="n">gaps</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="k">if</span> <span class="n">whiten</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">whitening_filter</span><span class="p">(</span>
+                <span class="n">data</span><span class="p">,</span>
+                <span class="n">rate</span><span class="p">,</span>
+                <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f_lower</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_higher</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_number_of_periods</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+            <span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">apply_filter</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">response</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">noise</span> <span class="o">=</span> <span class="n">apply_filter</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">response</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beam_power</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">wave_type</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">wave_type</span> <span class="ow">in</span> <span class="n">NUMBER_OF_PARAMETERS</span>
+        <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">):</span>
+            <span class="n">report</span><span class="p">(</span>
+                <span class="s2">"Estimating surface wave parameters at frequency "</span>
+                <span class="sa">f</span><span class="s2">"f = </span><span class="si">{</span><span class="n">f</span><span class="si">:</span><span class="s2"> 0.2f</span><span class="si">}</span><span class="s2"> Hz. "</span>
+                <span class="sa">f</span><span class="s2">"Frequency step </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+                <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_analyze</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">gaps</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check the input."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">array</span><span class="o">.</span><span class="n">channels</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"There is no data attached to the array '</span><span class="si">{</span><span class="n">array</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' yet!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">N</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"rot"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">array</span><span class="o">.</span><span class="n">channels</span>
+        <span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"The velocity can only be estimated with several stations or "</span>
+                <span class="s2">"with rotational components!"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_overlap</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The overlap must be at least 0 and smaller than 1!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">MINIMUM_GRID_SIZE</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"The velocity range must contain at least three values!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">nyquist</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">f</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_higher</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">nyquist</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"The frequency bands must not be empty and not exceed the "</span>
+                <span class="sa">f</span><span class="s2">"Nyquist frequency (</span><span class="si">{</span><span class="n">nyquist</span><span class="si">}</span><span class="s2"> Hz)!"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_analyze</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+        <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">gaps</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">noise</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Estimate the wave parameters in all windows of a frequency band."""</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
+        <span class="n">npts</span><span class="p">,</span> <span class="n">starts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_windows</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="c1"># Number of independent values of the spectrum in the frequency band</span>
+        <span class="n">bandwidth</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f_higher</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_lower</span><span class="p">[</span><span class="n">index</span><span class="p">])</span> <span class="o">*</span> <span class="n">npts</span> <span class="o">/</span> <span class="n">rate</span>
+        <span class="n">estimates</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xi"</span><span class="p">,</span> <span class="s2">"phi_r"</span><span class="p">,</span> <span class="s2">"c_r"</span><span class="p">,</span> <span class="s2">"phi_l"</span><span class="p">,</span> <span class="s2">"c_l"</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="n">estimates</span><span class="p">[</span><span class="s2">"wave_types"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">),</span> <span class="s2">"Noise"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">estimates</span><span class="p">[</span><span class="s2">"dop"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">))</span>
+
+        <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">models</span><span class="p">(</span><span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_models</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">step</span> <span class="o">*</span> <span class="n">FREQUENCY_STEP</span><span class="p">))</span>
+
+        <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">beams</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">covariance</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">weights</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_covariances</span><span class="p">(</span>
+            <span class="n">array</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">gaps</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">index</span>
+        <span class="p">):</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_estimate</span><span class="p">(</span>
+                <span class="n">covariance</span><span class="p">,</span>
+                <span class="n">weights</span><span class="p">,</span>
+                <span class="n">models</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span> <span class="o">/</span> <span class="n">FREQUENCY_STEP</span><span class="p">)),</span>
+                <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">bandwidth</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">estimates</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="n">covariance</span>
+                    <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+                    <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+                    <span class="n">frequency</span><span class="p">,</span>
+                    <span class="n">weights</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">==</span> <span class="n">STACKED_WINDOWS</span><span class="p">:</span>
+                <span class="n">beams</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stacked_power</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">stack</span><span class="p">))</span>
+                <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># The remaining windows are only used if there are enough of them</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">STACKED_WINDOWS</span> <span class="o">/</span> <span class="mi">2</span> <span class="ow">or</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">beams</span><span class="p">):</span>
+            <span class="n">beams</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stacked_power</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">stack</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">wave_type</span><span class="p">,</span> <span class="n">power</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">beam_power</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">beams</span><span class="p">:</span>
+                <span class="n">power</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+                    <span class="p">[</span><span class="n">beam</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span> <span class="k">for</span> <span class="n">beam</span> <span class="ow">in</span> <span class="n">beams</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">estimates</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_time_windows</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">f</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get the length and the first samples of the time windows."""</span>
+        <span class="n">npts</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_number_of_periods</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="n">f</span><span class="p">)</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">npts</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_overlap</span><span class="p">)))</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">npts</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">starts</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"The data is shorter than the time window at </span><span class="si">{</span><span class="n">f</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> Hz!"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">npts</span><span class="p">,</span> <span class="n">starts</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_covariances</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+        <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">gaps</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">noise</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Compute the covariance matrices of all windows without gaps.</span>
+
+<span class="sd">        Gaps are windows in which one of the traces in 'gaps', i.e. the data</span>
+<span class="sd">        before whitening, is constant or not finite.</span>
+<span class="sd">        Yields the index of the window, the covariance matrix, its mean</span>
+<span class="sd">        frequency, and the weights of the channels.</span>
+<span class="sd">        """</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span>
+        <span class="n">band</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f_lower</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_higher</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="n">npts</span><span class="p">,</span> <span class="n">starts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_windows</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+        <span class="n">noise_level</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">noise</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">noise_level</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">_noise_level</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">band</span><span class="p">)</span>  <span class="c1"># noqa: SLF001</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">starts</span><span class="p">):</span>
+            <span class="n">original</span> <span class="o">=</span> <span class="n">gaps</span><span class="p">[:,</span> <span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">npts</span><span class="p">]</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+                <span class="ow">and</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">original</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+            <span class="p">):</span>
+                <span class="k">yield</span> <span class="p">(</span>
+                    <span class="n">i</span><span class="p">,</span>
+                    <span class="o">*</span><span class="n">array</span><span class="o">.</span><span class="n">_covariance</span><span class="p">(</span>  <span class="c1"># noqa: SLF001</span>
+                        <span class="n">_multitaper_spectra</span><span class="p">(</span>
+                            <span class="n">data</span><span class="p">[:,</span> <span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">npts</span><span class="p">],</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">band</span><span class="p">,</span> <span class="n">rate</span>
+                        <span class="p">),</span>
+                        <span class="n">noise_level</span><span class="p">,</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_models</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Compute the steering vectors of all velocities and azimuths.</span>
+
+<span class="sd">        The Rayleigh wave with an ellipticity angle xi is the sum of the two</span>
+<span class="sd">        vectors 'R_cosine' and 'R_sine' multiplied by cos(xi) and sin(xi).</span>
+<span class="sd">        """</span>
+        <span class="n">velocity</span><span class="p">,</span> <span class="n">azimuth</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">values</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">"ij"</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"velocity"</span><span class="p">:</span> <span class="n">velocity</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">:</span> <span class="n">azimuth</span><span class="p">}</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">array</span><span class="o">.</span><span class="n">channels</span><span class="p">]</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">vectors</span><span class="p">(</span>
+            <span class="n">components</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+            <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">ellipticity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+            <span class="n">channels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">components</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">array</span><span class="o">.</span><span class="n">compute_steering_vectors</span><span class="p">(</span>
+                <span class="n">wave_type</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">,</span> <span class="o">**</span><span class="n">ellipticity</span>
+            <span class="p">)[:,</span> <span class="n">channels</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+
+        <span class="c1"># Undo the normalization of the six-component polarization, such that</span>
+        <span class="c1"># the vertical and the horizontal motion have the same amplitude</span>
+        <span class="n">amplitude</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">scaling_velocity</span> <span class="o">/</span> <span class="n">velocity</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"L"</span><span class="p">:</span> <span class="n">vectors</span><span class="p">(</span><span class="n">LOVE</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">),</span>
+            <span class="s2">"R_cosine"</span><span class="p">:</span> <span class="n">vectors</span><span class="p">(</span><span class="n">RAYLEIGH_COSINE</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="n">ellipticity</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="o">*</span> <span class="n">amplitude</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+            <span class="s2">"R_sine"</span><span class="p">:</span> <span class="n">vectors</span><span class="p">(</span><span class="n">RAYLEIGH_SINE</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="n">ellipticity</span><span class="o">=</span><span class="mf">90.0</span><span class="p">),</span>
+            <span class="s2">"channels"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"L"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">LOVE</span><span class="p">),</span>
+                <span class="s2">"R_cosine"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">RAYLEIGH_COSINE</span><span class="p">),</span>
+                <span class="s2">"R_sine"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">RAYLEIGH_SINE</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_estimate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">covariance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">models</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="n">number_of_snapshots</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Find the surface wave that explains the data best."""</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">covariance</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+        <span class="n">love</span><span class="p">,</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">sine</span><span class="p">,</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">norm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">(</span>
+            <span class="n">matrix</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">models</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="mf">0.0</span>
+        <span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+        <span class="c1"># The best ellipticity angle follows from the largest eigenvalue of the</span>
+        <span class="c1"># real 2x2 matrix [[cosine, mixed], [mixed, sine]]</span>
+        <span class="n">fits</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"L"</span><span class="p">:</span> <span class="n">love</span><span class="p">,</span>
+            <span class="s2">"R"</span><span class="p">:</span> <span class="p">(</span><span class="n">cosine</span> <span class="o">+</span> <span class="n">sine</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">((</span><span class="n">cosine</span> <span class="o">-</span> <span class="n">sine</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">mixed</span><span class="p">),</span>
+        <span class="p">}</span>
+
+        <span class="c1"># Bayesian information criterion of the best wave of each type</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">))</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">number_of_snapshots</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
+        <span class="n">criterion</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">wave_type</span><span class="p">:</span> <span class="n">size</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span> <span class="o">/</span> <span class="n">total</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">))</span>
+            <span class="o">+</span> <span class="n">NUMBER_OF_PARAMETERS</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">wave_type</span><span class="p">,</span> <span class="n">fit</span> <span class="ow">in</span> <span class="n">fits</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="n">wave_type</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">criterion</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">criterion</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">shift</span> <span class="o">=</span> <span class="n">_peak</span><span class="p">(</span>
+            <span class="n">fits</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span> <span class="n">periodic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_periodic</span>
+        <span class="p">)</span>
+        <span class="n">explained</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">wave_type</span><span class="p">])</span> <span class="o">/</span> <span class="n">total</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">}:</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"dop"</span><span class="p">:</span> <span class="n">explained</span><span class="p">}</span>
+        <span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">shift</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">azimuth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">azimuth</span> <span class="o">+=</span> <span class="n">shift</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="n">wave_type</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"wave_types"</span><span class="p">:</span> <span class="n">wave_type</span><span class="p">,</span>
+            <span class="s2">"dop"</span><span class="p">:</span> <span class="n">explained</span><span class="p">,</span>
+            <span class="s2">"c_"</span> <span class="o">+</span> <span class="n">suffix</span><span class="p">:</span> <span class="n">velocity</span><span class="p">,</span>
+            <span class="s2">"phi_"</span> <span class="o">+</span> <span class="n">suffix</span><span class="p">:</span> <span class="n">azimuth</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">wave_type</span> <span class="o">==</span> <span class="s2">"R"</span> <span class="ow">and</span> <span class="n">models</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">][</span><span class="s2">"R_sine"</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel_multi_index</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="n">shape</span><span class="p">)</span>
+            <span class="n">angle</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span>
+                <span class="mi">2</span> <span class="o">*</span> <span class="n">mixed</span><span class="p">[</span><span class="n">best</span><span class="p">],</span> <span class="n">cosine</span><span class="p">[</span><span class="n">best</span><span class="p">]</span> <span class="o">-</span> <span class="n">sine</span><span class="p">[</span><span class="n">best</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">"xi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">norm</span><span class="p">[</span><span class="s2">"R_sine"</span><span class="p">][</span><span class="n">best</span><span class="p">]),</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">norm</span><span class="p">[</span><span class="s2">"R_cosine"</span><span class="p">][</span><span class="n">best</span><span class="p">]),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_project</span><span class="p">(</span>
+        <span class="n">matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">models</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">missing</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Compute the quadratic form of a matrix for all normalized models.</span>
+
+<span class="sd">        The quadratic form of a Love wave is a single value. The one of a</span>
+<span class="sd">        Rayleigh wave is described by the elements (cosine, sine, mixed) of a</span>
+<span class="sd">        real 2x2 matrix, since it depends on the ellipticity angle. The squared</span>
+<span class="sd">        norms of the weighted models are returned as well. Waves that do not</span>
+<span class="sd">        lead to any motion on the components get the value 'missing'.</span>
+<span class="sd">        """</span>
+        <span class="n">channels</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">]</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+        <span class="n">products</span><span class="p">,</span> <span class="n">forms</span><span class="p">,</span> <span class="n">norm</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">selected</span> <span class="ow">in</span> <span class="n">channels</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">vectors</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">products</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">vectors</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="n">selected</span><span class="p">]</span>
+            <span class="n">norm</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">weights</span><span class="p">[</span><span class="n">selected</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="n">form</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
+                <span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span> <span class="n">products</span><span class="p">[</span><span class="n">name</span><span class="p">][:,</span> <span class="n">selected</span><span class="p">],</span> <span class="n">vectors</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">real</span>
+            <span class="n">forms</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+                <span class="n">form</span><span class="p">,</span>
+                <span class="n">norm</span><span class="p">[</span><span class="n">name</span><span class="p">],</span>
+                <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">form</span><span class="p">),</span> <span class="n">missing</span><span class="p">),</span>
+                <span class="n">where</span><span class="o">=</span><span class="n">norm</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">norm</span><span class="p">[</span><span class="s2">"R_cosine"</span><span class="p">]</span> <span class="o">*</span> <span class="n">norm</span><span class="p">[</span><span class="s2">"R_sine"</span><span class="p">])</span>
+        <span class="n">mixed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span>
+            <span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span>
+            <span class="n">products</span><span class="p">[</span><span class="s2">"R_cosine"</span><span class="p">][:,</span> <span class="n">channels</span><span class="p">[</span><span class="s2">"R_sine"</span><span class="p">]],</span>
+            <span class="n">models</span><span class="p">[</span><span class="s2">"R_sine"</span><span class="p">],</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">real</span>
+        <span class="n">mixed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+            <span class="n">mixed</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mixed</span><span class="p">)),</span> <span class="n">where</span><span class="o">=</span><span class="n">scale</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">forms</span><span class="p">[</span><span class="s2">"L"</span><span class="p">],</span> <span class="n">forms</span><span class="p">[</span><span class="s2">"R_cosine"</span><span class="p">],</span> <span class="n">forms</span><span class="p">[</span><span class="s2">"R_sine"</span><span class="p">],</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">norm</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_stacked_power</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">array</span><span class="p">:</span> <span class="n">MultiComponentBeamformingArray</span><span class="p">,</span>
+        <span class="n">stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Compute the high-resolution (MVDR) beam power of several windows.</span>
+
+<span class="sd">        The largest beam power among all azimuths and ellipticity angles is</span>
+<span class="sd">        returned for each velocity.</span>
+<span class="sd">        """</span>
+        <span class="n">covariances</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">all_weights</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">stack</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">all_weights</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">covariances</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
+        <span class="n">inverse</span> <span class="o">=</span> <span class="n">pinvh</span><span class="p">(</span>
+            <span class="n">covariance</span>
+            <span class="o">+</span> <span class="n">DIAGONAL_LOADING</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+            <span class="o">/</span> <span class="n">size</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">love</span><span class="p">,</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">sine</span><span class="p">,</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">(</span>
+            <span class="n">inverse</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">weights</span><span class="p">),</span>
+            <span class="n">weights</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_models</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+            <span class="n">missing</span><span class="o">=</span><span class="n">NOT_RECORDED</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">inverse</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">rayleigh</span> <span class="o">=</span> <span class="p">(</span><span class="n">cosine</span> <span class="o">+</span> <span class="n">sine</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">((</span><span class="n">cosine</span> <span class="o">-</span> <span class="n">sine</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">mixed</span><span class="p">)</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_velocity</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_azimuth</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"L"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">love</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="s2">"R"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">rayleigh</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="p">}</span>
+
+<div class="viewcode-block" id="ArrayDispersionAnalysis.modes">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_dispersion.ArrayDispersionAnalysis.modes.html#twistpy.array_dispersion.ArrayDispersionAnalysis.modes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">modes</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">number_of_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="n">prominence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Pick the velocities of several modes from the stacked beam power.</span>
+
+<span class="sd">        The modes are the most prominent maxima of the beam power at each</span>
+<span class="sd">        frequency, see :meth:`plot_beam_power`. They are sorted by their</span>
+<span class="sd">        velocity. If a mode is missing at some frequencies, the values in a</span>
+<span class="sd">        column can belong to different modes.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wave_type : :obj:`str`</span>
+<span class="sd">            Wave type, either 'L' (Love) or 'R' (Rayleigh)</span>
+<span class="sd">        number_of_modes : :obj:`int`, default=2</span>
+<span class="sd">            Maximum number of modes at each frequency</span>
+<span class="sd">        prominence : :obj:`float`, default=0.05</span>
+<span class="sd">            Minimum height of a maximum above its surroundings, as a fraction</span>
+<span class="sd">            of the range of the beam power of both wave types at each</span>
+<span class="sd">            frequency. Low values</span>
+<span class="sd">            increase the risk of picking side lobes of the array.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        velocities : :obj:`numpy.ndarray`</span>
+<span class="sd">            Phase velocities in m/s of shape (N_frequencies, number_of_modes),</span>
+<span class="sd">            NaN if there are fewer maxima</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">wave_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">beam_power</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Invalid wave type: </span><span class="si">{</span><span class="n">wave_type</span><span class="si">}</span><span class="s2">! Must be 'L' or 'R'."</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">velocities</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">),</span> <span class="n">number_of_modes</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">power</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_normalized_power</span><span class="p">(</span><span class="n">wave_type</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">power</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="k">continue</span>
+            <span class="n">peaks</span><span class="p">,</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">find_peaks</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">prominence</span><span class="o">=</span><span class="n">prominence</span><span class="p">)</span>
+            <span class="n">strongest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">properties</span><span class="p">[</span><span class="s2">"prominences"</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">peaks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">peaks</span><span class="p">[</span><span class="n">strongest</span><span class="p">[:</span><span class="n">number_of_modes</span><span class="p">]])</span>
+            <span class="n">velocities</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">peaks</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">[</span><span class="n">peaks</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">velocities</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalized_power</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wave_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Scale the beam power at each frequency to values from 0 to 1.</span>
+
+<span class="sd">        Love and Rayleigh waves are scaled together, such that a wave type that</span>
+<span class="sd">        does not occur has low values.</span>
+<span class="sd">        """</span>
+        <span class="n">both</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beam_power</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="n">lowest</span> <span class="o">=</span> <span class="n">both</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beam_power</span><span class="p">[</span><span class="n">wave_type</span><span class="p">]</span> <span class="o">-</span> <span class="n">lowest</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span>
+                <span class="n">both</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="ArrayDispersionAnalysis.plot_beam_power">
+<a class="viewcode-back" href="../../api/generated/twistpy.array_dispersion.ArrayDispersionAnalysis.plot_beam_power.html#twistpy.array_dispersion.ArrayDispersionAnalysis.plot_beam_power">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_beam_power</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">number_of_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="n">prominence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+        <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Plot the stacked beam power against frequency and velocity.</span>
+
+<span class="sd">        In contrast to :meth:`plot`, which only shows the strongest wave in</span>
+<span class="sd">        each time window, weaker waves are visible as well, for example higher</span>
+<span class="sd">        modes. The covariance matrices of 50 subsequent time windows are</span>
+<span class="sd">        averaged, and high-resolution (MVDR) beamforming is applied to the</span>
+<span class="sd">        result. The largest value among all azimuths and ellipticity angles is</span>
+<span class="sd">        shown, averaged over the entire recording. At each frequency, it is</span>
+<span class="sd">        scaled to the same range for both wave types together.</span>
+
+<span class="sd">        The averaging is necessary to separate the modes, since waves from a</span>
+<span class="sd">        single source are correlated with each other. Sources at different</span>
+<span class="sd">        distances from the array are needed for this.</span>
+
+<span class="sd">        Modes can only be separated if the array is large enough. The side</span>
+<span class="sd">        lobes of an array can look like additional modes, especially for</span>
+<span class="sd">        wavelengths below the shortest one that is marked in the plot.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        number_of_modes : :obj:`int`, default=2</span>
+<span class="sd">            Maximum number of modes that are marked, see :meth:`modes`</span>
+<span class="sd">        prominence : :obj:`float`, default=0.05</span>
+<span class="sd">            Minimum prominence of the modes, see :meth:`modes`</span>
+<span class="sd">        show : :obj:`bool`, default=True</span>
+<span class="sd">            If True, show the plot interactively after plotting.</span>
+<span class="sd">        """</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+            <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">wave_type</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+            <span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="s2">"L"</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Love"</span><span class="p">,</span> <span class="s2">"Rayleigh"</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">):</span>
+            <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_power</span><span class="p">(</span><span class="n">wave_type</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+                <span class="n">cmap</span><span class="o">=</span><span class="s2">"magma"</span><span class="p">,</span>
+                <span class="n">shading</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">velocities</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">modes</span><span class="p">(</span>
+                <span class="n">wave_type</span><span class="p">,</span>
+                <span class="n">number_of_modes</span><span class="o">=</span><span class="n">number_of_modes</span><span class="p">,</span>
+                <span class="n">prominence</span><span class="o">=</span><span class="n">prominence</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="n">velocities</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"cyan"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_plot_resolution</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">velocity</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Frequency (Hz)"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Phase velocity (m/s)"</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Normalized beam power"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_plot_resolution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Plot the velocities that belong to the wavelength limits."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">f_lower</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_higher</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">200</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_limits</span><span class="p">,</span>
+            <span class="p">(</span><span class="s2">"Shortest wavelength"</span><span class="p">,</span> <span class="s2">"Longest wavelength"</span><span class="p">),</span>
+            <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">f</span><span class="p">,</span>
+                <span class="n">wavelength</span> <span class="o">*</span> <span class="n">f</span><span class="p">,</span>
+                <span class="s2">"--"</span> <span class="k">if</span> <span class="n">label</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Short"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"-."</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"lime"</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, The TwistPy Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Dec 23, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MYGG4BF95D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MYGG4BF95D');
+</script>
+
+  </body>
+</html>

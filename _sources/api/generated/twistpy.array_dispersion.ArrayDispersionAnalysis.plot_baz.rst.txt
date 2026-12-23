@@ -1,0 +1,10 @@
+ArrayDispersionAnalysis.plot\_baz
+=================================
+
+.. currentmodule:: twistpy.array_dispersion
+
+.. automethod:: ArrayDispersionAnalysis.plot_baz
+
+.. raw:: html
+
+      <div style='clear:both'></div>

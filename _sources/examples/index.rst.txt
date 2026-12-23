@@ -158,6 +158,40 @@ downloaded as a Python script or as a Jupyter notebook.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Ocean waves continuously generate seismic waves, which are called microseisms and can be observed all over the world. We use one day of data from the Gräfenberg array in Germany, which consists of 13 broadband stations within an area of about 50 x 100 km. An earthquake that was recorded by the same array is analyzed in another tutorial (sphx_glr_examples_graefenberg_array.py). The method is explained with synthetic data in sphx_glr_examples_array_dispersion.py.">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_graefenberg_noise_thumb.png
+    :alt:
+
+  :doc:`/examples/graefenberg_noise`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dispersion analysis of ambient noise at the Gräfenberg array</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The analysis of a single 6-C station is explained in another tutorial (sphx_glr_examples_dispersion.py). With an array, the time delays between the stations are used in addition to the polarization of the waves. The stations can be 3-C stations, 6-C stations, or a combination of both. Here, we use a hybrid array of a single 6-C station and five 3-C stations. The same analysis is applied to field data in sphx_glr_examples_graefenberg_noise.py.">
+
+.. only:: html
+
+  .. image:: /examples/images/thumb/sphx_glr_array_dispersion_thumb.png
+    :alt:
+
+  :doc:`/examples/array_dispersion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dispersion analysis with 3-C, 6-C and hybrid arrays</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="The stations do not need to have the same components. Here, we use a hybrid array of three 3-C stations and a single 6-C station, which additionally records rotations.">
 
 .. only:: html
@@ -259,6 +293,8 @@ downloaded as a Python script or as a Jupyter notebook.
    /examples/ml_wave_type_estimation
    /examples/beamforming
    /examples/source_localization
+   /examples/graefenberg_noise
+   /examples/array_dispersion
    /examples/multicomponent_beamforming
    /examples/graefenberg_array
    /examples/stransform

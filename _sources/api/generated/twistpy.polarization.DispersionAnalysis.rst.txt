@@ -16,10 +16,18 @@
       ~twistpy.polarization.DispersionAnalysis.plot
       ~twistpy.polarization.DispersionAnalysis.plot_baz
       ~twistpy.polarization.DispersionAnalysis.save
+      ~twistpy.polarization.DispersionAnalysis.statistics
    
    
 
    
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.polarization.DispersionAnalysis.parameters
    
    
 

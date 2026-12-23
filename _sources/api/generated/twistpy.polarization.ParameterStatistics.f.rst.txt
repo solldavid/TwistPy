@@ -1,0 +1,10 @@
+ParameterStatistics.f
+=====================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.f
+
+.. raw:: html
+
+      <div style='clear:both'></div>

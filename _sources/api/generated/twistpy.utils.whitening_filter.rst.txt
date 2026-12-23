@@ -1,0 +1,12 @@
+﻿whitening\_filter
+=================
+
+.. currentmodule:: twistpy.utils
+
+.. autofunction:: whitening_filter
+
+.. include:: backreferences/twistpy.utils.whitening_filter.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

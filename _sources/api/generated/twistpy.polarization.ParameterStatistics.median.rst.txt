@@ -1,0 +1,10 @@
+ParameterStatistics.median
+==========================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.median
+
+.. raw:: html
+
+      <div style='clear:both'></div>

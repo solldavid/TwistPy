@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**05:25.540** total execution time for 13 files **from all galleries**:
+**06:37.294** total execution time for 15 files **from all galleries**:
 
 .. container::
 
@@ -33,7 +33,10 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_examples_dispersion.py` (``../../examples/dispersion.py``)
-     - 03:55.440
+     - 04:05.771
+     - 0.0
+   * - :ref:`sphx_glr_examples_graefenberg_noise.py` (``../../examples/graefenberg_noise.py``)
+     - 00:50.353
      - 0.0
    * - :ref:`sphx_glr_examples_ml_wave_type_estimation.py` (``../../examples/ml_wave_type_estimation.py``)
      - 00:35.571
@@ -43,6 +46,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_examples_marsquake.py` (``../../examples/marsquake.py``)
      - 00:13.299
+     - 0.0
+   * - :ref:`sphx_glr_examples_array_dispersion.py` (``../../examples/array_dispersion.py``)
+     - 00:11.070
      - 0.0
    * - :ref:`sphx_glr_examples_beamforming.py` (``../../examples/beamforming.py``)
      - 00:09.744

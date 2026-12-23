@@ -1,0 +1,41 @@
+﻿ArrayDispersionAnalysis
+=======================
+
+.. currentmodule:: twistpy.array_dispersion
+
+.. add toctree option to make autodoc generate the pages
+
+.. autoclass:: ArrayDispersionAnalysis
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.modes
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.plot
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.plot_baz
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.plot_beam_power
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.save
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.statistics
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~twistpy.array_dispersion.ArrayDispersionAnalysis.parameters
+   
+   
+
+
+.. include:: backreferences/twistpy.array_dispersion.ArrayDispersionAnalysis.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

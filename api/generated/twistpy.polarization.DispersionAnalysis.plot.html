@@ -466,6 +466,8 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">DispersionAnalysis.plot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.DispersionAnalysis.plot_baz.html">DispersionAnalysis.plot_baz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.DispersionAnalysis.save.html">DispersionAnalysis.save</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.DispersionAnalysis.statistics.html">DispersionAnalysis.statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.DispersionAnalysis.parameters.html">DispersionAnalysis.parameters</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="twistpy.polarization.TimeDomainAnalysis6C.html">TimeDomainAnalysis6C</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -498,6 +500,21 @@
 <li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.PolarizationModel6C.polarization_vector.html">PolarizationModel6C.polarization_vector</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.html">ParameterStatistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.name.html">ParameterStatistics.name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.f.html">ParameterStatistics.f</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.median.html">ParameterStatistics.median</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.ci_lower.html">ParameterStatistics.ci_lower</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.ci_upper.html">ParameterStatistics.ci_upper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.standard_error.html">ParameterStatistics.standard_error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.spread_lower.html">ParameterStatistics.spread_lower</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.spread_upper.html">ParameterStatistics.spread_upper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.number.html">ParameterStatistics.number</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.detection_rate.html">ParameterStatistics.detection_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.concentration.html">ParameterStatistics.concentration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.polarization.ParameterStatistics.confidence.html">ParameterStatistics.confidence</a></li>
+</ul>
+</details></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="twistpy.tilt.correction.remove_tilt.html">remove_tilt</a></li>
@@ -528,9 +545,23 @@
 </details></li>
 </ul>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.html">ArrayDispersionAnalysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.modes.html">ArrayDispersionAnalysis.modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.plot.html">ArrayDispersionAnalysis.plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.plot_baz.html">ArrayDispersionAnalysis.plot_baz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.plot_beam_power.html">ArrayDispersionAnalysis.plot_beam_power</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.save.html">ArrayDispersionAnalysis.save</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.statistics.html">ArrayDispersionAnalysis.statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="twistpy.array_dispersion.ArrayDispersionAnalysis.parameters.html">ArrayDispersionAnalysis.parameters</a></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="twistpy.utils.stransform.html">stransform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="twistpy.utils.istransform.html">istransform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="twistpy.utils.load_analysis.html">load_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twistpy.utils.whitening_filter.html">whitening_filter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="twistpy.utils.apply_filter.html">apply_filter</a></li>
 </ul>
 </div>
 </nav></div>
@@ -598,8 +629,15 @@
 <h1>DispersionAnalysis.plot<a class="headerlink" href="#dispersionanalysis-plot" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="twistpy.polarization.DispersionAnalysis.plot">
-<span class="sig-prename descclassname"><span class="pre">DispersionAnalysis.</span></span><span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nbins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0,</span> <span class="pre">2500)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.2,</span> <span class="pre">0.8)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dop_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/twistpy/polarization/dispersion.html#DispersionAnalysis.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#twistpy.polarization.DispersionAnalysis.plot" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DispersionAnalysis.</span></span><span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nbins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0,</span> <span class="pre">2500)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dop_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#twistpy.polarization.DispersionAnalysis.plot" title="Link to this definition">#</a></dt>
 <dd><p>Plot the estimated dispersion curves and the ellipticity angle.</p>
+<p>The colors show the distribution of the estimates, which is normalized
+by its maximum at each frequency. The number of estimates is therefore
+only visible in the detection rate. Frequencies with less than 5
+estimates are left empty. The median is shown on top.
+The error bars are the confidence interval of the median and the dotted
+lines are the spread of the estimates (16th and 84th percentile), see
+<a class="reference internal" href="twistpy.polarization.DispersionAnalysis.statistics.html#twistpy.polarization.DispersionAnalysis.statistics" title="twistpy.polarization.DispersionAnalysis.statistics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">statistics</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -608,13 +646,18 @@
 <dt><strong>velocity_range: :obj:`tuple` of (:obj:`float`, :obj:`float`),</strong></dt><dd></dd>
 <dt><strong>default=(0, 2500)</strong></dt><dd><p>Range of the velocity axis in m/s.</p>
 </dd>
-<dt><strong>quantiles: :obj:`tuple` of (:obj:`float`, :obj:`float`), default=(0.2,</strong></dt><dd></dd>
-<dt><strong>0.8)</strong></dt><dd><p>Only show data points that lie within the specified quantile range.</p>
+<dt><strong>quantiles: :obj:`tuple` of (:obj:`float`, :obj:`float`), default=(0,</strong></dt><dd></dd>
+<dt><strong>1)</strong></dt><dd><p>Only show the distribution of the data points that lie within the
+specified quantile range. This has no influence on the median, its
+confidence interval, the spread, and the detection rate.</p>
 </dd>
-<dt><strong>dop_min: :obj:`float`, default=0.3</strong></dt><dd><p>Only show data points that were extracted in windows with a degree
-of polarization larger than dop_min.</p>
+<dt><strong>dop_min: :obj:`float`, optional</strong></dt><dd><p>Only use data points that were extracted in windows with a degree
+of polarization larger than dop_min (default: 0.3). For arrays,
+this is the explained fraction of the power (default: 0.5).</p>
 </dd>
 <dt><strong>show: :obj:`bool`, default=True</strong></dt><dd><p>If True, show the plot interactively after plotting.</p>
+</dd>
+<dt><strong>confidence: :obj:`float`, default=0.95</strong></dt><dd><p>Confidence level of the error bars.</p>
 </dd>
 </dl>
 </dd>

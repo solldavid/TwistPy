@@ -43,6 +43,7 @@ Tools for six-component polarization analysis and filtering.
     EstimatorConfiguration
     SupportVectorMachine
     PolarizationModel6C
+    ParameterStatistics
 
 Tilt Correction
 ---------------
@@ -79,6 +80,17 @@ Tools for array processing.
     MultiComponentBeamformingArray
     BeamPower
 
+.. currentmodule:: twistpy.array_dispersion
+
+.. automodule:: twistpy.array_dispersion
+    :no-inherited-members:
+
+.. autosummary::
+    :toctree: generated/
+    :nosignatures:
+
+    ArrayDispersionAnalysis
+
 Utility functions
 -----------------
 
@@ -95,4 +107,6 @@ Utility functions
     stransform
     istransform
     load_analysis
+    whitening_filter
+    apply_filter
 

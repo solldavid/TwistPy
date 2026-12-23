@@ -75,6 +75,11 @@ svm.train(
 # automatically filtered to various frequency bands in the interval 1 to 20 Hz,
 # each frequency band extends over the number of octaves specified by the
 # parameter 'octaves'. Here, we choose quarter octave frequency bands.
+#
+# The spectrum of the noise is not flat. Without any correction, energy leaks
+# from strong frequencies into neighboring frequency bands, where it leads to
+# incorrect velocities. We therefore flatten the average spectrum of the data
+# before the analysis by setting whiten=True.
 
 window = {"number_of_periods": 3, "overlap": 0.5}
 da = DispersionAnalysis(
@@ -91,13 +96,43 @@ da = DispersionAnalysis(
     fmax=20.0,
     octaves=0.25,
     svm=svm,
+    whiten=True,
 )
 ###############################################################################
 # After running the analysis, we can save it to disk (e.g.
 # da.save('dispersion_analysis.pkl')) or simply plot it using the provided
-# plot() method.
+# plot() method. The colors show the distribution of the estimates, normalized
+# by its maximum at each frequency. The blue line is their median, and the
+# error bars are its 95% confidence interval. The dotted lines are the spread
+# of the estimates between the time windows (16th and 84th percentile).
 da.plot()
 
 ###############################################################################
-# To plot the back-azimuth at a specific frequency, use the plot_baz() method:
+# The numbers behind the plot are provided by the statistics() method, for
+# example to use them as input for an inversion. The confidence interval
+# describes how well the median is known. It accounts for the overlap of the
+# time windows, but it only includes random errors. Systematic errors, for
+# example due to waves that arrive at the same time or due to an incorrect
+# wave type classification, are not detected:
+rayleigh = da.statistics("c_r", limits=(0, 2500))
+for i, f in enumerate(rayleigh.f):
+    print(
+        f"{f:5.1f} Hz: {rayleigh.median[i]:5.0f} m/s "
+        f"(95% confidence: {rayleigh.ci_lower[i]:.0f} to "
+        f"{rayleigh.ci_upper[i]:.0f} m/s, {rayleigh.number[i]} estimates)"
+    )
+
+###############################################################################
+# Below about 2.5 Hz, the Rayleigh wave velocity is only about 100 m/s, which
+# is not realistic, although the confidence interval is narrow. This is an
+# example of a systematic error. A likely reason is the noise of the rotational
+# sensor: the velocity is estimated from the ratio of translations to
+# rotations, so noise on the rotational components leads to low velocities.
+# The velocities above about 15 Hz should not be interpreted either, since the
+# data contains very little signal at these frequencies.
+
+###############################################################################
+# To plot the back-azimuth at a specific frequency, use the plot_baz() method.
+# If there is a preferred direction, it is shown in red together with its 95%
+# confidence interval:
 da.plot_baz(freq=14.0)

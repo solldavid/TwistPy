@@ -1,0 +1,10 @@
+ParameterStatistics.concentration
+=================================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.concentration
+
+.. raw:: html
+
+      <div style='clear:both'></div>

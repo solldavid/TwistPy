@@ -1,0 +1,12 @@
+﻿apply\_filter
+=============
+
+.. currentmodule:: twistpy.utils
+
+.. autofunction:: apply_filter
+
+.. include:: backreferences/twistpy.utils.apply_filter.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>

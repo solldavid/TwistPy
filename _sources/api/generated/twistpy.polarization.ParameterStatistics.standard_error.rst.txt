@@ -1,0 +1,10 @@
+ParameterStatistics.standard\_error
+===================================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.standard_error
+
+.. raw:: html
+
+      <div style='clear:both'></div>

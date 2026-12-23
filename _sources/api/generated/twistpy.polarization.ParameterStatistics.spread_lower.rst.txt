@@ -1,0 +1,10 @@
+ParameterStatistics.spread\_lower
+=================================
+
+.. currentmodule:: twistpy.polarization
+
+.. autoattribute:: ParameterStatistics.spread_lower
+
+.. raw:: html
+
+      <div style='clear:both'></div>

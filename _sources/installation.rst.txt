@@ -24,7 +24,7 @@ for you.
 
         .. code-block:: bash
 
-            conda create -n twistpy -c conda-forge python=3.14 obspy
+            conda create -n twistpy -c conda-forge python=3.14 pip obspy
             conda activate twistpy
             pip install twistpy
 

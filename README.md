@@ -32,7 +32,7 @@ Some of the tools available in TwistPy are:
 TwistPy requires Python 3.14 or newer. If you use conda, install it in a new environment:
 
 ```bash
-conda create -n twistpy -c conda-forge python=3.14 obspy
+conda create -n twistpy -c conda-forge python=3.14 pip obspy
 conda activate twistpy
 pip install twistpy
 ```

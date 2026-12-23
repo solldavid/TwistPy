@@ -26,7 +26,7 @@ tutorial, you will learn how to compare different arrays without any data. We
 use a small array of three 3-C stations, and find out what we gain by adding a
 single 6-C station at its center.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-17
+.. GENERATED FROM PYTHON SOURCE LINES 11-19
 
 .. code-block:: Python
 
@@ -36,6 +36,7 @@ single 6-C station at its center.
 
     from twistpy.array_design import ArrayDesign
 
+    # sphinx_gallery_thumbnail_number = 3
 
 
 
@@ -43,14 +44,15 @@ single 6-C station at its center.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-22
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-24
 
 We need a rough idea of the phase velocities at the site, for example from
 earlier measurements or from the known geology. Here, we use the velocities
 of the Love ('L') and Rayleigh waves ('R') in
 :ref:`sphx_glr_examples_array_dispersion.py`:
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-29
+.. GENERATED FROM PYTHON SOURCE LINES 24-31
 
 .. code-block:: Python
 
@@ -68,7 +70,7 @@ of the Love ('L') and Rayleigh waves ('R') in
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-39
+.. GENERATED FROM PYTHON SOURCE LINES 32-41
 
 The coordinates are specified as North, East, Up. The three 3-C stations have
 a distance of 25 m from the center. We compare the array with and without the
@@ -80,7 +82,7 @@ The scaling velocity defines the noise level of the rotational components. It
 is the noise level of the translational components divided by the one of the
 rotational components. We first assume a value of 500 m/s:
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-54
+.. GENERATED FROM PYTHON SOURCE LINES 41-56
 
 .. code-block:: Python
 
@@ -117,7 +119,7 @@ rotational components. We first assume a value of 500 m/s:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-61
+.. GENERATED FROM PYTHON SOURCE LINES 57-63
 
 Array response
 --------------
@@ -126,7 +128,7 @@ and directions. Ideally, there is one narrow peak at the position of the
 wave (cross). The slowness is the inverse of the velocity, so slow waves are
 far away from the center:
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-86
+.. GENERATED FROM PYTHON SOURCE LINES 63-88
 
 .. code-block:: Python
 
@@ -162,11 +164,11 @@ far away from the center:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-88
+.. GENERATED FROM PYTHON SOURCE LINES 89-90
 
 We start with Love waves:
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-91
+.. GENERATED FROM PYTHON SOURCE LINES 90-93
 
 .. code-block:: Python
 
@@ -185,7 +187,7 @@ We start with Love waves:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-111
+.. GENERATED FROM PYTHON SOURCE LINES 94-113
 
 At 2 Hz, the wavelength is much longer than the array. The peak is very wide,
 and waves that arrive at the same time cannot be separated. The second peak
@@ -207,7 +209,7 @@ Now we do the same for Rayleigh waves. Their ellipticity angle is usually
 unknown, so the response uses the value that fits best for each velocity and
 direction. The true ellipticity angle is -40 degrees by default:
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-114
+.. GENERATED FROM PYTHON SOURCE LINES 113-116
 
 .. code-block:: Python
 
@@ -226,7 +228,7 @@ direction. The true ellipticity angle is -40 degrees by default:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-134
+.. GENERATED FROM PYTHON SOURCE LINES 117-136
 
 The wavelengths are slightly shorter than the ones of the Love waves, and the
 side lobes have a similar pattern. The 6-C station helps even more: at 6 Hz,
@@ -248,7 +250,7 @@ assume time windows of 10 periods and frequency bands with a width of half an
 octave (about 35% of the frequency), which corresponds to 10 * 0.35 = 3.5
 independent measurements:
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-137
+.. GENERATED FROM PYTHON SOURCE LINES 136-139
 
 .. code-block:: Python
 
@@ -262,12 +264,12 @@ independent measurements:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-140
+.. GENERATED FROM PYTHON SOURCE LINES 140-142
 
 The noise level of the rotational components is important. We therefore also
 test a rotational sensor that is 10 times noisier:
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-153
+.. GENERATED FROM PYTHON SOURCE LINES 142-155
 
 .. code-block:: Python
 
@@ -291,13 +293,13 @@ test a rotational sensor that is 10 times noisier:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-157
+.. GENERATED FROM PYTHON SOURCE LINES 156-159
 
 The largest side lobe shows where the velocity becomes ambiguous. Since it
 depends on the direction of the wave, we use the largest value of several
 directions:
 
-.. GENERATED FROM PYTHON SOURCE LINES 157-214
+.. GENERATED FROM PYTHON SOURCE LINES 159-216
 
 .. code-block:: Python
 
@@ -370,7 +372,7 @@ directions:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 215-239
+.. GENERATED FROM PYTHON SOURCE LINES 217-241
 
 The figure helps us to choose an array:
 
@@ -400,7 +402,7 @@ returns the error of the ellipticity angle.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.657 seconds)
+   **Total running time of the script:** (0 minutes 14.597 seconds)
 
 
 .. _sphx_glr_download_examples_array_design.py:

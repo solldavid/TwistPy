@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**06:51.951** total execution time for 16 files **from examples**:
+**06:51.890** total execution time for 16 files **from examples**:
 
 .. container::
 
@@ -45,7 +45,7 @@ Computation times
      - 00:15.250
      - 0.0
    * - :ref:`sphx_glr_examples_array_design.py` (``array_design.py``)
-     - 00:14.657
+     - 00:14.597
      - 0.0
    * - :ref:`sphx_glr_examples_marsquake.py` (``marsquake.py``)
      - 00:13.299

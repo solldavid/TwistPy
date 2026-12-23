@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1071,7 +1071,14 @@
             <span class="n">styles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">velocity_name</span><span class="p">,</span> <span class="s2">"inferno"</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="s2">"m/s"</span><span class="p">)</span>
 
         <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"lh"</span><span class="p">]</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+            <span class="n">rows</span><span class="p">,</span>
+            <span class="mi">1</span><span class="p">,</span>
+            <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">2.2</span> <span class="o">*</span> <span class="n">rows</span><span class="p">),</span>
+            <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">,</span>
+        <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_plot_panel</span><span class="p">(</span>
             <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
             <span class="n">likelihood</span><span class="p">,</span>
@@ -1118,6 +1125,9 @@
             <span class="n">extend</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">colorbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">label</span> <span class="o">==</span> <span class="s2">"Degrees"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">)</span> <span class="o">%</span> <span class="mi">180</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># Show the full range of angles, e.g. -90, -45, 0, 45, 90</span>
+            <span class="n">colorbar</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 
 <div class="viewcode-block" id="TimeFrequencyAnalysis6C.filter">
 <a class="viewcode-back" href="../../../api/generated/twistpy.polarization.TimeFrequencyAnalysis6C.filter.html#twistpy.polarization.TimeFrequencyAnalysis6C.filter">[docs]</a>
@@ -1786,7 +1796,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p></div>
       

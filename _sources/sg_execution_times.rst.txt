@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**05:25.210** total execution time for 13 files **from all galleries**:
+**05:25.540** total execution time for 13 files **from all galleries**:
 
 .. container::
 
@@ -51,7 +51,7 @@ Computation times
      - 00:06.780
      - 0.0
    * - :ref:`sphx_glr_examples_alaska_wave_parameter_estimation.py` (``../../examples/alaska_wave_parameter_estimation.py``)
-     - 00:05.013
+     - 00:05.343
      - 0.0
    * - :ref:`sphx_glr_examples_3Cpolarization_timefrequency.py` (``../../examples/3Cpolarization_timefrequency.py``)
      - 00:01.435

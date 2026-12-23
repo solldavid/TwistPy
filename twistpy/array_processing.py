@@ -2,10 +2,11 @@
 """Beamforming for seismic arrays."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 import numpy as np
-from obspy.core import Stream
+from obspy.core import Stream, Trace
 from scipy.fft import rfft
 from scipy.linalg import pinvh
 from spectrum import dpss
@@ -13,12 +14,13 @@ from spectrum import dpss
 from twistpy._grid import grid_axis
 from twistpy._log import report
 from twistpy.polarization.model import PolarizationModel6C
+from twistpy.utils import apply_filter, whitening_filter
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from matplotlib.axes import Axes
-    from obspy.core import Trace, UTCDateTime
+    from obspy.core import UTCDateTime
 
 # Number of grid points for which the beam power is computed at once
 CHUNK_SIZE = 2**16
@@ -164,6 +166,8 @@ class BeamformingArray:
         number_of_sources: int = 1,
         diagonal_loading: float = 0.1,
         time_bandwidth_product: float = 2.0,
+        *,
+        whiten: bool = False,
     ) -> np.ndarray:
         r"""Compute the beam power at the specified time window location.
 
@@ -203,6 +207,15 @@ class BeamformingArray:
             help to separate several sources in short time windows. However,
             they also mix in more energy from outside of the frequency band,
             which makes velocity estimates less accurate.
+        whiten : :obj:`bool`, default=False
+            Flatten the average spectrum of the entire recording before the
+            analysis. The same filter is applied to all channels, such that
+            their relative amplitudes and phases do not change. This is
+            recommended for short time windows if the spectrum is steep within
+            or close to the frequency band, for example for ocean noise.
+            Otherwise, energy from neighboring frequencies leaks into the
+            frequency band, which leads to incorrect velocities. The recording
+            should be several times longer than the time window.
 
         Returns
         -------
@@ -227,10 +240,13 @@ class BeamformingArray:
         window_length_samples = int(
             window * stats.sampling_rate / np.mean(frequency_band)
         )
-        data_windowed = self.data.slice(
-            starttime=event_time,
-            endtime=event_time + (window_length_samples - 1) * stats.delta,
-        )
+        end_time = event_time + (window_length_samples - 1) * stats.delta
+        stream = self.data
+        if whiten:
+            stream = _whiten(
+                stream, frequency_band, window_length_samples, event_time
+            )
+        data_windowed = stream.slice(starttime=event_time, endtime=end_time)
         data = np.asarray([tr.data for tr in data_windowed])
         covariance, frequency = _band_covariance(
             data, time_bandwidth_product, frequency_band, stats.sampling_rate
@@ -807,6 +823,7 @@ class MultiComponentBeamformingArray:
         diagonal_loading: float = 0.1,
         time_bandwidth_product: float = 2.0,
         noise_window: tuple[UTCDateTime, UTCDateTime] | None = None,
+        whiten: bool = False,
     ) -> dict[str, BeamPower]:
         r"""Compute the beam power for all wave types with a search space.
 
@@ -844,6 +861,15 @@ class MultiComponentBeamformingArray:
             usually different from the one of the translational components. By
             default, the noise level of all channels is assumed to be equal
             after the scaling velocity has been applied.
+        whiten : :obj:`bool`, default=False
+            Flatten the average spectrum of the entire recording before the
+            analysis. The same filter is applied to all channels, such that
+            their relative amplitudes and phases do not change. This is
+            recommended for short time windows if the spectrum is steep within
+            or close to the frequency band, for example for ocean noise.
+            Otherwise, energy from neighboring frequencies leaks into the
+            frequency band, which leads to incorrect velocities. The recording
+            should be several times longer than the time window.
 
         Returns
         -------
@@ -868,42 +894,30 @@ class MultiComponentBeamformingArray:
             raise ValueError(msg)
         stats = self.data[0].stats
         npts = int(window * stats.sampling_rate / np.mean(frequency_band))
+        stream = self.data
+        if whiten:
+            stream = _whiten(stream, frequency_band, npts, event_time)
         spectra = _multitaper_spectra(
-            self._window(event_time, npts),
+            self._window(event_time, npts, stream),
             time_bandwidth_product,
             frequency_band,
             stats.sampling_rate,
         )
-        # Normalize each station with the same factor for all of its channels
-        power = spectra.power()
-        common = self._common_translations(self.channels)
-        station_power = np.stack(
-            [
-                sum(power[self.channels.index((i, name))] for name in common)
-                for i in range(self.N)
-            ]
-        )
-        scales = _inverse_amplitude(station_power)[
-            [station for station, _ in self.channels]
-        ]
-        weights = np.ones(len(self.channels))
+        noise_level = None
         if noise_window is not None:
             start, end = noise_window
-            noise = _multitaper_spectra(
-                self._window(start, int((end - start) * stats.sampling_rate)),
+            noise_npts = int((end - start) * stats.sampling_rate)
+            stream = self.data
+            if whiten:
+                stream = _whiten(
+                    stream, frequency_band, npts, start, noise_npts
+                )
+            noise_level = self._noise_level(
+                self._window(start, noise_npts, stream),
                 time_bandwidth_product,
                 frequency_band,
-                stats.sampling_rate,
-            ).power()
-            level = np.mean(noise, axis=1) * np.nanmean(scales**2, axis=1)
-            if not (level > 0).all():
-                msg = "The noise window must contain a signal at all channels!"
-                raise ValueError(msg)
-            weights = np.sqrt(np.mean(level) / level)
-
-        covariance, frequency = spectra.covariance(
-            scales * weights[:, np.newaxis]
-        )
+            )
+        covariance, frequency, weights = self._covariance(spectra, noise_level)
         matrix = _power_matrix(
             covariance, method, number_of_sources, diagonal_loading
         )
@@ -918,12 +932,61 @@ class MultiComponentBeamformingArray:
             for wave_type, axes in self._search_spaces.items()
         }
 
-    def _window(self, start: UTCDateTime, npts: int) -> np.ndarray:
-        """Get a time window of all channels."""
-        rate = self.data[0].stats.sampling_rate
+    def _noise_level(
+        self,
+        noise: np.ndarray,
+        time_bandwidth_product: float,
+        frequency_band: tuple[float, float],
+    ) -> np.ndarray:
+        """Compute the mean power of the noise at each channel."""
+        return np.mean(
+            _multitaper_spectra(
+                noise,
+                time_bandwidth_product,
+                frequency_band,
+                self.data[0].stats.sampling_rate,
+            ).power(),
+            axis=1,
+        )
+
+    def _covariance(
+        self, spectra: _Spectra, noise_level: np.ndarray | None = None
+    ) -> tuple[np.ndarray, float, np.ndarray]:
+        """Compute the covariance matrix of the normalized channels.
+
+        The mean frequency and the weight of each channel, which has already
+        been applied to the covariance matrix, are returned as well.
+        """
+        # Normalize each station with the same factor for all of its channels
+        power = spectra.power()
+        common = self._common_translations(self.channels)
+        station_power = np.stack(
+            [
+                sum(power[self.channels.index((i, name))] for name in common)
+                for i in range(self.N)
+            ]
+        )
+        scales = _inverse_amplitude(station_power)[
+            [station for station, _ in self.channels]
+        ]
+        weights = np.ones(len(self.channels))
+        if noise_level is not None:
+            level = noise_level * np.nanmean(scales**2, axis=1)
+            if not (level > 0).all():
+                msg = "The noise window must contain a signal at all channels!"
+                raise ValueError(msg)
+            weights = np.sqrt(np.mean(level) / level)
+        return *spectra.covariance(scales * weights[:, np.newaxis]), weights
+
+    def _window(
+        self, start: UTCDateTime, npts: int, stream: Stream | None = None
+    ) -> np.ndarray:
+        """Get a time window of all channels, by default of the added data."""
+        if stream is None:
+            stream = self.data
+        rate = stream[0].stats.sampling_rate
         traces = [
-            trace.slice(start, start + (npts - 1) / rate)
-            for trace in self.data
+            trace.slice(start, start + (npts - 1) / rate) for trace in stream
         ]
         if (
             any(
@@ -1100,6 +1163,45 @@ class _Spectra:
         )
 
 
+def _whiten(
+    stream: Stream,
+    freq_band: tuple[float, float],
+    npts: int,
+    start: UTCDateTime,
+    length: int | None = None,
+) -> Stream:
+    """Flatten the average spectrum of all traces around a time window.
+
+    The window begins at 'start' and contains 'length' samples (default: npts).
+    The filter is determined from the entire recording, see
+    :func:`~twistpy.utils.whitening_filter`.
+    """
+    rate = stream[0].stats.sampling_rate
+    response = whitening_filter(
+        [trace.data for trace in stream], rate, freq_band, npts
+    )
+    # The margin is longer than the impulse response of the filter
+    margin = 4 * npts / rate
+    end = start + (length or npts) / rate
+    whitened = []
+    for trace in stream:
+        part = trace.slice(start - margin, end + margin)
+        # Remove the mean, which would lead to artifacts at the ends
+        data = part.data - np.mean(part.data) if part.stats.npts else part.data
+        if part.stats.npts:
+            data = apply_filter(data, response, rate)
+        whitened.append(Trace(data, part.stats))
+    return Stream(whitened)
+
+
+@lru_cache(maxsize=8)
+def _tapers(
+    npts: int, time_bandwidth_product: float, number_of_tapers: int
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute the Slepian sequences and their eigenvalues."""
+    return dpss(N=npts, NW=time_bandwidth_product, k=number_of_tapers)
+
+
 def _multitaper_spectra(
     data: np.ndarray,
     time_bandwidth_product: float,
@@ -1116,8 +1218,8 @@ def _multitaper_spectra(
 
     # Compute slepian sequences and eigenvalues
     number_of_tapers = max(1, int(2 * time_bandwidth_product) - 1)
-    tapers, eigenvalues = dpss(
-        N=npts, NW=time_bandwidth_product, k=number_of_tapers
+    tapers, eigenvalues = _tapers(
+        npts, time_bandwidth_product, number_of_tapers
     )
 
     # Compute weights from eigenvalues

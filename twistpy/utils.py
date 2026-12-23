@@ -3,11 +3,16 @@
 
 import pickle
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import scipy
 from numpy.lib.stride_tricks import as_strided
+from scipy.fft import irfft, next_fast_len, rfft, rfftfreq
+from scipy.signal import welch
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def load_analysis(file: str) -> Any:  # noqa: ANN401
@@ -204,3 +209,77 @@ def istransform(
         / npts
     )
     return np.real(np.fft.ifft(np.fft.fft(u) / np.fft.fft(response)))
+
+
+def whitening_filter(
+    data: Sequence[np.ndarray],
+    fsamp: float,
+    freq_band: tuple[float, float],
+    npts: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute a filter that flattens the average spectrum of all traces.
+
+    Parameters
+    ----------
+    data : :obj:`list` of :obj:`~numpy.ndarray`
+        Entire recording of each trace
+    fsamp : :obj:`float`
+        Sampling rate in Hz
+    freq_band : :obj:`tuple`
+        Frequency band of the analysis in Hz
+    npts : :obj:`int`
+        Number of samples of the time windows that are analyzed
+
+    Returns
+    -------
+    frequencies, amplitudes : :obj:`~numpy.ndarray`
+        Inverse of the average amplitude spectrum around the frequency band
+    """
+    # Twice the resolution of the time windows
+    size = min(2 * npts, *(len(trace) for trace in data))
+    spectra = [
+        welch(np.nan_to_num(trace), fsamp, nperseg=size, average="median")
+        for trace in data
+    ]
+    f = spectra[0][0]
+    # Include the neighboring frequencies whose energy can leak
+    band = (f >= freq_band[0] / 2) & (
+        f <= min(2 * freq_band[1], 0.95 * fsamp / 2)
+    )
+    power = np.array([values[band] for _, values in spectra])
+    recorded = power.sum(axis=1) > 0
+    if not recorded.any():
+        return np.zeros(1), np.ones(1)
+    power = power[recorded]
+    average = np.mean(power / power.mean(axis=1, keepdims=True), axis=0)
+    # Limit the amplification of frequencies without any signal
+    average = np.maximum(average, 1e-10 * average.max())
+    return f[band], 1 / np.sqrt(average)
+
+
+def apply_filter(
+    data: np.ndarray, response: tuple[np.ndarray, np.ndarray], fsamp: float
+) -> np.ndarray:
+    """Apply a zero-phase filter along the last axis.
+
+    Parameters
+    ----------
+    data : :obj:`~numpy.ndarray`
+        Data with the time samples along the last axis
+    response : :obj:`tuple` of :obj:`~numpy.ndarray`
+        Frequencies in Hz and the corresponding amplitudes of the filter, for
+        example from :func:`whitening_filter`. The amplitude is constant
+        outside of the range of these frequencies.
+    fsamp : :obj:`float`
+        Sampling rate in Hz
+
+    Returns
+    -------
+    :obj:`~numpy.ndarray`
+        Filtered data
+    """
+    npts = data.shape[-1]
+    size = next_fast_len(npts, real=True)
+    amplitude = np.interp(rfftfreq(size, 1 / fsamp), *response)
+    spectrum = rfft(np.nan_to_num(data), size, axis=-1)
+    return irfft(spectrum * amplitude, size, axis=-1)[..., :npts]
